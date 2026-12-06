@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>tree_eval - 评测中心 / 自动评估器</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary": "#1668DC",
+          "primary-container": "#1668DC",
+          "on-primary": "#ffffff",
+          "surface": "#F5F7FA",
+          "surface-container-lowest": "#ffffff",
+          "surface-container": "#EBEDF5",
+          "surface-container-high": "#E2E8F0",
+          "on-surface": "#1E293B",
+          "on-surface-variant": "#64748B",
+          "outline": "#CBD5E1",
+          "outline-variant": "#E2E8F0",
+          "secondary": "#10B981"
+        },
+        fontFamily: {
+          body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+</style>
+</head>
+<body class="bg-[#F5F7FA] font-body text-[#1E293B] antialiased selection:bg-primary/20">
+<!-- Left Sidebar (220px) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] bg-white border-r border-slate-200 z-30 flex flex-col justify-between select-none">
+<div class="flex flex-col">
+<!-- Brand Logo -->
+<div class="h-[52px] px-4 flex items-center border-b border-slate-200 gap-2.5">
+<div class="w-7 h-7 bg-[#1668DC] rounded-lg flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-[18px]">account_tree</span>
+</div>
+<span class="font-bold text-base tracking-tight text-slate-900">tree_eval</span>
+</div>
+<!-- Nav Links -->
+<div class="py-3 overflow-y-auto">
+<div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">评测中心</div>
+<nav class="px-2 space-y-0.5 mt-1 mb-4">
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">dataset</span><span>数据集</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">science</span><span>评测实验</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm font-medium bg-blue-50 text-[#1668DC]" href="#">
+<span class="material-symbols-outlined text-[18px]">rule</span><span>自动评估器</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">edit_note</span><span>人工标注</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">history</span><span>评分记录</span>
+</a>
+</nav>
+<div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">提示词与调试</div>
+<nav class="px-2 space-y-0.5 mt-1 mb-4">
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">terminal</span><span>提示词管理</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">play_circle</span><span>在线调试</span>
+</a>
+</nav>
+<div class="px-3 py-1 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">调用观测</div>
+<nav class="px-2 space-y-0.5 mt-1">
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span><span>总览看板</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">route</span><span>调用链路</span>
+</a>
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">forum</span><span>多轮会话</span>
+</a>
+</nav>
+</div>
+</div>
+<!-- Sidebar Footer -->
+<div class="border-t border-slate-200 p-3 space-y-2">
+<a class="flex items-center gap-2 px-3 h-9 rounded-md text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span><span>项目设置</span>
+</a>
+<div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between cursor-pointer hover:border-blue-300 transition-colors">
+<div class="flex flex-col min-w-0 pr-1">
+<span class="text-[10px] text-slate-400 leading-tight">工作空间</span>
+<span class="text-[11px] text-slate-800 font-medium truncate">华东研发中心 / 客服大模型项目</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400 flex-shrink-0">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="pl-[220px]">
+<!-- Top Header (52px) -->
+<header class="fixed top-0 left-[220px] right-0 h-[52px] bg-white border-b border-slate-200 z-30 px-6 flex items-center justify-between">
+<div class="flex items-center gap-2 text-sm">
+<span class="text-slate-400">评测中心</span>
+<span class="text-slate-300">/</span>
+<span class="font-medium text-slate-900">自动评估器</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 text-sm cursor-pointer hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-slate-400">filter_list</span>
+<span>全部状态</span>
+<span class="material-symbols-outlined text-[14px] text-slate-400">expand_more</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-[16px] text-slate-400 pointer-events-none">search</span>
+<input class="w-48 pl-8 pr-3 py-1.5 text-sm bg-white border border-slate-200 rounded-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none placeholder:text-slate-400 transition-colors" placeholder="搜索评估器名称…" type="text"/>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-700">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>默认裁判模型：DeepSeek-V3</span>
+</div>
+<button class="h-8 px-4 rounded-md bg-[#1668DC] text-white font-medium text-sm flex items-center gap-1.5 hover:bg-blue-700 transition-colors shadow-sm cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>新建评估器</span>
+</button>
+</div>
+</header>
+<!-- Main Content Container -->
+<main class="relative pt-[52px] min-h-screen bg-[#F5F7FA] p-6">
+<div class="relative min-h-[calc(100vh-100px)]">
+<!-- Background Content (Dimmed) -->
+<div class="space-y-6 pointer-events-none select-none opacity-40 blur-[0.5px]">
+<!-- Top KPI metrics bar -->
+<div class="grid grid-cols-4 gap-4">
+<div class="bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+<span>活跃评估器总数</span>
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-900">14</span>
+<span class="text-emerald-600 text-xs font-medium">↑ 2 项新配置</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+<span>今日裁判调用总量</span>
+<span class="material-symbols-outlined text-[18px]">neurology</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-900">38,290</span>
+<span class="text-slate-400 text-xs">次</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+<span>平均裁判耗时</span>
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-900">1.24</span>
+<span class="text-slate-400 text-xs">秒</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-lg border border-slate-200 flex flex-col justify-between shadow-sm">
+<div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+<span>裁判模型综合一致率</span>
+<span class="material-symbols-outlined text-[18px]">precision_manufacturing</span>
+</div>
+<div class="mt-3 flex items-baseline gap-2">
+<span class="text-2xl font-bold text-slate-900">94.8%</span>
+<span class="text-emerald-600 text-xs font-medium">与标注标定</span>
+</div>
+</div>
+</div>
+<!-- Evaluator Table -->
+<div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
+<div class="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+<span class="font-semibold text-slate-900 text-sm">全部规则与自动评估器</span>
+<span class="text-xs text-slate-500">共 8 个在线生效项目</span>
+</div>
+<div class="divide-y divide-slate-100">
+<div class="px-4 py-3 bg-slate-50/70 flex items-center text-xs font-semibold text-slate-500">
+<div class="w-1/4">评估器名称</div>
+<div class="w-1/6">裁判模型</div>
+<div class="w-1/6">作用样本集</div>
+<div class="w-1/6">评分区间</div>
+<div class="w-1/6">生效状态</div>
+</div>
+<div class="px-4 py-3.5 flex items-center text-sm text-slate-800">
+<div class="w-1/4 font-medium">回答准确性校验 ( 售后标准库 )</div>
+<div class="w-1/6">DeepSeek-V3</div>
+<div class="w-1/6">客服意图问答集</div>
+<div class="w-1/6">0 - 5 分制</div>
+<div class="w-1/6 text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>运行中</div>
+</div>
+<div class="px-4 py-3.5 flex items-center text-sm text-slate-800">
+<div class="w-1/4 font-medium">客服敏感合规性过滤</div>
+<div class="w-1/6">Qwen2.5-72B</div>
+<div class="w-1/6">全量生产环境调用</div>
+<div class="w-1/6">二值判断 (0/1)</div>
+<div class="w-1/6 text-emerald-600 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>运行中</div>
+</div>
+<div class="px-4 py-3.5 flex items-center text-sm text-slate-800">
+<div class="w-1/4 font-medium">情绪共情力分析评估</div>
+<div class="w-1/6">DeepSeek-V3</div>
+<div class="w-1/6">用户投诉专线对齐</div>
+<div class="w-1/6">0 - 5 分制</div>
+<div class="w-1/6 text-slate-400 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span>已暂停</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Backdrop Mask -->
+<div class="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-40 transition-opacity"></div>
+<!-- Slide-over Right Drawer (640px) -->
+<div class="fixed right-0 top-0 bottom-0 w-[640px] bg-white z-50 shadow-2xl flex flex-col justify-between">
+<!-- Drawer Header -->
+<div class="h-[56px] px-6 bg-white border-b border-slate-200 flex items-center justify-between flex-shrink-0 select-none">
+<div class="flex items-center gap-2.5">
+<span class="w-1.5 h-4 bg-primary rounded-sm"></span>
+<h2 class="font-semibold text-slate-900 text-base">配置评估器</h2>
+<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-medium">自定义 LLM-as-a-Judge</span>
+</div>
+<button class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer flex items-center justify-center" onclick="window.history.back()" title="关闭">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Scrollable Body -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Section 1: 基本信息与裁判模型 -->
+<section class="space-y-4">
+<div class="flex items-center justify-between pb-2 border-b border-slate-100">
+<span class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+                基本信息与裁判模型
+              </span>
+<span class="text-xs text-slate-400">必填项</span>
+</div>
+<div class="space-y-3.5">
+<div>
+<label class="block text-xs font-medium text-slate-600 mb-1.5">评估器名称</label>
+<input class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none text-slate-900 transition-shadow" type="text" value="回答准确性校验 ( 售后标准库 )"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-medium text-slate-600 mb-1.5">裁判模型 (Judge Model)</label>
+<div class="relative flex items-center bg-white border border-slate-300 rounded-md px-3 py-2 cursor-pointer hover:border-primary transition-colors">
+<span class="w-2 h-2 rounded-full bg-emerald-500 mr-2 flex-shrink-0"></span>
+<span class="text-sm font-medium text-slate-900 flex-1">DeepSeek-V3</span>
+<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium mr-1.5">通用高性价比</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-slate-600 mb-1.5">评分制与类型</label>
+<div class="flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200">
+<button class="flex-1 py-1 px-2 bg-white text-primary text-xs font-semibold rounded shadow-sm text-center">
+                      0-5 分评分制
+                    </button>
+<button class="flex-1 py-1 px-2 text-slate-600 hover:text-slate-900 text-xs font-medium rounded text-center transition-colors">
+                      连续得分 (0-1)
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: 作用范围与采样率设置 -->
+<section class="space-y-4">
+<div class="flex items-center justify-between pb-2 border-b border-slate-100">
+<span class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">hub</span>
+                作用范围与采样率设置
+              </span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-medium text-slate-600 mb-1.5">作用范围 (Scope)</label>
+<div class="relative flex items-center bg-white border border-slate-300 rounded-md px-3 py-2 cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[16px] mr-2">dataset</span>
+<span class="text-sm font-medium text-slate-900 flex-1">全部线上调用链路</span>
+<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] mr-1">全量</span>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">expand_more</span>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="text-xs font-medium text-slate-600">评测采样率 (Sampling Rate)</label>
+<span class="text-xs font-semibold text-primary">20%</span>
+</div>
+<div class="flex items-center gap-3 bg-white border border-slate-300 rounded-md px-3 py-2">
+<div class="flex-1 relative flex items-center">
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[20%] rounded-full"></div>
+</div>
+<div class="absolute left-[20%] -ml-1.5 w-3.5 h-3.5 bg-white border-2 border-primary rounded-full shadow cursor-pointer"></div>
+</div>
+<span class="w-10 text-right text-xs font-medium text-slate-700">20%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: 评估提示词与准则 (Prompt) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between pb-2 border-b border-slate-100">
+<span class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">terminal</span>
+                评估提示词与准则 (Prompt)
+              </span>
+<button class="flex items-center gap-1 text-xs font-medium text-primary hover:text-blue-700 transition-colors">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+<span>优化模板</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 leading-normal">
+              支持在提示词中通过双花括号引用样本变量，裁判模型将依据此准则打分。点击变量可直接插入。
+            </p>
+<div class="flex items-center gap-2 py-0.5">
+<span class="text-xs text-slate-500">可用变量:</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-primary text-xs font-mono font-medium border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors">
+                + {{input}}
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-primary text-xs font-mono font-medium border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors">
+                + {{output}}
+              </span>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-50 text-primary text-xs font-mono font-medium border border-blue-200 cursor-pointer hover:bg-blue-100 transition-colors">
+                + {{expected_output}}
+              </span>
+</div>
+<!-- Prompt Editor -->
+<div class="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-slate-800 font-mono text-xs leading-relaxed whitespace-pre-wrap select-text">你是一位专业严谨的企业客服质检裁判。请根据以下提供的用户真实问题、客服模型的实际生成回复，以及标准参考答案，对回复的【事实准确性】进行打分（0-5分）。
+
+[用户输入]
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-100 text-primary font-mono text-xs font-semibold mx-0.5">{{input}}</span>
+
+[模型生成]
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-100 text-primary font-mono text-xs font-semibold mx-0.5">{{output}}</span>
+
+[标准参考答案]
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-blue-100 text-primary font-mono text-xs font-semibold mx-0.5">{{expected_output}}</span>
+
+[评分准则]
+5分：完全准确，核心事实无遗漏且无捏造；
+3-4分：基本准确，表述存在微小歧义但结论正确；
+1-2分：存在明显事实偏差或误导性信息；
+0分：完全答非所问或严重幻觉。
+
+请严格以 JSON 格式输出打分与理由：
+{"score": number, "reason": string}</div>
+</section>
+<!-- Section 4: 单条中文样例试跑 -->
+<section class="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-sm font-semibold text-slate-900">单条中文样例试跑</span>
+<span class="px-2 py-0.5 rounded bg-slate-200/70 text-slate-600 text-[11px]">测试样本: CS-0142</span>
+</div>
+<button class="flex items-center gap-1 px-2.5 py-1 rounded bg-white text-slate-700 text-xs font-medium border border-slate-300 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span>更换样本</span>
+</button>
+</div>
+<div class="space-y-2">
+<div class="bg-white p-3 rounded-md border border-slate-200 space-y-2">
+<div class="space-y-0.5">
+<div class="text-[11px] font-medium text-slate-400">输入 (input)</div>
+<div class="text-xs text-slate-800">订单已发货后如何申请退款？顺丰到付能直接拒收吗？</div>
+</div>
+<div class="space-y-0.5 pt-1.5 border-t border-slate-100">
+<div class="text-[11px] font-medium text-slate-400">模型输出 (output)</div>
+<div class="text-xs text-slate-600">若订单已发货，您可在物流详情页点击申请售后；顺丰到件可以直接拒收，包裹原路退回后系统将自动为您触发退款结算流程。</div>
+</div>
+</div>
+<!-- Run Output Result Box -->
+<div class="bg-white p-3 rounded-md border border-slate-300 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-slate-700">裁判试跑评测结果:</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-sm font-bold border border-emerald-200">
+<span class="material-symbols-outlined text-[16px]">grade</span>
+                      0.92 / 1.00
+                    </span>
+<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-medium">高置信度</span>
+</div>
+<div class="text-[11px] text-slate-400 font-mono">
+<span>耗时: 1.12s</span> · <span>Token: 384</span>
+</div>
+</div>
+<div class="bg-slate-50 p-2.5 rounded text-xs text-slate-700 leading-normal flex items-start gap-2 border border-slate-100">
+<span class="material-symbols-outlined text-primary text-[16px] flex-shrink-0 mt-0.5">rate_review</span>
+<div>
+<span class="font-medium text-slate-900">判定理由：</span>
+                    模型准确给出了拦截拒收与售后路径指引，与标准知识库核销规则高度吻合，语气客观无事实偏离。
+                  </div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-slate-400">单条试跑仅产生 1 次 DeepSeek-V3 裁判接口消耗</span>
+<button class="px-3 py-1.5 rounded bg-white text-primary hover:bg-blue-50 text-xs font-medium border border-blue-200 flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span>重新试跑当前用例</span>
+</button>
+</div>
+</section>
+</div>
+<!-- Drawer Footer -->
+<div class="h-[64px] px-6 bg-white border-t border-slate-200 flex items-center justify-end gap-3 flex-shrink-0 select-none">
+<button class="px-4 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors cursor-pointer" onclick="window.history.back()" type="button">
+            取消
+          </button>
+<button class="px-5 py-2 rounded-md bg-[#1668DC] hover:bg-blue-700 text-white text-sm font-medium transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>保存配置</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

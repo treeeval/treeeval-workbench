@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>tree_eval - 评测实验</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#1668DC',
+            'brand-light': '#EEF5FF',
+            canvas: '#F5F7FA',
+            card: '#FFFFFF',
+            border: '#E5E6EB',
+            'text-primary': '#1D2129',
+            'text-secondary': '#4E5969',
+            'text-muted': '#86909C',
+            success: '#00B42A',
+            'success-light': '#E8FFEA',
+            warning: '#FF7D00',
+            'warning-light': '#FFF7E8',
+            danger: '#F53F3F',
+            'danger-light': '#FFECE8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background-color: #F5F7FA;
+      color: #1D2129;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+    /* 自定义紧凑滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5E6EB;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9CDD4;
+    }
+  </style>
+</head>
+<body class="bg-canvas min-h-screen flex antialiased select-none text-[13px]">
+<!-- 左侧固定白色侧栏 220px -->
+<aside class="w-[220px] bg-white border-r border-border flex flex-col fixed inset-y-0 left-0 z-30">
+<!-- 产品字标 -->
+<div class="h-[52px] border-b border-border flex items-center px-4 shrink-0">
+<div class="flex items-center gap-2">
+<svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<circle cx="18" cy="5" r="3"></circle>
+<circle cx="6" cy="12" r="3"></circle>
+<circle cx="18" cy="19" r="3"></circle>
+<line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+<line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+</svg>
+<span class="font-bold text-[15px] tracking-tight text-text-primary">tree_eval</span>
+</div>
+</div>
+<!-- 导航菜单 -->
+<div class="flex-1 overflow-y-auto py-3 px-2 space-y-4">
+<!-- 评测中心 -->
+<div>
+<div class="px-2.5 mb-1.5 text-[11px] font-medium text-text-muted">评测中心</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+<path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+<path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+</svg>
+<span>数据集</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 bg-brand-light text-brand font-medium rounded-[6px]" href="#">
+<svg class="w-4 h-4 text-brand" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M10 2v7.31"></path>
+<path d="M14 9.3V2"></path>
+<path d="M8.5 2h7"></path>
+<path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path>
+<path d="M5.52 16h12.96"></path>
+</svg>
+<span>评测实验</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="10" rx="2" width="18" x="3" y="11"></rect>
+<circle cx="12" cy="5" r="2"></circle>
+<path d="M12 7v4"></path>
+<line x1="8" x2="8" y1="16" y2="16"></line>
+<line x1="16" x2="16" y1="16" y2="16"></line>
+</svg>
+<span>自动评估器</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+<path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+</svg>
+<span>人工标注</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span>评分记录</span>
+</a>
+</div>
+</div>
+<!-- 提示词与调试 -->
+<div>
+<div class="px-2.5 mb-1.5 text-[11px] font-medium text-text-muted">提示词与调试</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="14" rx="2" width="20" x="2" y="3"></rect>
+<line x1="8" x2="16" y1="21" y2="21"></line>
+<line x1="12" x2="12" y1="17" y2="21"></line>
+</svg>
+<span>提示词管理</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polygon points="5 3 19 12 5 21 5 3"></polygon>
+</svg>
+<span>在线调试</span>
+</a>
+</div>
+</div>
+<!-- 调用观测 -->
+<div>
+<div class="px-2.5 mb-1.5 text-[11px] font-medium text-text-muted">调用观测</div>
+<div class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="7" width="7" x="3" y="3"></rect>
+<rect height="7" width="7" x="14" y="3"></rect>
+<rect height="7" width="7" x="14" y="14"></rect>
+<rect height="7" width="7" x="3" y="14"></rect>
+</svg>
+<span>总览看板</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M18 20V10"></path>
+<path d="M12 20V4"></path>
+<path d="M6 20v-6"></path>
+</svg>
+<span>调用链路</span>
+</a>
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+</svg>
+<span>多轮会话</span>
+</a>
+</div>
+</div>
+</div>
+<!-- 底部区域 -->
+<div class="border-t border-border p-2 space-y-1 shrink-0 bg-white">
+<a class="flex items-center gap-2.5 px-2.5 py-1.5 text-text-secondary hover:bg-[#F2F3F5] rounded-[6px] transition-colors" href="#">
+<svg class="w-4 h-4 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="3"></circle>
+<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+</svg>
+<span>项目设置</span>
+</a>
+<!-- 工作空间切换器 -->
+<div class="px-2.5 py-2 bg-[#F7F8FA] border border-border rounded-[6px] flex items-center justify-between cursor-pointer hover:bg-[#F2F3F5] transition-colors">
+<div class="truncate pr-1">
+<div class="text-[12px] font-medium text-text-primary truncate">华东研发中心 / 客服大模型项目</div>
+</div>
+<svg class="w-3.5 h-3.5 text-text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+</div>
+</div>
+</aside>
+<!-- 右侧主区域：左侧留出 220px，顶部留出 52px -->
+<div class="flex-1 ml-[220px] flex flex-col min-w-0">
+<!-- 顶部固定顶栏 52px -->
+<header class="h-[52px] bg-white border-b border-border flex items-center justify-between px-6 sticky top-0 z-20 shrink-0">
+<!-- 面包屑 -->
+<div class="flex items-center gap-2 text-[13px]">
+<span class="text-text-secondary">评测中心</span>
+<span class="text-text-muted">/</span>
+<span class="font-medium text-text-primary">评测实验</span>
+</div>
+<!-- 右侧仅一个主按钮「发起对比」 -->
+<div>
+<button class="h-[32px] px-3.5 bg-brand hover:bg-[#1155B7] text-white font-medium text-[13px] rounded-[6px] transition-colors flex items-center gap-1.5 shadow-sm">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="12" x2="12" y1="5" y2="19"></line>
+<line x1="5" x2="19" y1="12" y2="12"></line>
+</svg>
+<span>发起对比</span>
+</button>
+</div>
+</header>
+<!-- 主画布内容区 -->
+<main class="p-6 space-y-5 flex-1 max-w-[1440px] w-full">
+<!-- 1. 对比选择条 -->
+<section class="bg-card border border-border rounded-[6px] p-4 shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-[1fr,auto,1fr] items-center gap-4">
+<!-- 基线实验 -->
+<div class="p-3 bg-[#F9FAFC] border border-border rounded-[6px] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-semibold text-text-muted uppercase tracking-wider">基线实验</span>
+<span class="px-1.5 py-0.5 bg-[#E5E6EB] text-text-secondary rounded-[4px] text-[11px]">生产基准</span>
+</div>
+<div class="text-[14px] font-semibold text-text-primary">Prompt v13 + Qwen2.5</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-border text-text-secondary text-[12px] rounded-[4px]">
+<span class="w-1.5 h-1.5 rounded-full bg-text-muted"></span>
+                v13.4.1
+              </span>
+</div>
+</div>
+<!-- 对比符号 -->
+<div class="flex items-center justify-center shrink-0">
+<div class="w-8 h-8 rounded-full bg-[#F2F3F5] border border-border flex items-center justify-center text-text-secondary font-bold text-[13px]">
+              VS
+            </div>
+</div>
+<!-- 候选实验 -->
+<div class="p-3 bg-brand-light/40 border border-brand/20 rounded-[6px] flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-semibold text-brand uppercase tracking-wider">候选实验</span>
+<span class="px-1.5 py-0.5 bg-brand text-white rounded-[4px] text-[11px]">待评估版本</span>
+</div>
+<div class="text-[14px] font-semibold text-text-primary">Prompt v14 + DeepSeek-V3</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-brand/30 text-brand text-[12px] rounded-[4px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+                v14.0.0-rc2
+              </span>
+</div>
+</div>
+</div>
+<!-- 下方说明文字 -->
+<div class="mt-3 pt-3 border-t border-border flex items-center justify-between text-[12px] text-text-secondary">
+<div class="flex items-center gap-2">
+<span class="text-text-muted">评测关联数据集：</span>
+<span class="font-medium text-text-primary">客服售后高频退款场景集</span>
+<span class="text-text-muted">·</span>
+<span>样本量 <span class="font-semibold num-tabular text-text-primary">128</span> 条</span>
+</div>
+<div class="text-text-muted">
+            评测运行完成时间：2026-03-24 14:32:10 · 双盲对齐评估器运行正常
+          </div>
+</div>
+</section>
+<!-- 2. 四张指标对比卡 -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- 准确率 -->
+<div class="bg-card border border-border rounded-[6px] p-4 shadow-sm hover:border-[#C9CDD4] transition-all">
+<div class="flex items-center justify-between text-text-secondary mb-2">
+<span class="font-medium text-[13px]">准确率</span>
+<span class="px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-success-light text-success flex items-center gap-0.5 num-tabular">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+              +0.052
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-[24px] font-bold text-text-primary num-tabular">0.914</span>
+<span class="text-[12px] text-text-muted">基线 0.862</span>
+</div>
+<!-- 进度条对比 -->
+<div class="space-y-1.5 pt-1 border-t border-border/60 text-[11px]">
+<div class="flex justify-between items-center text-text-muted">
+<span>基线</span>
+<span class="num-tabular font-medium text-text-secondary">0.862</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2F3F5] rounded-full overflow-hidden">
+<div class="bg-[#86909C] h-full rounded-full" style="width: 86.2%"></div>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span class="text-brand font-medium">候选 (DeepSeek-V3)</span>
+<span class="num-tabular font-medium text-brand">0.914</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2F3F5] rounded-full overflow-hidden">
+<div class="bg-brand h-full rounded-full" style="width: 91.4%"></div>
+</div>
+</div>
+</div>
+<!-- 忠实度 -->
+<div class="bg-card border border-border rounded-[6px] p-4 shadow-sm hover:border-[#C9CDD4] transition-all">
+<div class="flex items-center justify-between text-text-secondary mb-2">
+<span class="font-medium text-[13px]">忠实度</span>
+<span class="px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-success-light text-success flex items-center gap-0.5 num-tabular">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="18 15 12 9 6 15"></polyline>
+</svg>
+              +0.094
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-[24px] font-bold text-text-primary num-tabular">0.901</span>
+<span class="text-[12px] text-text-muted">基线 0.807</span>
+</div>
+<!-- 进度条对比 -->
+<div class="space-y-1.5 pt-1 border-t border-border/60 text-[11px]">
+<div class="flex justify-between items-center text-text-muted">
+<span>基线</span>
+<span class="num-tabular font-medium text-text-secondary">0.807</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2F3F5] rounded-full overflow-hidden">
+<div class="bg-[#86909C] h-full rounded-full" style="width: 80.7%"></div>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span class="text-brand font-medium">候选 (DeepSeek-V3)</span>
+<span class="num-tabular font-medium text-brand">0.901</span>
+</div>
+<div class="w-full h-1.5 bg-[#F2F3F5] rounded-full overflow-hidden">
+<div class="bg-brand h-full rounded-full" style="width: 90.1%"></div>
+</div>
+</div>
+</div>
+<!-- 均耗时 -->
+<div class="bg-card border border-border rounded-[6px] p-4 shadow-sm hover:border-[#C9CDD4] transition-all">
+<div class="flex items-center justify-between text-text-secondary mb-2">
+<span class="font-medium text-[13px]">均耗时</span>
+<!-- 耗时下降用绿色 -->
+<span class="px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-success-light text-success flex items-center gap-0.5 num-tabular">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+              -0.42s
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-[24px] font-bold text-text-primary num-tabular">1.42<span class="text-[14px] font-normal text-text-secondary ml-0.5">s</span></span>
+<span class="text-[12px] text-text-muted">基线 1.84s</span>
+</div>
+<div class="space-y-1.5 pt-1 border-t border-border/60 text-[11px]">
+<div class="flex justify-between items-center text-text-muted">
+<span>基线 P95 延迟</span>
+<span class="num-tabular font-medium text-text-secondary">2.31s</span>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span>候选 P95 延迟</span>
+<span class="num-tabular font-medium text-success">1.76s</span>
+</div>
+<div class="flex justify-between items-center text-text-muted pt-0.5">
+<span>响应加速比</span>
+<span class="num-tabular font-semibold text-text-primary">22.8%</span>
+</div>
+</div>
+</div>
+<!-- 单次成本 -->
+<div class="bg-card border border-border rounded-[6px] p-4 shadow-sm hover:border-[#C9CDD4] transition-all">
+<div class="flex items-center justify-between text-text-secondary mb-2">
+<span class="font-medium text-[13px]">单次成本</span>
+<!-- 成本下降用绿色 -->
+<span class="px-1.5 py-0.5 rounded-[4px] text-[11px] font-medium bg-success-light text-success flex items-center gap-0.5 num-tabular">
+<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+              -¥0.006
+            </span>
+</div>
+<div class="flex items-baseline gap-2 mb-3">
+<span class="text-[24px] font-bold text-text-primary num-tabular">¥0.012</span>
+<span class="text-[12px] text-text-muted">基线 ¥0.018</span>
+</div>
+<div class="space-y-1.5 pt-1 border-t border-border/60 text-[11px]">
+<div class="flex justify-between items-center text-text-muted">
+<span>全量 128 条基线总计</span>
+<span class="num-tabular font-medium text-text-secondary">¥2.304</span>
+</div>
+<div class="flex justify-between items-center text-text-muted">
+<span>全量 128 条候选总计</span>
+<span class="num-tabular font-medium text-success">¥1.536</span>
+</div>
+<div class="flex justify-between items-center text-text-muted pt-0.5">
+<span>预计节省支出</span>
+<span class="num-tabular font-semibold text-text-primary">33.3%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. 样本级并排输出表 -->
+<section class="bg-card border border-border rounded-[6px] shadow-sm overflow-hidden">
+<!-- 表头与工具栏 -->
+<div class="px-5 py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<h2 class="text-[15px] font-bold text-text-primary">样本级输出对比</h2>
+<span class="px-2 py-0.5 bg-[#F2F3F5] text-text-secondary text-[12px] rounded-[4px] font-medium">共 128 组评测结果</span>
+</div>
+<!-- 快捷过滤 -->
+<div class="flex items-center gap-2">
+<div class="inline-flex rounded-[6px] border border-border bg-[#F7F8FA] p-0.5 text-[12px]">
+<button class="px-2.5 py-1 bg-white text-brand font-medium rounded-[4px] shadow-sm">全部样本</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary">提升显著 (82)</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary">轻微衰退 (6)</button>
+<button class="px-2.5 py-1 text-text-secondary hover:text-text-primary">持平 (40)</button>
+</div>
+<button class="h-[28px] px-2.5 border border-border bg-white text-text-secondary hover:text-text-primary text-[12px] rounded-[6px] flex items-center gap-1.5 transition-colors">
+<svg class="w-3.5 h-3.5 text-text-muted" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+<span>导出详细报表</span>
+</button>
+</div>
+</div>
+<!-- 表格主体 -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F9FAFC] border-b border-border text-text-secondary text-[12px] font-medium">
+<th class="py-2.5 px-4 w-[240px] shrink-0">样本</th>
+<th class="py-2.5 px-4 w-[340px]">基线输出 (Prompt v13 + Qwen2.5)</th>
+<th class="py-2.5 px-4 w-[340px]">候选输出 (Prompt v14 + DeepSeek-V3)</th>
+<th class="py-2.5 px-3 w-[110px] text-center">准确率分差</th>
+<th class="py-2.5 px-3 w-[110px] text-center">忠实度分差</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border text-[12px]"><!-- 样本 1 -->
+<tr class="hover:bg-[#FAFBFD] transition-colors">
+<td class="py-3 px-4 align-top">
+<div class="font-medium text-text-primary mb-1.5 flex items-center gap-1.5">
+<span class="text-brand font-semibold">CS-0142</span>
+<span class="text-text-secondary">已发货退款申请</span>
+</div>
+<div class="bg-[#F7F8FA] px-3 py-2.5 rounded-[4px] border border-border/80">
+<p class="text-text-secondary text-[11px] leading-[18px] line-clamp-2 m-0 p-0">
+        “用户询问订单已发货后如何申请退款。具体表述：“你好，我刚才看到订单已经在路上...”
+      </p>
+</div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-secondary leading-relaxed bg-white p-2.5 rounded-[4px] border border-border">
+      您好，包裹已经发出无法直接系统撤回。您可以等快递到了选择拒签，或者签收后再走退货流程提交运单。
+    </div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-primary leading-relaxed bg-[#F4F9FF] p-2.5 rounded-[4px] border border-[#D0E2FF]">
+      您好，请您先不要着急。针对已发货订单退款：1. 若包裹尚未派送，可联系客服尝试为您发起在途快递主动拦截；2. 若商品已送达，请您在快递员派送时直接拒收即可；3. 拦截成功退回后系统将在24小时内原路退回退款。
+    </div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.12
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.82 → 0.94</div>
+</div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.15
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.78 → 0.93</div>
+</div>
+</td>
+</tr>
+<!-- 样本 2 -->
+<tr class="hover:bg-[#FAFBFD] transition-colors">
+<td class="py-3 px-4 align-top">
+<div class="font-medium text-text-primary mb-1.5 flex items-center gap-1.5">
+<span class="text-brand font-semibold">CS-0141</span>
+<span class="text-text-secondary">运费险赔付到账周期</span>
+</div>
+<div class="bg-[#F7F8FA] px-3 py-2.5 rounded-[4px] border border-border/80">
+<p class="text-text-secondary text-[11px] leading-[18px] line-clamp-2 m-0 p-0">
+        “运费险赠送多长时间生效？提示已审核但未收到款，请帮我查询绑定银行卡退回周期。”
+      </p>
+</div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-secondary leading-relaxed bg-white p-2.5 rounded-[4px] border border-border">
+      运费险理赔通过后通常会在几个工作日内返回，请核对您的支付账户明细。如果很久没到请联系保险公司。
+    </div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-primary leading-relaxed bg-[#F4F9FF] p-2.5 rounded-[4px] border border-[#D0E2FF]">
+      运费险审核通过后，款项会在72小时内自动划拨至您付款的原支付渠道（银行卡或微信零钱）。已为您查询当前保单流水正在银行清算中，预计今晚20:00前入账，无需额外联系保险承保方。
+    </div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.08
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.86 → 0.94</div>
+</div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.11
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.81 → 0.92</div>
+</div>
+</td>
+</tr>
+<!-- 样本 3 -->
+<tr class="hover:bg-[#FAFBFD] transition-colors">
+<td class="py-3 px-4 align-top">
+<div class="font-medium text-text-primary mb-1.5 flex items-center gap-1.5">
+<span class="text-brand font-semibold">CS-0140</span>
+<span class="text-text-secondary">少发漏发补发流程</span>
+</div>
+<div class="bg-[#F7F8FA] px-3 py-2.5 rounded-[4px] border border-border/80">
+<p class="text-text-secondary text-[11px] leading-[18px] line-clamp-2 m-0 p-0">
+        “买了两件衣服只收到一件，包裹无破损，快递面单写的是1件重0.4kg，怎么处理？”
+      </p>
+</div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-secondary leading-relaxed bg-white p-2.5 rounded-[4px] border border-border">
+      请拍照外包装和面单发给客服核实，如核实属实会安排尽快帮您补发剩下的一件。
+    </div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-primary leading-relaxed bg-[#F4F9FF] p-2.5 rounded-[4px] border border-[#D0E2FF]">
+      非常抱歉给您带来不便！面单显示0.4kg判定为仓库拆单或分包发货。请您点击订单详情查看是否有「包裹2」物流单号；若仅有一个单号，请上传面单照片，系统将为您极速开启【漏发补寄】通道并补发专属优惠券。
+    </div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.05
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.88 → 0.93</div>
+</div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.07
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.84 → 0.91</div>
+</div>
+</td>
+</tr>
+<!-- 样本 4 -->
+<tr class="hover:bg-[#FAFBFD] transition-colors">
+<td class="py-3 px-4 align-top">
+<div class="font-medium text-text-primary mb-1.5 flex items-center gap-1.5">
+<span class="text-brand font-semibold">CS-0139</span>
+<span class="text-text-secondary">商品划痕换货</span>
+</div>
+<div class="bg-[#F7F8FA] px-3 py-2.5 rounded-[4px] border border-border/80">
+<p class="text-text-secondary text-[11px] leading-[18px] line-clamp-2 m-0 p-0">
+        “商品存在划痕但包装完好，要求换货并要求顺丰上门取件承担运费，能否当天重新发新货？”
+      </p>
+</div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-secondary leading-relaxed bg-white p-2.5 rounded-[4px] border border-border">
+      可以换货，提供顺丰上门取件服务且运费由商家承担。但新货必须等旧件退回仓库质检入库后才能发出，无法做到当天立即提前发新货。
+    </div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-primary leading-relaxed bg-[#FFFDF5] p-2.5 rounded-[4px] border border-[#FFE8A3]">
+      支持外观瑕疵免费换货！顺丰小哥将在4小时内免费上门取件。关于当天发新货：若您信用分良好可申请【极速闪电换货】，旧件寄出上传单号后立即为您派发全新商品，无需等待仓库质检完毕。
+    </div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-warning-light text-warning num-tabular border border-warning/20">
+        -0.03
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.93 → 0.90</div>
+</div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-warning-light text-warning num-tabular border border-warning/20">
+        -0.02
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.90 → 0.88</div>
+</div>
+</td>
+</tr>
+<!-- 样本 5 -->
+<tr class="hover:bg-[#FAFBFD] transition-colors">
+<td class="py-3 px-4 align-top">
+<div class="font-medium text-text-primary mb-1.5 flex items-center gap-1.5">
+<span class="text-brand font-semibold">CS-0138</span>
+<span class="text-text-secondary">发票抬头错填重开</span>
+</div>
+<div class="bg-[#F7F8FA] px-3 py-2.5 rounded-[4px] border border-border/80">
+<p class="text-text-secondary text-[11px] leading-[18px] line-clamp-2 m-0 p-0">
+        “发票抬头开错了，能否重新开具增值税专用发票？企业税号已变更，上个月的发票还能冲红重开吗？”
+      </p>
+</div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-secondary leading-relaxed bg-white p-2.5 rounded-[4px] border border-border">
+      跨月发票不能直接作废，只能走红字发票流程，需要你们财务在税务系统申请红字信息表后发给我们财务重新开具专票。
+    </div>
+</td>
+<td class="py-3 px-4 align-top">
+<div class="text-text-primary leading-relaxed bg-[#F4F9FF] p-2.5 rounded-[4px] border border-[#D0E2FF]">
+      支持跨月冲红重开增值税专用发票。具体流程：1. 贵司财务需先在全国增值税发票查验平台申请《开具红字发票信息表》；2. 将该信息表编号发至在线开票助手；3. 我司将在1个工作日内完成红字冲销并重新开具对应新税号专票电子版发送至邮箱。
+    </div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.09
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.83 → 0.92</div>
+</div>
+</td>
+<td class="py-3 px-3 align-top text-center">
+<div class="inline-block mt-2">
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-semibold bg-success-light text-success num-tabular border border-success/20">
+        +0.14
+      </span>
+<div class="text-[10px] text-text-muted mt-0.5 num-tabular">0.77 → 0.91</div>
+</div>
+</td>
+</tr></tbody>
+</table>
+</div>
+<!-- 表格分页底部 -->
+<div class="px-5 py-3 border-t border-border flex items-center justify-between text-[12px] text-text-secondary bg-[#FAFBFD]">
+<div class="flex items-center gap-2">
+<span>共 128 条记录</span>
+<span class="text-text-muted">|</span>
+<span>每页显示</span>
+<select class="border border-border rounded-[4px] bg-white px-2 py-1 text-[12px] focus:outline-none">
+<option>10 条</option>
+<option selected="">20 条</option>
+<option>50 条</option>
+</select>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2.5 py-1 border border-border bg-white rounded-[4px] text-text-muted cursor-not-allowed">上一页</button>
+<button class="px-2.5 py-1 bg-brand text-white font-medium rounded-[4px] num-tabular">1</button>
+<button class="px-2.5 py-1 border border-border bg-white text-text-secondary hover:bg-[#F2F3F5] rounded-[4px] num-tabular">2</button>
+<button class="px-2.5 py-1 border border-border bg-white text-text-secondary hover:bg-[#F2F3F5] rounded-[4px] num-tabular">3</button>
+<span class="px-1 text-text-muted">...</span>
+<button class="px-2.5 py-1 border border-border bg-white text-text-secondary hover:bg-[#F2F3F5] rounded-[4px] num-tabular">7</button>
+<button class="px-2.5 py-1 border border-border bg-white text-text-secondary hover:bg-[#F2F3F5] rounded-[4px]">下一页</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body>
+</html>

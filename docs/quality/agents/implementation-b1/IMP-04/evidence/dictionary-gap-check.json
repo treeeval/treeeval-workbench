@@ -1,0 +1,222 @@
+{
+  "checked_at": "2026-11-29",
+  "dictionary_js": "/path/to/langfuse-zh-ui/extension/dictionary.js",
+  "dictionary_json": "/path/to/treeeval-workbench/apps/gateway/public/dictionary.json",
+  "dictionary_js_sha256": "91b8359728891d90df57124c8eedd8cdaf89cd851db485086e5f657f2a8efe1b",
+  "dictionary_json_sha256": "c3beee11d43edb3ace4ff02cb6a96cc79adfc7dd2124c0f3f9c430088bbd5767",
+  "extension_entry_count": 493,
+  "gateway_entry_count": 510,
+  "extension_values_containing_langfuse": [
+    {
+      "key": "Langfuse Home",
+      "extension_value": "Langfuse 首页",
+      "gateway_value": "首页"
+    },
+    {
+      "key": "Star Langfuse",
+      "extension_value": "在 GitHub 收藏 Langfuse",
+      "gateway_value": "在 GitHub 收藏这个项目"
+    },
+    {
+      "key": "Test single prompts and model configurations via Langfuse UI.",
+      "extension_value": "通过 Langfuse 界面测试单个提示词和模型配置。",
+      "gateway_value": "在知微观测里测试单个提示词和模型配置。"
+    },
+    {
+      "key": "Set up an experiment webhook to start remote experiments from Langfuse. Your service receives the selected dataset and run config, executes the experiment, and posts results back.",
+      "extension_value": "设置实验 Webhook，从 Langfuse 启动远程实验。你的服务会接收所选数据集和运行配置，执行实验并回传结果。",
+      "gateway_value": "设置实验 Webhook，从知微观测启动远程实验。你的服务会收到数据集和运行配置，执行后把结果传回来。"
+    },
+    {
+      "key": "Keep experiment results in Langfuse",
+      "extension_value": "将实验结果保留在 Langfuse 中",
+      "gateway_value": "将实验结果保留在知微观测中"
+    },
+    {
+      "key": "On self-hosted Langfuse, the AI Gateway runs as a separate service. Deploy it next to your Langfuse instance to configure provider connections, models and gateway keys.",
+      "extension_value": "在自托管 Langfuse 中，AI 网关作为独立服务运行。请将它部署到 Langfuse 实例旁，以配置供应商连接、模型和网关密钥。",
+      "gateway_value": "自托管时，AI 网关是独立服务。部署好之后，可以配置供应商、模型和网关密钥。"
+    },
+    {
+      "key": "Get your API keys first, then ask your coding agent to add observability with Langfuse to your application.",
+      "extension_value": "先获取 API 密钥，然后让你的编程智能体为应用接入 Langfuse 可观测性。",
+      "gateway_value": "先拿到 API 密钥，再让编程助手把观测接到你的应用里。"
+    }
+  ],
+  "gateway_values_containing_langfuse": [],
+  "core_missing_terms": [
+    {
+      "area": "登录",
+      "english": "Last used",
+      "source": "langfuse/web/src/features/auth/SignInPage.tsx:969",
+      "source_line": "Last used",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "上次使用"
+    },
+    {
+      "area": "登录",
+      "english": "Invalid email address",
+      "source": "langfuse/web/src/features/auth/SignInPage.tsx:772",
+      "source_line": "message: \"Invalid email address\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "邮箱地址无效"
+    },
+    {
+      "area": "调用链列表",
+      "english": "Observation Levels",
+      "source": "langfuse/web/src/features/traces/TracesTable.tsx:818",
+      "source_line": "header: \"Observation Levels\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "观测级别"
+    },
+    {
+      "area": "调用链列表",
+      "english": "Session",
+      "source": "langfuse/web/src/features/traces/TracesTable.tsx:1001",
+      "source_line": "header: \"Session\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "会话"
+    },
+    {
+      "area": "调用链列表",
+      "english": "Action",
+      "source": "langfuse/web/src/features/traces/TracesTable.tsx:1249",
+      "source_line": "header: \"Action\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "操作"
+    },
+    {
+      "area": "会话列表",
+      "english": "Add to Annotation Queue",
+      "source": "langfuse/web/src/features/sessions/SessionsTable.tsx:565",
+      "source_line": "label: \"Add to Annotation Queue\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "加入人工标注队列"
+    },
+    {
+      "area": "提示词列表",
+      "english": "Versions",
+      "source": "langfuse/web/src/features/prompts/components/PromptTable.tsx:325",
+      "source_line": "header: \"Versions\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "版本数"
+    },
+    {
+      "area": "提示词列表",
+      "english": "Latest Version Created At",
+      "source": "langfuse/web/src/features/prompts/components/PromptTable.tsx:343",
+      "source_line": "header: \"Latest Version Created At\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "最新版本创建时间"
+    },
+    {
+      "area": "提示词列表",
+      "english": "Number of Observations (7d)",
+      "source": "langfuse/web/src/features/prompts/components/PromptTable.tsx:357",
+      "source_line": "header: \"Number of Observations (7d)\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "观测数（近 7 天）"
+    },
+    {
+      "area": "提示词列表",
+      "english": "Latest version per prompt",
+      "source": "langfuse/web/src/features/prompts/PromptsPage.tsx:143",
+      "source_line": "title: \"Latest version per prompt\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "每个提示词的最新版本"
+    },
+    {
+      "area": "提示词列表",
+      "english": "All versions",
+      "source": "langfuse/web/src/features/prompts/PromptsPage.tsx:149",
+      "source_line": "title: \"All versions\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "所有版本"
+    },
+    {
+      "area": "数据集列表",
+      "english": "Items",
+      "source": "langfuse/web/src/features/datasets/components/DatasetsTable.tsx:378",
+      "source_line": "header: \"Items\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "条目"
+    },
+    {
+      "area": "数据集列表",
+      "english": "Last Run",
+      "source": "langfuse/web/src/features/datasets/components/DatasetsTable.tsx:398",
+      "source_line": "header: \"Last Run\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "最近运行"
+    },
+    {
+      "area": "数据集列表",
+      "english": "Input Schema",
+      "source": "langfuse/web/src/features/datasets/components/DatasetsTable.tsx:404",
+      "source_line": "header: \"Input Schema\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "输入结构"
+    },
+    {
+      "area": "数据集列表",
+      "english": "Expected Output Schema",
+      "source": "langfuse/web/src/features/datasets/components/DatasetsTable.tsx:421",
+      "source_line": "header: \"Expected Output Schema\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "期望输出结构"
+    },
+    {
+      "area": "评估器列表",
+      "english": "Cost (7d)",
+      "source": "langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:433",
+      "source_line": "header: \"Cost (7d)\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "费用（近 7 天）"
+    },
+    {
+      "area": "评估器列表",
+      "english": "Created by",
+      "source": "langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:465",
+      "source_line": "header: \"Created by\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "创建者"
+    },
+    {
+      "area": "评估器列表",
+      "english": "Created at",
+      "source": "langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:474",
+      "source_line": "header: \"Created at\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "创建时间"
+    },
+    {
+      "area": "评估器列表",
+      "english": "Updated at",
+      "source": "langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:484",
+      "source_line": "header: \"Updated at\",",
+      "source_contains_term": true,
+      "in_dictionary_json": false,
+      "suggested_zh": "更新时间"
+    }
+  ],
+  "sidebar_and_settings_titles_missing": [],
+  "method": "Read source and compare exact dictionary keys. No browser or Docker."
+}

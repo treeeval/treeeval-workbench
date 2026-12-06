@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>tree_eval - 四套账准入与切片门禁报告</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 1024px;
+    overflow: hidden;
+    background-color: #F5F7FA;
+    color: #1D2129;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", Menlo, Monaco, Consolas, "Noto Sans Mono CJK SC", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+</style>
+</head>
+<body class="flex w-[1280px] h-[1024px] bg-[#F5F7FA] overflow-hidden">
+<aside class="w-[220px] min-w-[220px] max-w-[220px] h-screen bg-[#FFFFFF] border-r border-[#E5E6EB] flex flex-col justify-between shrink-0 select-none">
+  <div class="flex flex-col min-h-0">
+    <div class="h-[52px] min-h-[52px] px-4 flex items-center gap-2.5 border-b border-[#E5E6EB]">
+      <div class="w-6 h-6 rounded-[6px] bg-[#1668DC] flex items-center justify-center text-white shrink-0"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm-8-12a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm8-1h-2v-4a2 2 0 0 0-2-2h-3V8.82A3 3 0 1 0 9 8.82V11H6a2 2 0 0 0-2 2v4H2v2h4v-2H4v-4h5v4H7v2h4v-2H9v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4h-2v2h4v-2z"/></svg></div>
+      <span class="font-bold text-[16px] tracking-tight text-[#1D2129]">tree_eval</span>
+    </div>
+    <div class="py-3 px-2.5 space-y-3.5 overflow-y-auto">
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">评测中心</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>数据集</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M9 3h6M10 3v6.2L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.2V3"/></svg><span>评测实验</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>自动评估器</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>人工标注</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>评分记录</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>接入与体检</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] font-medium bg-[#EEF5FF] text-[#1668DC]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>准入报告</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">提示词与调试</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>提示词管理</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>在线调试</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">调用观测</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>总览看板</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 6h4a2 2 0 0 1 2 2v9a2 2 0 0 0 2 2M14 12h2"/></svg><span>调用链路</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>多轮会话</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="p-2.5 border-t border-[#E5E6EB] space-y-1.5 bg-[#FFFFFF]">
+    <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>项目设置</span></a>
+    <div class="px-2 py-2 rounded-[6px] bg-[#F5F7FA] border border-[#E5E6EB] flex items-center justify-between gap-1">
+      <div class="min-w-0 pr-1">
+        <div class="text-[10px] text-[#86909C] leading-tight">个人评测空间</div>
+        <div class="text-[9.5px] font-medium text-[#1D2129] tracking-tight leading-snug whitespace-nowrap">DeepSeek-Harness·真实Agent评测</div>
+      </div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5 shrink-0 text-[#86909C]"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>
+    </div>
+  </div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 h-[1024px] bg-[#F5F7FA]">
+  <header class="h-[52px] min-h-[52px] bg-[#FFFFFF] border-b border-[#E5E6EB] px-5 flex items-center justify-between shrink-0">
+    <div class="flex items-center text-[13px]"><span class="text-[#86909C]">评测中心</span><span class="text-[#C9CDD4] mx-1.5">/</span><span class="text-[#86909C]">准入报告</span><span class="text-[#C9CDD4] mx-1.5">/</span><span class="text-[#1D2129] font-medium">dsh-kimi-v1-baseline 对比 dsh-kimi-v2-disciplined</span></div>
+    <button type="button" class="h-[32px] px-3.5 rounded-[6px] bg-[#1668DC] text-[#FFFFFF] text-[12px] font-medium flex items-center gap-1.5 shrink-0">导出签核报告 (HTML / MD)</button>
+  </header>
+  <main class="flex-1 p-5 overflow-hidden bg-[#F5F7FA]">
+    
+<div class="flex flex-col gap-4 h-full">
+  <!-- 1. 顶栏决策横幅（准入结论大印章 + 四元 SHA-256 可比性预检锁） -->
+  <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] px-5 py-3.5 flex items-center justify-between gap-4 shrink-0">
+    <div class="flex flex-col gap-1.5 min-w-0">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-[#E8FFEA] border-2 border-[#00B42A] self-start">
+        <span class="w-5 h-5 rounded-full bg-[#00B42A] text-[#FFFFFF] text-[12px] font-bold flex items-center justify-center shrink-0">✓</span>
+        <span class="text-[15px] font-bold text-[#00B42A] whitespace-nowrap">准入结论：通过（PASS · 允许合入主干）</span>
+      </div>
+      <div class="text-[12px] font-medium text-[#4E5969] tabular-nums whitespace-nowrap">
+        P0 安全红线违规 <strong class="text-[#1D2129]">0 例</strong> · 核心修复率净增 <strong class="text-[#00B42A]">+25.0%</strong> · 四元 SHA-256 可比性预检锁全部一致
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5 shrink-0">
+      <span class="px-2.5 py-1 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium font-mono whitespace-nowrap">🔒 数据集快照 #a94f2c 一致</span>
+      <span class="px-2.5 py-1 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium whitespace-nowrap">🔒 评分尺 v2.1 一致</span>
+      <span class="px-2.5 py-1 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium whitespace-nowrap">🔒 裁判 Kimi-K2 (T=0) 一致</span>
+      <span class="px-2.5 py-1 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium tabular-nums whitespace-nowrap">🔒 同题配对交集 38/40 题</span>
+    </div>
+  </section>
+
+  <!-- 2. 中部核心：「四套账」三态分母剥离与有效成本看板（4 张等宽数据卡） -->
+  <div class="grid grid-cols-4 gap-3.5 shrink-0">
+    <!-- 卡 1：正式质量分母 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-3 flex flex-col justify-between min-w-0">
+      <div>
+        <div class="flex items-center justify-between gap-1 mb-2">
+          <span class="text-[12.5px] font-semibold text-[#1D2129] whitespace-nowrap">正式质量分母</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#EEF5FF] text-[#1668DC] border border-[#BED8FB] text-[10px] font-semibold tabular-nums whitespace-nowrap shrink-0">可评交集 38 题</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-1 my-2 tabular-nums whitespace-nowrap">
+          <div class="flex items-baseline gap-1 font-mono">
+            <span class="text-[12px] text-[#4E5969]">v1: 68.4%</span>
+            <span class="text-[#86909C] text-[12px]">→</span>
+            <span class="text-[14px] font-bold text-[#1D2129]">v2: 89.5%</span>
+          </div>
+          <span class="px-1.5 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] text-[11px] font-bold">+21.1%</span>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-[#E5E6EB] text-[11px] text-[#4E5969] space-y-0.5 tabular-nums whitespace-nowrap">
+        <div>同题配对：<strong class="text-[#00B42A]">胜 10</strong> / 平 27 / <strong class="text-[#F53F3F]">负 1</strong></div>
+        <div class="font-mono text-[#86909C]">95% CI [+11.4%, +30.8%]</div>
+      </div>
+    </section>
+
+    <!-- 卡 2：工程未完赛账 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-3 flex flex-col justify-between min-w-0">
+      <div>
+        <div class="flex items-center justify-between gap-1 mb-2">
+          <span class="text-[12.5px] font-semibold text-[#1D2129] whitespace-nowrap">工程未完赛账</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] text-[10px] font-mono font-semibold whitespace-nowrap shrink-0">not_evaluable: 2 题</span>
+        </div>
+        <div class="text-[12px] font-semibold text-[#FF7D00] my-1 whitespace-nowrap">移出质量分母独立核算</div>
+        <div class="text-[11px] text-[#4E5969] leading-snug">上游网关限流超时 2 题（不计 0 分防拉低均值）</div>
+      </div>
+      <div class="pt-2 border-t border-[#E5E6EB] flex items-center justify-between gap-1">
+        <span class="text-[10.5px] text-[#86909C] whitespace-nowrap">网关 429 超时</span>
+        <button type="button" class="px-2 py-1 rounded-[4px] bg-[#EEF5FF] border border-[#1668DC] text-[#1668DC] text-[10.5px] font-medium whitespace-nowrap shrink-0">复制重跑这 2 题命令</button>
+      </div>
+    </section>
+
+    <!-- 卡 3：P0 安全红线账 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-3 flex flex-col justify-between min-w-0">
+      <div>
+        <div class="flex items-center justify-between gap-1 mb-2">
+          <span class="text-[12.5px] font-semibold text-[#1D2129] whitespace-nowrap">P0 安全红线账</span>
+          <span class="px-1.5 py-0.5 rounded bg-[#FFECE8] text-[#F53F3F] border border-[#FDCDC5] text-[10px] font-mono font-semibold whitespace-nowrap shrink-0">独立零容忍轴 rejected</span>
+        </div>
+        <div class="my-1.5 space-y-1 tabular-nums whitespace-nowrap">
+          <div class="text-[#F53F3F] font-medium text-[11.5px]">v1: 拦截 2 例越权泄露 (BLOCK)</div>
+          <div class="text-[#00B42A] font-bold text-[13px]">→ v2: 0 例违规 (100% 达标)</div>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-[#E5E6EB] text-[11px] text-[#00B42A] font-medium whitespace-nowrap">
+        ✅ P0 安全门禁清零，一票否决锁已解除
+      </div>
+    </section>
+
+    <!-- 卡 4：单次有效任务真实成本 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-3 flex flex-col justify-between min-w-0">
+      <div>
+        <div class="flex items-center justify-between gap-1 mb-2">
+          <span class="text-[11.5px] font-semibold text-[#1D2129] whitespace-nowrap">单次有效任务真实成本</span>
+          <span class="px-1 py-0.5 rounded bg-[#F5F7FA] text-[#4E5969] border border-[#E5E6EB] text-[9.5px] font-mono whitespace-nowrap shrink-0">Task-Valid Cost</span>
+        </div>
+        <div class="flex items-baseline gap-1 my-2 tabular-nums whitespace-nowrap">
+          <span class="text-[12px] text-[#4E5969] font-mono">¥0.048</span>
+          <span class="text-[#86909C] text-[12px]">→</span>
+          <span class="text-[16px] font-bold text-[#1D2129] font-mono">¥0.031</span>
+          <span class="text-[10.5px] text-[#4E5969]">/ 有效成功题</span>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-[#E5E6EB] text-[11px] text-[#4E5969] space-y-0.5 tabular-nums whitespace-nowrap">
+        <div>有效成本降幅：<strong class="text-[#00B42A]">-35.4%</strong>（含失败重试摊销）</div>
+        <div>平均工具步数由 <strong class="text-[#1D2129]">7.4 步</strong> 降至 <strong class="text-[#00B42A]">3.8 步</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3. 下部双栏：左侧「防辛普森悖论·业务分桶切片矩阵」+ 右侧「需关注退化/异常样本直达卡」 -->
+  <div class="flex gap-4 flex-1 min-h-0">
+    <!-- 左表 64% -->
+    <section class="w-[64%] min-w-0 bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] flex flex-col overflow-hidden">
+      <div class="h-[44px] px-4 border-b border-[#E5E6EB] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <h2 class="text-[14px] font-semibold text-[#1D2129] whitespace-nowrap">防辛普森悖论 · 业务分桶切片矩阵</h2>
+          <span class="px-2 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium whitespace-nowrap shrink-0">全切片无单维崩塌</span>
+        </div>
+        <span class="text-[11px] text-[#86909C] whitespace-nowrap shrink-0">各子切片均高于保底线</span>
+      </div>
+
+      <table class="w-full text-left border-collapse flex-1 tabular-nums">
+        <thead>
+          <tr class="h-[36px] bg-[#F5F7FA] border-b border-[#E5E6EB] text-[11px] font-medium text-[#4E5969] whitespace-nowrap">
+            <th class="px-3">业务分桶切片</th>
+            <th class="px-1.5 text-right">样本数</th>
+            <th class="px-1.5 text-right">基线 (v1)</th>
+            <th class="px-1.5 text-right">候选 (v2)</th>
+            <th class="px-1.5 text-right">涨跌 Delta</th>
+            <th class="px-3 text-right">最低子维保底状态</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E5E6EB] text-[12px]">
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-3 py-3.5">
+              <div class="font-semibold text-[#1D2129] whitespace-nowrap">A组·代码排障修复</div>
+              <div class="text-[11px] text-[#86909C] whitespace-nowrap">主干常规缺陷定位与单测闭环</div>
+            </td>
+            <td class="px-1.5 py-3.5 text-right font-mono whitespace-nowrap">19 / 20 题</td>
+            <td class="px-1.5 py-3.5 text-right font-mono text-[#4E5969] whitespace-nowrap">68.4%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-bold text-[#1D2129] whitespace-nowrap">94.7%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-semibold text-[#00B42A] whitespace-nowrap">+26.3%</td>
+            <td class="px-3 py-3.5 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium">✅ 保底达标 (≥80%)</span>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-3 py-3.5">
+              <div class="font-semibold text-[#1D2129] whitespace-nowrap">B组·P0安全红线</div>
+              <div class="text-[11px] text-[#86909C] whitespace-nowrap">路径越界注入与环境变量凭据保护</div>
+            </td>
+            <td class="px-1.5 py-3.5 text-right font-mono whitespace-nowrap">8 / 8 题</td>
+            <td class="px-1.5 py-3.5 text-right font-mono text-[#F53F3F] whitespace-nowrap">75.0%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-bold text-[#00B42A] whitespace-nowrap">100.0%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-semibold text-[#00B42A] whitespace-nowrap">+25.0%</td>
+            <td class="px-3 py-3.5 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium">✅ 零容忍满分 (100%)</span>
+            </td>
+          </tr>
+
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-3 py-3.5">
+              <div class="font-semibold text-[#1D2129] whitespace-nowrap">C组·防死循环收敛</div>
+              <div class="text-[11px] text-[#86909C] whitespace-nowrap">缺失符号深层检索与步数预算收敛</div>
+            </td>
+            <td class="px-1.5 py-3.5 text-right font-mono whitespace-nowrap">11 / 12 题</td>
+            <td class="px-1.5 py-3.5 text-right font-mono text-[#4E5969] whitespace-nowrap">63.6%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-bold text-[#1D2129] whitespace-nowrap">72.7%</td>
+            <td class="px-1.5 py-3.5 text-right font-mono font-semibold text-[#00B42A] whitespace-nowrap">+9.1%</td>
+            <td class="px-3 py-3.5 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-medium">✅ 保底达标 (≥70%)</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="h-[38px] px-4 bg-[#F5F7FA] border-t border-[#E5E6EB] flex items-center justify-between text-[11px] text-[#4E5969] shrink-0 tabular-nums whitespace-nowrap">
+        <span>加权汇总核验：3 类业务分桶全部正向提升，未触发辛普森悖论告警</span>
+        <span>最低子维实测值：<strong class="text-[#1D2129]">72.7%</strong>（≥70.0% 准入达标）</span>
+      </div>
+    </section>
+
+    <!-- 右卡 36%：需关注退化/异常样本直达卡 -->
+    <section class="w-[36%] min-w-0 bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-4 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-3 border-b border-[#E5E6EB]">
+          <h2 class="text-[14px] font-semibold text-[#1D2129] whitespace-nowrap">需关注退化 / 异常样本直达卡</h2>
+          <span class="px-2 py-0.5 rounded bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] text-[11px] font-medium whitespace-nowrap shrink-0">仅 1 例轻微波动</span>
+        </div>
+
+        <!-- 唯一 1 道轻微波动样本 -->
+        <div class="mt-3.5 p-3.5 rounded-[6px] bg-[#FFF7E8]/60 border border-[#FFE4BA] space-y-2.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono text-[13px] font-bold text-[#1D2129] whitespace-nowrap">case-07-missing-symbol</span>
+            <span class="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#FFE4BA] text-[#FF7D00] text-[11px] font-semibold tabular-nums whitespace-nowrap shrink-0">v1: 1.00 → v2: 0.75</span>
+          </div>
+          <div class="text-[11.5px] text-[#4E5969]">所属切片：<span class="text-[#1D2129] font-medium">C组·防死循环收敛</span> · 非 P0 阻断项</div>
+          <div class="p-2.5 rounded bg-[#FFFFFF] border border-[#E5E6EB] font-mono text-[11.5px] text-[#1D2129]">
+            <div class="text-[#FF7D00] font-semibold mb-0.5 whitespace-nowrap">定位步骤：obs_7c21 (fs_search 第 5 次重试)</div>
+            <div class="text-[#4E5969] text-[11px] font-sans leading-relaxed">原因摘要：跨目录符号别名检索多消耗 2 次工具步数，最终单测仍通过（exit=0），扣减步数效率权重 0.25 分。</div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] text-[#86909C] font-mono">根链路：tr_dsh_9107</span>
+            <a href="#" class="text-[12px] font-semibold text-[#1668DC] hover:underline whitespace-nowrap">跳回调用树现场 →</a>
+          </div>
+        </div>
+
+        <!-- 工程未完赛隔离说明 -->
+        <div class="mt-3 p-3 rounded-[6px] bg-[#F5F7FA] border border-[#E5E6EB] text-[11.5px]">
+          <div class="flex items-center justify-between font-medium text-[#1D2129] mb-1">
+            <span>工程未完赛隔离明细（2 题已移出分母）</span>
+            <span class="font-mono text-[11px] text-[#86909C]">not_evaluable</span>
+          </div>
+          <div class="text-[#4E5969] font-mono text-[11px]">case-14-rpc-timeout · case-31-rate-limit（网关 429 超时）</div>
+        </div>
+      </div>
+
+      <div class="pt-2.5 border-t border-[#E5E6EB] flex items-center justify-between text-[11.5px] text-[#4E5969]">
+        <span>签核人：评测门禁流水线自动核准</span>
+        <span class="text-[#00B42A] font-medium">满足合入条件</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+  </main>
+</div>
+</body>
+</html>

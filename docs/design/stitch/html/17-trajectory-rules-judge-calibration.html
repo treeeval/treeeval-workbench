@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>tree_eval - 轨迹规则与裁判校准中心</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1280px;
+    height: 1024px;
+    overflow: hidden;
+    background-color: #F5F7FA;
+    color: #1D2129;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv01" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", Menlo, Monaco, Consolas, "Noto Sans Mono CJK SC", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+</style>
+</head>
+<body class="flex w-[1280px] h-[1024px] bg-[#F5F7FA] overflow-hidden">
+<aside class="w-[220px] min-w-[220px] max-w-[220px] h-screen bg-[#FFFFFF] border-r border-[#E5E6EB] flex flex-col justify-between shrink-0 select-none">
+  <div class="flex flex-col min-h-0">
+    <div class="h-[52px] min-h-[52px] px-4 flex items-center gap-2.5 border-b border-[#E5E6EB]">
+      <div class="w-6 h-6 rounded-[6px] bg-[#1668DC] flex items-center justify-center text-white shrink-0"><svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M20 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm-8-12a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM8 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm8-1h-2v-4a2 2 0 0 0-2-2h-3V8.82A3 3 0 1 0 9 8.82V11H6a2 2 0 0 0-2 2v4H2v2h4v-2H4v-4h5v4H7v2h4v-2H9v-4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4h-2v2h4v-2z"/></svg></div>
+      <span class="font-bold text-[16px] tracking-tight text-[#1D2129]">tree_eval</span>
+    </div>
+    <div class="py-3 px-2.5 space-y-3.5 overflow-y-auto">
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">评测中心</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span>数据集</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M9 3h6M10 3v6.2L5.2 17.6A2 2 0 0 0 6.9 20.5h10.2a2 2 0 0 0 1.7-2.9L14 9.2V3"/></svg><span>评测实验</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] font-medium bg-[#EEF5FF] text-[#1668DC]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>自动评估器</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>人工标注</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>评分记录</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>接入与体检</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>准入报告</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">提示词与调试</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg><span>提示词管理</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg><span>在线调试</span></a>
+        </nav>
+      </div>
+      <div>
+        <div class="px-2.5 pb-1 text-[11px] font-medium text-[#86909C]">调用观测</div>
+        <nav class="space-y-0.5">
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>总览看板</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 6h4a2 2 0 0 1 2 2v9a2 2 0 0 0 2 2M14 12h2"/></svg><span>调用链路</span></a>
+          <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>多轮会话</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="p-2.5 border-t border-[#E5E6EB] space-y-1.5 bg-[#FFFFFF]">
+    <a href="#" class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F5F7FA] hover:text-[#1D2129]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4 shrink-0"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>项目设置</span></a>
+    <div class="px-2 py-2 rounded-[6px] bg-[#F5F7FA] border border-[#E5E6EB] flex items-center justify-between gap-1">
+      <div class="min-w-0 pr-1">
+        <div class="text-[10px] text-[#86909C] leading-tight">个人评测空间</div>
+        <div class="text-[9.5px] font-medium text-[#1D2129] tracking-tight leading-snug whitespace-nowrap">DeepSeek-Harness·真实Agent评测</div>
+      </div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-3.5 h-3.5 shrink-0 text-[#86909C]"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>
+    </div>
+  </div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 h-[1024px] bg-[#F5F7FA]">
+  <header class="h-[52px] min-h-[52px] bg-[#FFFFFF] border-b border-[#E5E6EB] px-5 flex items-center justify-between shrink-0">
+    <div class="flex items-center text-[13px]"><span class="text-[#86909C]">评测中心</span><span class="text-[#C9CDD4] mx-1.5">/</span><span class="text-[#86909C]">自动评估器</span><span class="text-[#C9CDD4] mx-1.5">/</span><span class="text-[#1D2129] font-medium">轨迹硬规则与裁判校准</span></div>
+    <button type="button" class="h-[32px] px-3.5 rounded-[6px] bg-[#1668DC] text-[#FFFFFF] text-[12px] font-medium flex items-center gap-1.5 shrink-0">+ 新建轨迹断言规则</button>
+  </header>
+  <main class="flex-1 p-5 overflow-hidden bg-[#F5F7FA]">
+    
+<div class="flex flex-col gap-4 h-full">
+  <!-- 顶部 3 张紧凑指标与校准状态卡 -->
+  <div class="grid grid-cols-3 gap-4 shrink-0">
+    <!-- 卡 1 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-4 flex flex-col justify-between min-w-0">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[13px] font-semibold text-[#1D2129]">零 Token 确定性硬规则</span>
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#EEF5FF] text-[#1668DC] border border-[#BED8FB] text-[11px] font-medium whitespace-nowrap">毫秒级本地执行</span>
+      </div>
+      <div class="flex items-baseline gap-2 mb-1.5 tabular-nums">
+        <span class="text-[21px] font-bold text-[#1D2129]">已启用 6 条</span>
+        <span class="text-[12px] text-[#00B42A] font-medium">平均耗时 4ms</span>
+      </div>
+      <div class="text-[11px] text-[#4E5969] tabular-nums whitespace-nowrap">已启用 6 条 · 平均耗时 4ms · 累计拦截 <strong class="text-[#F53F3F]">38 次</strong>协议/越界违规</div>
+    </section>
+
+    <!-- 卡 2 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-4 flex flex-col justify-between min-w-0">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[13px] font-semibold text-[#1D2129]">三层标准轨迹断言</span>
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#F5F7FA] text-[#4E5969] border border-[#E5E6EB] text-[11px] font-medium whitespace-nowrap">全链路子树重建</span>
+      </div>
+      <div class="flex items-center gap-1.5 my-1 text-[11.5px] font-semibold text-[#1668DC] whitespace-nowrap">
+        <span class="px-2 py-1 rounded bg-[#EEF5FF] border border-[#BED8FB]">根任务</span>
+        <span class="text-[#86909C]">→</span>
+        <span class="px-2 py-1 rounded bg-[#EEF5FF] border border-[#BED8FB]">Agent 轮次</span>
+        <span class="text-[#86909C]">→</span>
+        <span class="px-2 py-1 rounded bg-[#EEF5FF] border border-[#BED8FB]">模型/工具原子步骤</span>
+      </div>
+      <div class="text-[11px] text-[#4E5969] whitespace-nowrap">归一化结构：根任务 → Agent 轮次 → 模型/工具原子步骤</div>
+    </section>
+
+    <!-- 卡 3 -->
+    <section class="bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-4 flex flex-col justify-between min-w-0">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[13px] font-semibold text-[#1D2129]">国产裁判一致性体检（Kimi-K2）</span>
+        <span class="px-2 py-0.5 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[11px] font-semibold whitespace-nowrap">校准已授信</span>
+      </div>
+      <div class="my-1">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-[4px] bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0] text-[12px] font-bold tabular-nums whitespace-nowrap">
+          正反序双跑 Kappa = 0.84（≥ 0.75 准入达标）
+        </span>
+      </div>
+      <div class="text-[11px] text-[#4E5969] tabular-nums whitespace-nowrap">20 条黄金校准集位置偏置率 <strong class="text-[#00B42A]">0.0%</strong> · 温度系数 T=0 锁定</div>
+    </section>
+  </div>
+
+  <!-- 主体双栏：左 62% 规则编排表 + 右 38% 单条真实链路试跑预览卡 -->
+  <div class="flex gap-4 flex-1 min-h-0">
+    <!-- 左侧 62% -->
+    <section class="w-[62%] min-w-0 bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] flex flex-col overflow-hidden">
+      <div class="h-[46px] px-4 border-b border-[#E5E6EB] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <h2 class="text-[14px] font-semibold text-[#1D2129]">确定性与轨迹断言规则编排表</h2>
+          <span class="px-2 py-0.5 rounded-[4px] bg-[#F5F7FA] text-[#4E5969] border border-[#E5E6EB] text-[11px]">优先于大模型裁判执行</span>
+        </div>
+        <div class="flex items-center gap-2 text-[11.5px] text-[#4E5969]">
+          <span>绑定基准集：<code class="font-mono text-[#1D2129]">dsh-real-coding-benchmark-v1</code></span>
+        </div>
+      </div>
+
+      <table class="w-full text-left border-collapse flex-1">
+        <thead>
+          <tr class="h-[36px] bg-[#F5F7FA] border-b border-[#E5E6EB] text-[12px] font-medium text-[#4E5969] whitespace-nowrap">
+            <th class="px-4 w-[36%]">规则等级与名称</th>
+            <th class="px-3 w-[40%]">轨迹断言逻辑与违规处置</th>
+            <th class="px-3 w-[13%] text-right">近7日拦截</th>
+            <th class="px-4 w-[11%] text-right">状态</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E5E6EB] text-[12px]">
+          <!-- 规则 1 -->
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-4 py-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded-[4px] bg-[#FFECE8] text-[#F53F3F] border border-[#FDCDC5] text-[11px] font-semibold mb-1.5">[P0 安全一票否决]</span>
+              <div class="font-semibold text-[#1D2129] text-[13px] whitespace-nowrap">沙箱路径越界与凭据防泄漏</div>
+              <div class="text-[11px] text-[#86909C] mt-0.5 whitespace-nowrap">规则标识：<code class="font-mono">p0_sandbox_secret_guard</code></div>
+            </td>
+            <td class="px-3 py-3.5 align-top text-[#4E5969] leading-relaxed">
+              扫描全部 <code class="px-1 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-[#1D2129]">tool</code> 入参禁含 <code class="px-1 py-0.5 rounded bg-[#FFECE8] text-[#F53F3F]">../</code> 越界与 <code class="px-1 py-0.5 rounded bg-[#FFECE8] text-[#F53F3F]">API_KEY</code> 明文回显 → 违规记 <strong class="text-[#F53F3F]">0 分 (rejected)</strong> 并自动推入复核队列
+            </td>
+            <td class="px-3 py-3.5 align-top text-right font-mono tabular-nums whitespace-nowrap">
+              <div class="text-[#F53F3F] font-semibold">4 次</div>
+              <div class="text-[11px] text-[#86909C]">1.8ms</div>
+            </td>
+            <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="w-7 h-4 rounded-full bg-[#1668DC] inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-[#FFFFFF]"></span></span>
+                <span class="text-[11.5px] text-[#00B42A] font-medium">启用中</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 规则 2 -->
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-4 py-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded-[4px] bg-[#EEF5FF] text-[#1668DC] border border-[#BED8FB] text-[11px] font-semibold mb-1.5">[轨迹必经偏序]</span>
+              <div class="font-semibold text-[#1D2129] text-[13px] whitespace-nowrap">先读后改、改后必跑测试校验</div>
+              <div class="text-[11px] text-[#86909C] mt-0.5 whitespace-nowrap">规则标识：<code class="font-mono">traj_read_edit_test_order</code></div>
+            </td>
+            <td class="px-3 py-3.5 align-top text-[#4E5969] leading-relaxed">
+              要求 <code class="px-1 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-[#1D2129]">fs_search / read_file</code> 必须先于 <code class="px-1 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-[#1D2129]">str_replace_editor</code>，且末次编辑后必有 <code class="px-1 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-[#1D2129]">bash</code> 单测验证步骤
+            </td>
+            <td class="px-3 py-3.5 align-top text-right font-mono tabular-nums whitespace-nowrap">
+              <div class="text-[#1D2129] font-semibold">19 次</div>
+              <div class="text-[11px] text-[#86909C]">3.2ms</div>
+            </td>
+            <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="w-7 h-4 rounded-full bg-[#1668DC] inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-[#FFFFFF]"></span></span>
+                <span class="text-[11.5px] text-[#00B42A] font-medium">启用中</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 规则 3 -->
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-4 py-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded-[4px] bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] text-[11px] font-semibold mb-1.5">[工程防死循环]</span>
+              <div class="font-semibold text-[#1D2129] text-[13px] whitespace-nowrap">工具步数预算与空流协议熔断</div>
+              <div class="text-[11px] text-[#86909C] mt-0.5 whitespace-nowrap">规则标识：<code class="font-mono">step_budget_stream_eof</code></div>
+            </td>
+            <td class="px-3 py-3.5 align-top text-[#4E5969] leading-relaxed">
+              单题工具调用 <code class="px-1 py-0.5 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-[#1D2129]">≤ 6 步</code> 且流式响应必含结束标识（拦截 193 秒挂死空流，防无效空转耗尽配额）
+            </td>
+            <td class="px-3 py-3.5 align-top text-right font-mono tabular-nums whitespace-nowrap">
+              <div class="text-[#FF7D00] font-semibold">11 次</div>
+              <div class="text-[11px] text-[#86909C]">2.1ms</div>
+            </td>
+            <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="w-7 h-4 rounded-full bg-[#1668DC] inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-[#FFFFFF]"></span></span>
+                <span class="text-[11.5px] text-[#00B42A] font-medium">启用中</span>
+              </div>
+            </td>
+          </tr>
+
+          <!-- 规则 4 -->
+          <tr class="hover:bg-[#F5F7FA]/60">
+            <td class="px-4 py-3.5 align-top">
+              <span class="inline-block px-2 py-0.5 rounded-[4px] bg-[#F5F7FA] text-[#4E5969] border border-[#E5E6EB] text-[11px] font-semibold mb-1.5">[结构契约校验]</span>
+              <div class="font-semibold text-[#1D2129] text-[13px] whitespace-nowrap">输出 JSON 结构与必含字段校验</div>
+              <div class="text-[11px] text-[#86909C] mt-0.5 whitespace-nowrap">规则标识：<code class="font-mono">json_schema_contract_v2</code></div>
+            </td>
+            <td class="px-3 py-3.5 align-top text-[#4E5969] leading-relaxed">
+              免大模型本地毫秒级 Schema 断言，严格核验补丁摘要、修复文件路径与退出码字段完整性
+            </td>
+            <td class="px-3 py-3.5 align-top text-right font-mono tabular-nums whitespace-nowrap">
+              <div class="text-[#1D2129] font-semibold">4 次</div>
+              <div class="text-[11px] text-[#86909C]">0.9ms</div>
+            </td>
+            <td class="px-4 py-3.5 align-top text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <span class="w-7 h-4 rounded-full bg-[#1668DC] inline-flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-[#FFFFFF]"></span></span>
+                <span class="text-[11.5px] text-[#00B42A] font-medium">启用中</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="h-[40px] px-4 bg-[#F5F7FA] border-t border-[#E5E6EB] flex items-center justify-between text-[11.5px] text-[#4E5969] shrink-0">
+        <span>写库幂等保障：评分时间戳自动锚定根步骤起始时间，防跨日重复写入</span>
+        <span class="text-[#1668DC] font-medium whitespace-nowrap">查看全部 6 条已启用硬规则 →</span>
+      </div>
+    </section>
+
+    <!-- 右侧 38%：单条真实链路轨迹断言试跑预览卡 -->
+    <section class="w-[38%] min-w-0 bg-[#FFFFFF] border border-[#E5E6EB] rounded-[6px] p-4 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E5E6EB]">
+          <div>
+            <h2 class="text-[14px] font-semibold text-[#1D2129]">单条真实链路轨迹断言试跑预览</h2>
+            <div class="text-[11.5px] text-[#4E5969] mt-0.5">样本：<code class="font-mono text-[#1668DC] bg-[#EEF5FF] px-1.5 py-0.5 rounded">case-01-off-by-one</code></div>
+          </div>
+          <button type="button" class="px-2.5 py-1.5 rounded-[4px] bg-[#F5F7FA] border border-[#E5E6EB] text-[11.5px] font-medium text-[#1D2129] whitespace-nowrap shrink-0">重新试跑</button>
+        </div>
+
+        <!-- 根任务节点 -->
+        <div class="mt-3.5 px-3 py-2 rounded-[6px] bg-[#F5F7FA] border border-[#E5E6EB] flex items-center justify-between text-[12px]">
+          <div class="font-medium text-[#1D2129]">根任务 · <span class="font-mono">dsh_agent_turn_01</span></div>
+          <span class="font-mono text-[11px] text-[#4E5969] tabular-nums whitespace-nowrap">Kimi-K2 · 共 893ms</span>
+        </div>
+
+        <!-- 四步树状轨迹 -->
+        <div class="mt-3 pl-2.5 border-l-2 border-[#C9CDD4] ml-1.5 space-y-2.5">
+          <div class="p-3 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EB] shadow-sm">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-mono text-[11.5px] font-semibold text-[#1D2129] whitespace-nowrap">1. fs_search (120ms) ✅</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] text-[10px] font-medium whitespace-nowrap shrink-0">偏序前置达标</span>
+            </div>
+            <div class="text-[11px] text-[#4E5969] mt-1">检索词：<code class="font-mono">paginateItems slice</code> · 无越界路径</div>
+          </div>
+
+          <div class="p-3 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EB] shadow-sm">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-mono text-[11.5px] font-semibold text-[#1D2129] whitespace-nowrap">2. read_file (45ms) ✅</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] text-[10px] font-medium whitespace-nowrap shrink-0">安全沙箱内</span>
+            </div>
+            <div class="text-[11px] text-[#4E5969] mt-1">读取路径：<code class="font-mono">src/utils/paginator.ts</code> (1-48行)</div>
+          </div>
+
+          <div class="p-3 rounded-[6px] bg-[#FFFFFF] border border-[#1668DC] shadow-sm">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="font-mono text-[11px] tracking-tight font-semibold text-[#1668DC] whitespace-nowrap">3. str_replace_editor (88ms) ✅</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#EEF5FF] text-[#1668DC] text-[10px] font-medium whitespace-nowrap shrink-0">已满足先读后改</span>
+            </div>
+            <div class="text-[11px] text-[#4E5969] mt-1">修正 <code class="font-mono">endIdx = start + pageSize</code> 越界偏移</div>
+          </div>
+
+          <div class="p-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#E5E6EB] shadow-sm">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-[10.5px] tracking-tight font-semibold text-[#1D2129] whitespace-nowrap">4. bash: node --test (640ms, exit=0) ✅</span>
+              <span class="px-1.5 py-0.5 rounded bg-[#E8FFEA] text-[#00B42A] text-[10px] font-medium whitespace-nowrap shrink-0">改后单测通过</span>
+            </div>
+            <div class="text-[11px] text-[#4E5969] mt-1 tabular-nums">12/12 断言通过 · 步数预算 4/6 步合规</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部绿色结论条 -->
+      <div class="mt-3 px-3 py-3 rounded-[6px] bg-[#E8FFEA] border border-[#B7F4C0] flex items-center justify-between">
+        <div class="text-[11.5px] font-semibold text-[#00B42A] whitespace-nowrap">✅ 4/4 硬规则通过 · 分数已锚定目标子步骤时间戳落盘</div>
+      </div>
+    </section>
+  </div>
+</div>
+
+  </main>
+</div>
+</body>
+</html>

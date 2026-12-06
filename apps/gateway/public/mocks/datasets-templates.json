@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "id": "qa",
+      "name": "问答 / 理想输出集",
+      "description": "标准问答、客服话术和知识回答。",
+      "rowCount": 8,
+      "columns": [
+        "input",
+        "expected_output"
+      ],
+      "downloadUrl": "/brand/templates/datasets/qa/download"
+    },
+    {
+      "id": "agent",
+      "name": "Agent 轨迹评测集",
+      "description": "多轮工具调用与最终回复。",
+      "rowCount": 6,
+      "columns": [
+        "input",
+        "expected_output",
+        "metadata"
+      ],
+      "downloadUrl": "/brand/templates/datasets/agent/download"
+    }
+  ]
+}

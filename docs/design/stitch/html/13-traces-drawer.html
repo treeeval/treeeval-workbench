@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+-apple-system,+BlinkMacSystemFont,+'PingFang+SC',+'Microsoft+YaHei',+sans-serif:wght@100..900&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary-container":"#6bfd6a","primary":"#0050b2","on-tertiary-fixed":"#311300","error":"#ba1a1a","on-primary-container":"#ecefff","error-container":"#ffdad6","surface-container-lowest":"#ffffff","on-tertiary-container":"#ffece2","outline-variant":"#c2c6d6","surface-bright":"#f9f9ff","surface-variant":"#dfe2ed","outline":"#727785","on-tertiary":"#ffffff","tertiary-container":"#ae5300","tertiary-fixed":"#ffdbc8","on-primary-fixed":"#001a43","tertiary":"#894000","primary-fixed-dim":"#aec6ff","surface-container":"#ebedf9","inverse-surface":"#2c3039","on-secondary-fixed-variant":"#00530e","on-primary":"#ffffff","secondary-fixed-dim":"#4ee253","on-surface-variant":"#424754","on-error":"#ffffff","on-secondary":"#ffffff","on-tertiary-fixed-variant":"#733500","surface-container-highest":"#dfe2ed","on-secondary-fixed":"#002203","primary-container":"#1668dc","tertiary-fixed-dim":"#ffb689","surface-container-high":"#e5e8f3","inverse-primary":"#aec6ff","surface":"#f9f9ff","surface-container-low":"#f1f3ff","secondary":"#006e16","on-background":"#181c23","secondary-fixed":"#72ff70","surface-dim":"#d7dae5","inverse-on-surface":"#eef0fc","primary-fixed":"#d8e2ff","on-error-container":"#93000a","on-primary-fixed-variant":"#004397","on-surface":"#181c23","background":"#f9f9ff","surface-tint":"#0059c5","on-secondary-container":"#007317"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"16px","margin-page":"20px","space-sm":"8px","space-md":"12px","space-xl":"24px","space-xs":"4px","margin":"16px","gutter":"16px","gutter-dense":"12px"},"fontFamily":{"label-sm":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"headline-sm":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"headline-xl":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"body-sm":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"body-md":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"body-lg":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"headline-lg":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""],"code-sm":["\"JetBrains Mono, Menlo, Monaco, Consolas, monospace\""],"label-md":["\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""]},"fontSize":{"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-xl":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-md":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["14px",{"lineHeight":"22px","fontWeight":"400"}],"headline-lg":["20px",{"lineHeight":"28px","fontWeight":"600"}],"code-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["13px",{"lineHeight":"20px","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[220px] bg-surface-container-lowest z-50 flex flex-col border-r border-[#E5E6EB]"><div class="h-[52px] px-space-lg flex items-center gap-space-sm border-b border-[#E5E6EB] flex-shrink-0"><div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm"><span class="material-symbols-outlined text-[16px]">account_tree</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-primary-container font-bold">tree_eval</span></div><div class="flex-1 overflow-y-auto px-space-sm py-space-md space-y-space-md"><div class="space-y-space-xs"><div class="px-space-sm py-1 font-label-sm text-label-sm text-outline uppercase tracking-wider">评测中心</div><nav class="space-y-0.5" data-active-classes="bg-[#EEF5FF] text-primary-container font-semibold"><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="dataset" href="#"><span class="material-symbols-outlined text-[16px]">folder_open</span><span>数据集</span></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="evaluation-experiments" href="#"><span class="material-symbols-outlined text-[16px]">science</span><span>评测实验</span></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="auto-evaluators" href="#"><span class="material-symbols-outlined text-[16px]">smart_toy</span><span>自动评估器</span></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="human-annotation" href="#"><span class="material-symbols-outlined text-[16px]">rate_review</span><span>人工标注</span></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="scoring-records" href="#"><span class="material-symbols-outlined text-[16px]">fact_check</span><span>评分记录</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-1 font-label-sm text-label-sm text-outline uppercase tracking-wider">提示词与调试</div><nav class="space-y-0.5" data-active-classes="bg-[#EEF5FF] text-primary-container font-semibold"><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="prompt-management" href="#"><span class="material-symbols-outlined text-[16px]">terminal</span><span>提示词管理</span></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="online-debugging" href="#"><span class="material-symbols-outlined text-[16px]">play_circle</span><span>在线调试</span></a></nav></div><div class="space-y-space-xs"><div class="px-space-sm py-1 font-label-sm text-label-sm text-outline uppercase tracking-wider">调用观测</div><nav class="space-y-0.5" data-active-classes="bg-[#EEF5FF] text-primary-container font-semibold"><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="observability-overview" href="#"><span class="material-symbols-outlined text-[16px]">insights</span><span>总览看板</span></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-1.5 rounded transition-colors relative bg-[#EEF5FF] text-primary-container font-semibold" data-path="call-traces" href="#"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px]">schema</span><span>调用链路</span></div></a><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="multi-turn-sessions" href="#"><span class="material-symbols-outlined text-[16px]">forum</span><span>多轮会话</span></a></nav></div></div><div class="border-t border-[#E5E6EB] p-space-sm bg-surface-container-lowest flex-shrink-0 space-y-1"><a class="flex items-center gap-2 px-space-sm py-1.5 rounded text-body-md font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="project-settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>项目设置</span></a><button class="w-full flex items-center justify-between p-space-sm rounded bg-surface-container-low hover:bg-surface-container text-left transition-colors border border-transparent hover:border-[#E5E6EB]" type="button"><div class="truncate"><div class="font-label-sm text-label-sm text-outline truncate">华东研发中心</div><div class="font-body-md text-body-md text-on-surface truncate font-medium">客服大模型项目</div></div><span class="material-symbols-outlined text-[16px] text-outline ml-1 flex-shrink-0">unfold_more</span></button></div></aside><div class="pl-[220px]"><header class="fixed top-0 left-[220px] right-0 h-[52px] bg-surface-container-lowest border-b border-[#E5E6EB] px-6 z-40 flex items-center justify-between"><div class="flex items-center gap-2 font-body-md text-body-md"><span class="text-outline">调用观测</span><span class="text-outline-variant">/</span><span class="font-label-md text-label-md text-on-surface font-semibold">调用链路</span></div><div class="flex items-center gap-3"><button class="h-8 px-space-sm rounded border border-[#E5E6EB] bg-surface-container-lowest text-on-surface font-body-sm text-body-sm flex items-center gap-1.5 hover:border-primary-container hover:text-primary-container transition-colors" type="button"><span class="material-symbols-outlined text-[16px] text-outline">schedule</span><span>近 24 小时</span><span class="material-symbols-outlined text-[14px] text-outline">expand_more</span></button><div class="h-8 px-2.5 rounded-full border border-[#E5E6EB] bg-surface-container-lowest flex items-center gap-2"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span></span><span class="font-label-sm text-label-sm text-on-surface-variant font-medium select-none">实时刷新</span></div><button aria-label="列设置" class="h-8 w-8 rounded border border-[#E5E6EB] bg-surface-container-lowest text-on-surface-variant hover:text-primary-container hover:border-primary-container flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">view_column</span></button><button class="h-8 px- space-sm px-2.5 rounded border border-[#E5E6EB] bg-surface-container-lowest text-on-surface font-body-sm text-body-sm flex items-center gap-1 hover:border-primary-container hover:text-primary-container transition-colors" type="button"><span class="material-symbols-outlined text-[16px] text-outline">download</span><span>导出 CSV</span></button></div></header><main class="w-full pt-[52px] bg-surface p-5 min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Search & Quick Filter Bar -->
+<section class="bg-surface-container-lowest rounded-[6px] border border-[#E5E6EB] p-4 mb-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col gap-3">
+<!-- Top line: Search input -->
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3 text-[18px] text-outline pointer-events-none select-none">search</span>
+<input class="w-full h-9 pl-9 pr-14 bg-surface-container-lowest border border-[#E5E6EB] rounded-[6px] font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[0_0_0_2px_rgba(22,104,220,0.15)] transition-all" id="trace-search-input" placeholder="搜索 Trace ID、输入/输出关键词，支持语法：model:deepseek score:&lt;0.6 latency:&gt;3s" type="text" value=""/>
+<div class="absolute right-2.5 flex items-center gap-1">
+<kbd class="px-1.5 py-0.5 rounded bg-surface-container font-code-sm text-[11px] text-on-surface-variant border border-[#E5E6EB] select-none shadow-sm">⌘K</kbd>
+</div>
+</div>
+<!-- Bottom line: Quick filter chips -->
+<div class="flex items-center justify-between flex-wrap gap-2 pt-0.5">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm text-outline mr-0.5 select-none">快捷筛查:</span>
+<!-- Active Filter Pill -->
+<button class="h-7 px-2.5 rounded-[4px] bg-[#EEF5FF] text-primary-container border border-primary-container/30 font-label-sm text-label-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>低分 (&lt;0.6)</span>
+<span class="px-1 py-0.2 rounded bg-primary-container/10 text-primary-container font-mono text-[11px] font-semibold">42</span>
+</button>
+<!-- Normal Pills -->
+<button class="h-7 px-2.5 rounded-[4px] bg-[#F2F3F5] text-on-surface-variant hover:bg-[#E5E6EB] font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer" type="button">
+<span>慢响应 (TTFT &gt;2s)</span>
+<span class="font-mono text-[11px] text-outline">19</span>
+</button>
+<button class="h-7 px-2.5 rounded-[4px] bg-[#F2F3F5] text-on-surface-variant hover:bg-[#E5E6EB] font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer" type="button">
+<span>高耗时 (&gt;5s)</span>
+<span class="font-mono text-[11px] text-outline">31</span>
+</button>
+<!-- Error Filter Pill -->
+<button class="h-7 px-2.5 rounded-[4px] bg-[#F2F3F5] hover:bg-[#FFECE8] hover:text-[#F53F3F] text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 transition-colors cursor-pointer group" type="button">
+<span>仅看报错</span>
+<span class="px-1 py-0.2 rounded bg-[#FFECE8] text-[#F53F3F] border border-[#FFCCC7] font-mono text-[11px] font-semibold">7</span>
+</button>
+</div>
+<!-- Clear filter -->
+<button class="flex items-center gap-1 font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors cursor-pointer select-none" type="button">
+<span class="material-symbols-outlined text-[15px]">filter_alt_off</span>
+<span>清空筛选</span>
+</button>
+</div>
+</section>
+<!-- Two-column Workspace -->
+<div class="flex gap-3 items-start w-full">
+<!-- Left: Collapsed 40px Filter Rail -->
+<aside class="w-[40px] shrink-0 bg-white rounded-[6px] border border-[#E5E6EB] py-3 flex flex-col items-center gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] select-none" title="展开筛选条件">
+<button class="w-7 h-7 rounded flex items-center justify-center text-[#1668DC] bg-[#EEF5FF] hover:bg-[#DCEBFF] transition-colors" title="展开筛选树" type="button"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+<div class="w-5 h-px bg-[#E5E6EB]"></div>
+<button class="w-7 h-7 rounded flex items-center justify-center text-[#4E5969] hover:bg-[#F2F3F5]" title="模型筛选" type="button"><span class="material-symbols-outlined text-[17px]">model_training</span></button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-[#4E5969] hover:bg-[#F2F3F5]" title="状态与报错" type="button"><span class="material-symbols-outlined text-[17px]">error_outline</span></button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-[#4E5969] hover:bg-[#F2F3F5]" title="评测得分" type="button"><span class="material-symbols-outlined text-[17px]">grade</span></button>
+<button class="w-7 h-7 rounded flex items-center justify-center text-[#4E5969] hover:bg-[#F2F3F5]" title="标签与环境" type="button"><span class="material-symbols-outlined text-[17px]">sell</span></button>
+</aside>
+<!-- Right: High-Density Trace Table Card -->
+<main class="flex-1 min-w-0 bg-surface-container-lowest rounded-[6px] border border-[#E5E6EB] shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col overflow-hidden">
+<!-- Toolbar / Header summary row -->
+<div class="h-11 px-4 flex items-center justify-between border-b border-[#E5E6EB] bg-surface-container-lowest">
+<div class="flex items-center gap-2.5">
+<span class="font-headline-sm text-sm text-on-surface font-semibold">调用记录列表</span>
+<span class="px-2 py-0.5 rounded-[4px] bg-[#EEF5FF] text-primary-container font-label-sm text-xs font-semibold">
+            42 条命中
+          </span>
+<span class="w-[1px] h-3.5 bg-[#E5E6EB] mx-1"></span>
+<span class="font-body-sm text-xs text-outline tabular-nums">
+            平均耗时: <strong class="text-on-surface font-mono font-medium">2.41s</strong>
+<span class="mx-1.5 text-outline-variant">|</span>
+            P95 TTFT: <strong class="text-on-surface font-mono font-medium">1.82s</strong>
+</span>
+</div>
+<div class="flex items-center gap-2">
+<!-- Refresh Interval indicator -->
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-[#F7F8FA] border border-[#E5E6EB] text-outline text-xs">
+<span class="material-symbols-outlined text-[14px] text-secondary">sync</span>
+<span class="font-label-sm text-xs text-on-surface-variant">自动轮询 (5s)</span>
+</div>
+<!-- Density Toggle -->
+<button class="w-7 h-7 rounded border border-[#E5E6EB] bg-surface-container-lowest text-on-surface-variant hover:text-primary-container hover:border-primary-container flex items-center justify-center transition-colors" title="切换列表密度" type="button">
+<span class="material-symbols-outlined text-[16px]">format_align_justify</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="w-full overflow-x-auto">
+<table class="w-full border-collapse text-left">
+<thead>
+<tr class="bg-[#F7F8FA] border-b border-[#E5E6EB] text-outline font-label-sm text-xs">
+<th class="py-2.5 px-3 font-medium whitespace-nowrap">调用时间</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap">链路名称 / Trace ID</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap">输入摘要</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap">输出摘要</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap">模型</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap text-right">耗时 / TTFT</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap text-right">Token</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap text-center">评测分</th>
+<th class="py-2.5 px-3 font-medium whitespace-nowrap text-center">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#E5E6EB] font-body-sm text-xs text-on-surface">
+<!-- Row 1 -->
+<tr class="h-10 bg-[#EEF5FF] border-l-[3px] border-l-primary-container transition-colors group cursor-pointer"><td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-primary-container font-medium tabular-nums">11-29 14:22:08</td><td class="py-2 px-3 whitespace-nowrap"><div class="flex items-center gap-1.5"><span class="text-on-surface font-semibold">客服退款意图识别</span><span class="font-code-sm text-primary-container font-medium hover:underline">tr_8f3a21</span></div></td><td class="py-2 px-3 max-w-[190px]"><div class="truncate text-on-surface font-medium" title="昨天拍的羽绒服还没发货，不想要了，怎么申请极速退款？">昨天拍的羽绒服还没发货，不想要了…</div></td><td class="py-2 px-3 max-w-[210px]"><div class="truncate text-on-surface-variant" title="您好，为您查询到订单未发货，可直接申请退款…">您好，为您查询到订单未发货，可直…</div></td><td class="py-2 px-3 whitespace-nowrap"><span class="px-1.5 py-0.5 bg-surface-container rounded-[3px] text-[11px] text-on-surface font-mono">DeepSeek-V3</span></td><td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums"><span class="text-[#FF7D00] font-medium">6.42s</span><span class="text-outline-variant">/</span><span class="text-outline">1.82s</span></td><td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">1,240 <span class="text-outline-variant">/</span> <span class="text-outline">310</span></td><td class="py-2 px-3 whitespace-nowrap text-center"><span class="inline-block px-2 py-0.5 rounded-[3px] font-code-sm font-semibold text-xs bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] tabular-nums">0.41</span></td><td class="py-2 px-3 whitespace-nowrap text-center"><button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button><span class="text-[#E5E6EB]">|</span><button class="text-primary-container font-medium text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button></td></tr>
+<!-- Row 2 (Slow & Low Score) -->
+<tr class="h-10 hover:bg-[#F2F3F5] transition-colors group bg-[#FFFDFD]">
+<td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-outline tabular-nums">
+                11-29 14:20:51
+              </td>
+<td class="py-2 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface font-medium">rag-policy-search</span>
+<span class="font-code-sm text-primary-container hover:underline cursor-pointer">tr_7b31e0</span>
+</div>
+</td>
+<td class="py-2 px-3 max-w-[190px]">
+<div class="truncate text-on-surface" title="2026 年差旅住宿一线城市报销上限？">
+                  2026 年差旅住宿一线城市报销上限？
+                </div>
+</td>
+<td class="py-2 px-3 max-w-[210px]">
+<div class="truncate text-on-surface-variant" title="根据最新制度，一线城市标准为 800 元/晚，需提供正规水单…">
+                  根据最新制度，一线城市标准为 800 元…
+                </div>
+</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="px-1.5 py-0.5 bg-[#F2F3F5] rounded-[3px] text-[11px] text-on-surface-variant font-mono">Qwen2.5-72B</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums">
+<span class="text-[#F53F3F] font-medium">3.18s</span>
+<span class="text-outline-variant">/</span>
+<span class="text-[#F53F3F]">2.35s</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">
+                4,820 <span class="text-outline-variant">/</span> <span class="text-outline">420</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<span class="inline-block px-2 py-0.5 rounded-[3px] font-code-sm font-semibold text-xs bg-[#FFECE8] text-[#F53F3F] border border-[#FFCCC7] tabular-nums">
+                  0.42
+                </span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button>
+<span class="text-[#E5E6EB]">|</span>
+<button class="text-on-surface-variant hover:text-primary-container text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button>
+</td>
+</tr>
+<!-- Row 3 (High Latency) -->
+<tr class="h-10 hover:bg-[#F2F3F5] transition-colors group">
+<td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-outline tabular-nums">
+                11-29 14:18:14
+              </td>
+<td class="py-2 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface font-medium">agent-order-check</span>
+<span class="font-code-sm text-primary-container hover:underline cursor-pointer">tr_5d09a4</span>
+</div>
+</td>
+<td class="py-2 px-3 max-w-[190px]">
+<div class="truncate text-on-surface" title="查一下上个月华东区退货率最高 SKU">
+                  查一下上个月华东区退货率最高 SKU
+                </div>
+</td>
+<td class="py-2 px-3 max-w-[210px]">
+<div class="truncate text-on-surface-variant" title="正在调用仓储聚合接口并生成明细报表…">
+                  正在调用仓储聚合接口并生成明细…
+                </div>
+</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="px-1.5 py-0.5 bg-[#F2F3F5] rounded-[3px] text-[11px] text-on-surface-variant font-mono">Doubao-1.5-Pro</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums">
+<span class="text-[#FF7D00] font-medium">6.85s</span>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">1.12s</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">
+                6,110 <span class="text-outline-variant">/</span> <span class="text-outline">890</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<span class="inline-block px-2 py-0.5 rounded-[3px] font-code-sm font-semibold text-xs bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] tabular-nums">
+                  0.78
+                </span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button>
+<span class="text-[#E5E6EB]">|</span>
+<button class="text-on-surface-variant hover:text-primary-container text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button>
+</td>
+</tr>
+<!-- Row 4 (Error) -->
+<tr class="h-10 hover:bg-[#F2F3F5] transition-colors group bg-[#FFF6F5]">
+<td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-outline tabular-nums">
+                11-29 14:15:02
+              </td>
+<td class="py-2 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface font-medium">rag-policy-search</span>
+<span class="font-code-sm text-primary-container hover:underline cursor-pointer">tr_2c14f9</span>
+</div>
+</td>
+<td class="py-2 px-3 max-w-[190px]">
+<div class="truncate text-on-surface" title="供应商年度框架协议续签审批流">
+                  供应商年度框架协议续签审批流
+                </div>
+</td>
+<td class="py-2 px-3 max-w-[210px]">
+<div class="truncate text-[#F53F3F] font-code-sm" title="[Error] 上游知识库检索超时 (504 Gateway Timeout)">
+                  [Error] 上游知识库检索超时 (504)
+                </div>
+</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="px-1.5 py-0.5 bg-[#F2F3F5] rounded-[3px] text-[11px] text-on-surface-variant font-mono">GLM-4-Plus</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums">
+<span class="text-[#F53F3F] font-medium">10.02s</span>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">-</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">
+                980 <span class="text-outline-variant">/</span> <span class="text-outline">0</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<span class="inline-block px-2 py-0.5 rounded-[3px] font-label-sm font-medium text-xs bg-[#FFECE8] text-[#F53F3F] border border-[#FFCCC7]">
+                  报错
+                </span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button>
+<span class="text-[#E5E6EB]">|</span>
+<button class="text-on-surface-variant hover:text-primary-container text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button>
+</td>
+</tr>
+<!-- Row 5 (Normal Realistic) -->
+<tr class="h-10 hover:bg-[#F2F3F5] transition-colors group">
+<td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-outline tabular-nums">
+                11-29 14:12:33
+              </td>
+<td class="py-2 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface font-medium">after-sales-qa</span>
+<span class="font-code-sm text-primary-container hover:underline cursor-pointer">tr_11a88b</span>
+</div>
+</td>
+<td class="py-2 px-3 max-w-[190px]">
+<div class="truncate text-on-surface" title="为什么运费险没有自动生效？">
+                  为什么运费险没有自动生效？
+                </div>
+</td>
+<td class="py-2 px-3 max-w-[210px]">
+<div class="truncate text-on-surface-variant" title="保障已为您自动同步，系统将在商家发货后 2 小时内更新保单状态…">
+                  保障已为您自动同步，系统将在商家发货…
+                </div>
+</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="px-1.5 py-0.5 bg-[#F2F3F5] rounded-[3px] text-[11px] text-on-surface-variant font-mono">DeepSeek-V3</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums">
+<span class="text-on-surface">1.65s</span>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">0.41s</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">
+                1,530 <span class="text-outline-variant">/</span> <span class="text-outline">380</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<span class="inline-block px-2 py-0.5 rounded-[3px] font-code-sm font-semibold text-xs bg-[#E8FFEA] text-[#00B42A] border border-[#AFF0B5] tabular-nums">
+                  0.91
+                </span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button>
+<span class="text-[#E5E6EB]">|</span>
+<button class="text-on-surface-variant hover:text-primary-container text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button>
+</td>
+</tr>
+<!-- Row 6 (Deep Context QA) -->
+<tr class="h-10 hover:bg-[#F2F3F5] transition-colors group">
+<td class="py-2 px-3 whitespace-nowrap font-code-sm text-[11px] text-outline tabular-nums">
+                11-29 14:09:12
+              </td>
+<td class="py-2 px-3 whitespace-nowrap">
+<div class="flex items-center gap-1.5">
+<span class="text-on-surface font-medium">after-sales-qa</span>
+<span class="font-code-sm text-primary-container hover:underline cursor-pointer">tr_09ec31</span>
+</div>
+</td>
+<td class="py-2 px-3 max-w-[190px]">
+<div class="truncate text-on-surface" title="智能手环无法蓝牙配对充电仓指示灯常红">
+                  智能手环无法蓝牙配对充电仓指示…
+                </div>
+</td>
+<td class="py-2 px-3 max-w-[210px]">
+<div class="truncate text-on-surface-variant" title="请长按重置键 10 秒等待指示灯交替闪烁，重启后重新配对…">
+                  请长按重置键 10 秒等待指示灯交替闪烁…
+                </div>
+</td>
+<td class="py-2 px-3 whitespace-nowrap">
+<span class="px-1.5 py-0.5 bg-[#F2F3F5] rounded-[3px] text-[11px] text-on-surface-variant font-mono">DeepSeek-V3</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums">
+<span class="text-on-surface">1.89s</span>
+<span class="text-outline-variant">/</span>
+<span class="text-outline">0.45s</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-right font-code-sm tabular-nums text-on-surface">
+                2,104 <span class="text-outline-variant">/</span> <span class="text-outline">512</span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<span class="inline-block px-2 py-0.5 rounded-[3px] font-code-sm font-semibold text-xs bg-[#E8FFEA] text-[#00B42A] border border-[#AFF0B5] tabular-nums">
+                  0.88
+                </span>
+</td>
+<td class="py-2 px-3 whitespace-nowrap text-center">
+<button class="text-primary-container hover:text-primary font-medium text-xs mr-2 transition-colors cursor-pointer" type="button">入集</button>
+<span class="text-[#E5E6EB]">|</span>
+<button class="text-on-surface-variant hover:text-primary-container text-xs ml-2 transition-colors cursor-pointer" type="button">详情</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="h-12 px-4 flex items-center justify-between border-t border-[#E5E6EB] bg-surface-container-lowest text-xs text-on-surface-variant select-none">
+<div class="flex items-center gap-2">
+<span>共 <strong class="text-on-surface font-mono font-medium">16,480</strong> 条</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- Page size selector -->
+<div class="flex items-center gap-1 border border-[#E5E6EB] rounded-[4px] px-2 py-1 bg-surface-container-lowest hover:border-primary-container cursor-pointer transition-colors">
+<span>每页 50 条</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</div>
+<!-- Page buttons -->
+<div class="flex items-center gap-1 font-mono">
+<button class="w-7 h-7 rounded border border-[#E5E6EB] flex items-center justify-center text-outline cursor-not-allowed bg-[#F7F8FA]" disabled="" type="button">
+<span class="material-symbols-outlined text-[14px]">chevron_left</span>
+</button>
+<button class="w-7 h-7 rounded bg-primary-container text-on-primary font-medium flex items-center justify-center" type="button">
+              1
+            </button>
+<button class="w-7 h-7 rounded border border-[#E5E6EB] hover:border-primary-container hover:text-primary-container flex items-center justify-center transition-colors text-on-surface-variant" type="button">
+              2
+            </button>
+<button class="w-7 h-7 rounded border border-[#E5E6EB] hover:border-primary-container hover:text-primary-container flex items-center justify-center transition-colors text-on-surface-variant" type="button">
+              3
+            </button>
+<span class="px-1 text-outline">...</span>
+<button class="w-7 h-7 rounded border border-[#E5E6EB] hover:border-primary-container hover:text-primary-container flex items-center justify-center transition-colors text-on-surface-variant" type="button">
+              330
+            </button>
+<button class="w-7 h-7 rounded border border-[#E5E6EB] hover:border-primary-container hover:text-primary-container flex items-center justify-center transition-colors text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+<!-- Jump Input -->
+<div class="flex items-center gap-1.5 text-xs text-outline">
+<span>跳至</span>
+<input class="w-9 h-7 text-center font-mono text-xs rounded border border-[#E5E6EB] text-on-surface focus:outline-none focus:border-primary-container" type="text" value="1"/>
+<span>页</span>
+</div>
+</div>
+</div>
+</main><aside class="fixed right-0 top-[52px] bottom-0 w-[640px] bg-white border-l border-[#E5E6EB] shadow-[-8px_0_24px_rgba(0,0,0,0.12)] flex flex-col overflow-y-auto z-30"><div class="h-12 px-4 border-b border-[#E5E6EB] flex items-center justify-between bg-surface-container-lowest"><div class="flex items-center gap-2.5 min-w-0"><span class="font-headline-sm text-sm text-on-surface font-semibold truncate">客服退款意图识别</span><div class="flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F2F3F5] text-outline font-code-sm text-[11px]"><span class="text-on-surface font-medium">tr_8f3a21</span><button class="hover:text-primary-container transition-colors flex items-center" title="复制 Trace ID" type="button"><span class="material-symbols-outlined text-[13px]">content_copy</span></button></div><div class="flex items-center gap-1 font-code-sm text-xs text-outline tabular-nums"><span class="material-symbols-outlined text-[14px] text-outline">timer</span><span class="text-[#FF7D00] font-medium">6.42s</span></div><span class="px-2 py-0.5 rounded-[4px] bg-[#FFF7E8] text-[#FF7D00] border border-[#FFE4BA] font-label-sm text-xs font-semibold tabular-nums">得分 0.41</span></div><div class="flex items-center gap-2"><button class="h-7 px-3 rounded-[4px] bg-primary-container hover:bg-primary text-on-primary font-label-sm text-xs font-medium flex items-center gap-1 transition-colors shadow-sm" type="button"><span class="material-symbols-outlined text-[14px]">playlist_add</span><span>一键加入数据集</span></button><button class="w-7 h-7 rounded hover:bg-[#F2F3F5] text-outline hover:text-on-surface flex items-center justify-center transition-colors" title="关闭" type="button"><span class="material-symbols-outlined text-[18px]">close</span></button></div></div><div class="flex w-full divide-x divide-[#E5E6EB] min-h-[580px]"><div class="w-[245px] shrink-0 p-4 flex flex-col gap-3 bg-surface-container-lowest"><div class="flex items-center justify-between pb-1 border-b border-[#F2F3F5]"><span class="font-label-md text-xs text-on-surface font-semibold">调用树 (Waterfall)</span><span class="font-code-sm text-[11px] text-outline tabular-nums">总计 4 节点</span></div><div class="space-y-2.5 pt-1"><div class="p-2 rounded border border-[#E5E6EB] bg-[#F7F8FA] flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs"><div class="flex items-center gap-1.5 truncate"><span class="material-symbols-outlined text-[14px] text-outline">account_tree</span><span class="font-medium text-on-surface truncate text-xs">客服退款意图识别</span></div><span class="font-code-sm text-[11px] text-outline font-mono tabular-nums shrink-0">6420ms</span></div><div class="w-full bg-[#E5E6EB] h-1.5 rounded-full overflow-hidden"><div class="bg-outline h-full w-full rounded-full"></div></div></div><div class="pl-3 border-l-2 border-[#E5E6EB] ml-2 space-y-2.5"><div class="p-2 rounded border border-[#E5E6EB] bg-surface-container-lowest hover:bg-[#F2F3F5] transition-colors cursor-pointer flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs"><div class="flex items-center gap-1 truncate"><span class="material-symbols-outlined text-[13px] text-outline">search</span><span class="text-on-surface truncate text-xs">检索知识库</span></div><span class="font-code-sm text-[11px] text-outline font-mono tabular-nums shrink-0">820ms</span></div><div class="w-full bg-[#F2F3F5] h-1.5 rounded-full overflow-hidden"><div class="bg-[#00B42A] h-full w-[13%] rounded-full"></div></div></div><div class="p-2 rounded border border-primary-container bg-[#EEF5FF] shadow-sm flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs"><div class="flex items-center gap-1 truncate"><span class="material-symbols-outlined text-[14px] text-primary-container">neurology</span><span class="text-primary-container font-semibold truncate text-xs">调用 DeepSeek-V3</span></div><span class="font-code-sm text-[11px] text-[#FF7D00] font-semibold font-mono tabular-nums shrink-0">4980ms</span></div><div class="w-full bg-primary-container/10 h-1.5 rounded-full overflow-hidden"><div class="bg-primary-container h-full w-[78%] rounded-full"></div></div></div><div class="p-2 rounded border border-[#E5E6EB] bg-surface-container-lowest hover:bg-[#F2F3F5] transition-colors cursor-pointer flex flex-col gap-1.5"><div class="flex items-center justify-between text-xs"><div class="flex items-center gap-1 truncate"><span class="material-symbols-outlined text-[13px] text-outline">rule</span><span class="text-on-surface truncate text-xs">忠实度评估</span></div><span class="font-code-sm text-[11px] text-outline font-mono tabular-nums shrink-0">610ms</span></div><div class="w-full bg-[#F2F3F5] h-1.5 rounded-full overflow-hidden"><div class="bg-[#00B42A] h-full w-[10%] rounded-full"></div></div></div></div></div></div><div class="flex-1 p-4 flex flex-col gap-3 min-w-0 bg-surface-container-lowest"><div class="flex items-center justify-between border-b border-[#E5E6EB] pb-2"><div class="flex items-center gap-3 whitespace-nowrap text-xs"><button class="font-semibold text-primary-container pb-2 -mb-2 border-b-2 border-primary-container transition-colors" type="button">Input</button><button class="text-outline hover:text-on-surface transition-colors pb-2 -mb-2" type="button">Output</button><button class="text-outline hover:text-on-surface transition-colors pb-2 -mb-2 flex items-center gap-1 whitespace-nowrap shrink-0" type="button"><span class="whitespace-nowrap shrink-0">评测分理由</span><span class="w-1.5 h-1.5 rounded-full bg-[#FF7D00]"></span></button><button class="text-outline hover:text-on-surface transition-colors pb-2 -mb-2" type="button">Metadata</button></div><div class="flex items-center gap-1.5"><span class="px-1.5 py-0.5 rounded bg-[#F2F3F5] font-code-sm text-[10px] text-outline font-mono">application/json</span><button class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface hover:bg-[#F2F3F5] transition-colors" title="自动换行" type="button"><span class="material-symbols-outlined text-[14px]">wrap_text</span></button><button class="w-6 h-6 rounded flex items-center justify-center text-outline hover:text-on-surface hover:bg-[#F2F3F5] transition-colors" title="复制内容" type="button"><span class="material-symbols-outlined text-[14px]">content_copy</span></button></div></div><div class="flex-1 bg-[#F7F8FA] rounded-[4px] border border-[#E5E6EB] p-3 overflow-auto"><pre class="whitespace-pre-wrap break-all font-code-sm text-xs text-on-surface font-mono leading-relaxed"><code>{
+  <span class="text-primary-container">"session_id"</span>: <span class="text-[#00B42A]">"ses_9f8a2c41"</span>,
+  <span class="text-primary-container">"user_id"</span>: <span class="text-[#00B42A]">"usr_77218"</span>,
+  <span class="text-primary-container">"query"</span>: <span class="text-[#00B42A]">"昨天拍的羽绒服还没发货，不想要了，怎么申请极速退款？"</span>,
+  <span class="text-primary-container">"context"</span>: {
+    <span class="text-primary-container">"order_id"</span>: <span class="text-[#00B42A]">"ORD-20261129-88412"</span>,
+    <span class="text-primary-container">"order_status"</span>: <span class="text-[#00B42A]">"PAID_UNSHIPPED"</span>,
+    <span class="text-primary-container">"payment_amount"</span>: <span class="text-[#FF7D00]">399.00</span>
+  }
+}</code></pre></div><div class="p-3 rounded-[4px] bg-[#FFF7E8] border border-[#FFE4BA] flex items-start gap-2 text-xs"><span class="material-symbols-outlined text-[16px] text-[#FF7D00] shrink-0 mt-0.5">warning</span><div class="flex-1 text-[#FF7D00] leading-relaxed"><strong class="font-semibold">低评测分诊断提示:</strong> 模型回复中未能引用知识库条款 3.2 “未发货秒退”规则，导致忠实度得分仅为 0.41。建议加入评测微调数据集。</div></div></div></div></aside>
+</div>
+</div>
+<script>
+  // Interactive search shortcut handler and focus polish
+  document.addEventListener('keydown', function(e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      const input = document.getElementById('trace-search-input');
+      if (input) {
+        input.focus();
+        input.select();
+      }
+    }
+  });
+</script></main></div></body></html>

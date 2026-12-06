@@ -1,0 +1,204 @@
+{
+  "projectId": "1016090618862587923",
+  "designSystem": "assets/37aa066512374808890d99e6d0b83b13",
+  "screens": [
+    {
+      "id": "01-login",
+      "screenId": "93232534090c479b9d21efde11852090",
+      "title": "登录工作台（报错校验态）",
+      "wave": 1,
+      "pngPath": "docs/design/stitch/screens/01-login.png",
+      "htmlPath": "docs/design/stitch/html/01-login.html",
+      "status": "exported"
+    },
+    {
+      "id": "02-org-projects",
+      "screenId": "21a134575b7f4a9795794ec496412a69",
+      "title": "组织与项目空间",
+      "wave": 1,
+      "pngPath": "docs/design/stitch/screens/02-org-projects.png",
+      "htmlPath": "docs/design/stitch/html/02-org-projects.html",
+      "status": "exported"
+    },
+    {
+      "id": "03-datasets-empty",
+      "screenId": "e538aafeb2e74a19872e6259683c6a08",
+      "title": "数据集管理空态",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/03-datasets-empty.png",
+      "htmlPath": "docs/design/stitch/html/03-datasets-empty.html",
+      "status": "exported"
+    },
+    {
+      "id": "04-datasets-detail",
+      "screenId": "5d531a2596144c32b82f4fda02d7fa4c",
+      "title": "数据集详情与样本抽检",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/04-datasets-detail.png",
+      "htmlPath": "docs/design/stitch/html/04-datasets-detail.html",
+      "status": "exported"
+    },
+    {
+      "id": "05-experiments-compare",
+      "screenId": "db3aa77a3b6e41a49be664fb5edcd8f9",
+      "title": "评测实验与多版本对比",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/05-experiments-compare.png",
+      "htmlPath": "docs/design/stitch/html/05-experiments-compare.html",
+      "status": "exported"
+    },
+    {
+      "id": "06-evaluators-list",
+      "screenId": "4347c0ac979f477baf33e799e9c56802",
+      "title": "自动评估器",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/06-evaluators-list.png",
+      "htmlPath": "docs/design/stitch/html/06-evaluators-list.html",
+      "status": "exported"
+    },
+    {
+      "id": "07-evaluator-drawer",
+      "screenId": "87fecb4d5f7d4812955366e61decc1b9",
+      "title": "自动评估器配置抽屉",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/07-evaluator-drawer.png",
+      "htmlPath": "docs/design/stitch/html/07-evaluator-drawer.html",
+      "status": "exported"
+    },
+    {
+      "id": "08-annotation-workbench",
+      "screenId": "320e38c1a0ae4d12b529ed356a9fc8ab",
+      "title": "人工标注工作台",
+      "wave": 2,
+      "pngPath": "docs/design/stitch/screens/08-annotation-workbench.png",
+      "htmlPath": "docs/design/stitch/html/08-annotation-workbench.html",
+      "status": "exported"
+    },
+    {
+      "id": "09-prompts-list",
+      "screenId": "1424b83914ad47d19cd41ea1bc24ef1a",
+      "title": "提示词管理",
+      "wave": 3,
+      "pngPath": "docs/design/stitch/screens/09-prompts-list.png",
+      "htmlPath": "docs/design/stitch/html/09-prompts-list.html",
+      "status": "exported"
+    },
+    {
+      "id": "10-prompt-version-diff",
+      "screenId": "b05db3578a8d43f181236b48da8b1601",
+      "title": "提示词版本 Diff",
+      "wave": 3,
+      "pngPath": "docs/design/stitch/screens/10-prompt-version-diff.png",
+      "htmlPath": "docs/design/stitch/html/10-prompt-version-diff.html",
+      "status": "exported"
+    },
+    {
+      "id": "11-playground",
+      "screenId": "14d350c3a78e4070847c4d887bf84a3b",
+      "title": "在线调试",
+      "wave": 3,
+      "pngPath": "docs/design/stitch/screens/11-playground.png",
+      "htmlPath": "docs/design/stitch/html/11-playground.html",
+      "status": "exported"
+    },
+    {
+      "id": "12-overview",
+      "screenId": "ed64ecd83dd24224ba15bcbc327c77a0",
+      "title": "总览看板",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/12-overview.png",
+      "htmlPath": "docs/design/stitch/html/12-overview.html",
+      "status": "exported"
+    },
+    {
+      "id": "13-traces-drawer",
+      "screenId": "77abf66a5be24b9588f76eac7fc2589d",
+      "title": "调用链路与抽屉（输入 Tab）",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/13-traces-drawer.png",
+      "htmlPath": "docs/design/stitch/html/13-traces-drawer.html",
+      "status": "exported"
+    },
+    {
+      "id": "14a-sessions",
+      "screenId": "1ec42a76f7a6487da6ff7fc253d99734",
+      "title": "多轮会话回放",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/14a-sessions.png",
+      "htmlPath": "docs/design/stitch/html/14a-sessions.html",
+      "status": "exported"
+    },
+    {
+      "id": "14b-scores",
+      "screenId": "22e15fd88e424eb2a5da034b33891294",
+      "title": "评分记录",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/14b-scores.png",
+      "htmlPath": "docs/design/stitch/html/14b-scores.html",
+      "status": "exported"
+    },
+    {
+      "id": "15-project-settings",
+      "screenId": "3dff7281598244bf8c0d6e2f1a003af4",
+      "title": "项目设置与密钥管理",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/15-project-settings.png",
+      "htmlPath": "docs/design/stitch/html/15-project-settings.html",
+      "status": "exported"
+    },
+    {
+      "id": "01b-login-normal",
+      "screenId": "b8e73ba6664949da875d70eaa2c4a5af",
+      "title": "登录工作台（正常初始态）",
+      "wave": 1,
+      "pngPath": "docs/design/stitch/screens/01b-login-normal.png",
+      "htmlPath": "docs/design/stitch/html/01b-login-normal.html",
+      "status": "exported"
+    },
+    {
+      "id": "13b-traces-filter-list",
+      "screenId": "5d1fffa64e3445f286df2c9cd73fa157",
+      "title": "调用链路（纯列表与筛选树展开态）",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/13b-traces-filter-list.png",
+      "htmlPath": "docs/design/stitch/html/13b-traces-filter-list.html",
+      "status": "exported"
+    },
+    {
+      "id": "13c-traces-score-rationale",
+      "screenId": "db300d685bc14522b4c3875d4eaa7a3a",
+      "title": "调用链路抽屉（评测分理由 Tab）",
+      "wave": 4,
+      "pngPath": "docs/design/stitch/screens/13c-traces-score-rationale.png",
+      "htmlPath": "docs/design/stitch/html/13c-traces-score-rationale.html",
+      "status": "exported"
+    },
+    {
+      "id": "16-agent-onboarding-workbench",
+      "screenId": "879de3c203ac4911ba82934c66d413d3",
+      "title": "业务 Agent 自助接入与证据链体检台",
+      "wave": 5,
+      "pngPath": "docs/design/stitch/screens/16-agent-onboarding-workbench.png",
+      "htmlPath": "docs/design/stitch/html/16-agent-onboarding-workbench.html",
+      "status": "exported"
+    },
+    {
+      "id": "17-trajectory-rules-judge-calibration",
+      "screenId": "74a647c65b2e4e059405640f3337f915",
+      "title": "轨迹硬规则与国产裁判校准中心",
+      "wave": 5,
+      "pngPath": "docs/design/stitch/screens/17-trajectory-rules-judge-calibration.png",
+      "htmlPath": "docs/design/stitch/html/17-trajectory-rules-judge-calibration.html",
+      "status": "exported"
+    },
+    {
+      "id": "18-four-ledgers-release-gate",
+      "screenId": "ebfe0784617b432d9f26f7764220e466",
+      "title": "四套账准入与切片门禁报告",
+      "wave": 5,
+      "pngPath": "docs/design/stitch/screens/18-four-ledgers-release-gate.png",
+      "htmlPath": "docs/design/stitch/html/18-four-ledgers-release-gate.html",
+      "status": "exported"
+    }
+  ]
+}

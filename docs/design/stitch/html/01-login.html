@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>登录工作台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F5F7FA',
+            primary: '#1668DC',
+            'primary-hover': '#0e52b5',
+            danger: '#F53F3F',
+            'danger-bg': '#FFECE8',
+            'border-base': '#E5E6EB',
+            'text-primary': '#1D2129',
+            'text-secondary': '#4E5969',
+            'text-tertiary': '#86909C'
+          },
+          borderRadius: {
+            DEFAULT: '6px',
+            sm: '4px',
+            md: '6px',
+            lg: '6px'
+          },
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #F5F7FA;
+      color: #1D2129;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    input::placeholder {
+      color: #86909C;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas flex flex-col justify-center items-center select-none p-6">
+<!-- Main Container -->
+<div class="w-full max-w-[400px] bg-white border border-[#E5E6EB] rounded-xl p-8 shadow-sm flex flex-col">
+<!-- Brand & Header -->
+<div class="flex flex-col items-center text-center mb-6">
+<div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-white mb-3 shadow-sm">
+<svg class="shrink-0" fill="none" height="24" viewbox="0 0 24 24" width="24">
+<circle cx="18" cy="5" fill="white" r="2.5" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="6" cy="12" fill="white" r="2.5" stroke="currentColor" stroke-width="2"></circle>
+<circle cx="18" cy="19" fill="white" r="2.5" stroke="currentColor" stroke-width="2"></circle>
+<path d="M8.5 10.5L15.5 6.5" stroke="currentColor" stroke-width="2"></path>
+<path d="M8.5 13.5L15.5 17.5" stroke="currentColor" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-[20px] font-bold text-text-primary tracking-tight leading-none mb-2">tree_eval</h1>
+<p class="text-[13px] text-text-tertiary leading-snug">企业级大模型评测与观测工作台</p>
+</div>
+<!-- Login Form -->
+<form class="space-y-4" onsubmit="return false;">
+<!-- Work Email -->
+<div>
+<label class="block text-[13px] font-medium text-text-primary mb-1.5">工作邮箱</label>
+<input class="w-full h-[40px] px-3 text-[14px] text-text-primary bg-white border border-border-base rounded-[6px] focus:outline-none focus:border-primary transition-colors" placeholder="请输入企业工作邮箱，如 zhangsan@company.cn" type="email"/>
+</div>
+<!-- Password -->
+<div>
+<label class="block text-[13px] font-medium text-text-primary mb-1.5">登录密码</label>
+<div class="relative">
+<input class="w-full h-[40px] pl-3 pr-10 text-[14px] text-text-primary bg-white border border-danger rounded-[6px] focus:outline-none focus:border-danger transition-colors" id="password-input" placeholder="请输入登录密码" type="password"/>
+<button aria-label="切换密码显示状态" class="absolute right-3 top-1/2 -translate-y-1/2 text-text-tertiary hover:text-text-secondary focus:outline-none p-1" onclick="togglePassword()" type="button">
+<svg fill="none" height="16" id="eye-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+<circle cx="12" cy="12" r="3"></circle>
+</svg>
+<svg class="hidden" fill="none" height="16" id="eye-off-icon" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+<line x1="1" x2="23" y1="1" y2="23"></line>
+</svg>
+</button>
+</div>
+<!-- Inline Error Message -->
+<div class="flex items-center gap-1.5 mt-1.5 text-danger text-[12px] leading-tight">
+<svg class="shrink-0" fill="none" height="14" stroke="#F53F3F" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14">
+<circle cx="12" cy="12" r="10"></circle>
+<line stroke="#F53F3F" stroke-width="2" x1="12" x2="12" y1="8"></line>
+<line stroke="#F53F3F" stroke-width="2" x1="12" x2="12.01" y1="16"></line>
+</svg>
+<span>邮箱或密码错误，请重新输入</span>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div class="pt-2">
+<button class="w-full h-[40px] bg-primary hover:bg-primary-hover text-white text-[14px] font-medium rounded-[6px] transition-colors flex items-center justify-center cursor-pointer shadow-none" type="submit">
+        登录工作台
+      </button>
+</div>
+</form>
+<!-- Footer Note -->
+<div class="mt-6 pt-4 border-t border-border-base text-center">
+<p class="text-[12px] text-text-tertiary">如需开通账号或重置密码，请联系平台管理员</p>
+</div>
+</div>
+<script>
+    function togglePassword() {
+      const input = document.getElementById('password-input');
+      const eyeIcon = document.getElementById('eye-icon');
+      const eyeOffIcon = document.getElementById('eye-off-icon');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeIcon.classList.add('hidden');
+        eyeOffIcon.classList.remove('hidden');
+      } else {
+        input.type = 'password';
+        eyeIcon.classList.remove('hidden');
+        eyeOffIcon.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

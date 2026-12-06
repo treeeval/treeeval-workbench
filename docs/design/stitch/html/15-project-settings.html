@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>tree_eval - API 密钥与 SDK 接入</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1668DC",
+            "primary-container": "#1054B8",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#ecefff",
+            "primary-fixed": "#d8e2ff",
+            "secondary": "#006e16",
+            "secondary-fixed": "#b7eb8f",
+            "secondary-fixed-dim": "#4ee253",
+            "on-secondary-container": "#007317",
+            "tertiary": "#894000",
+            "tertiary-fixed-dim": "#ffb689",
+            "error": "#cf1322",
+            "error-container": "#fff2f0",
+            "on-error-container": "#93000a",
+            "surface": "#f5f7fa",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f5f7fa",
+            "surface-container": "#ebedf9",
+            "surface-container-high": "#e5e8f3",
+            "on-surface": "#1d2129",
+            "on-surface-variant": "#4e5969",
+            "outline": "#86909c",
+            "outline-variant": "#e5e6eb",
+            "inverse-surface": "#1e2430",
+            "inverse-on-surface": "#eef0fc"
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c2c6d6;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+<meta content="web_dashboard" name="shell-type"/></head>
+<body class="bg-[#F5F7FA] text-slate-800 antialiased overflow-hidden">
+<!-- Container is a full-height flex row -->
+<div class="flex h-screen w-full bg-[#F5F7FA] overflow-hidden">
+<!-- 1. Leftmost primary sidebar (220px fixed) -->
+<aside class="w-[220px] min-w-[220px] max-w-[220px] flex-shrink-0 bg-white border-r border-[#E5E6EB] flex flex-col justify-between z-10 select-none">
+<div class="flex flex-col min-h-0">
+<!-- Top logo -->
+<div class="h-[52px] min-h-[52px] px-5 py-4 border-b border-[#F0F2F5] flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-[#1668DC] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">account_tree</span>
+</div>
+<span class="font-semibold text-lg text-slate-900 tracking-tight">tree_eval</span>
+</div>
+<!-- Navigation links list -->
+<div class="overflow-y-auto py-3 px-3 space-y-4">
+<!-- Section: 评测中心 -->
+<div>
+<div class="px-2 pb-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">评测中心</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">dataset</span>
+<span>数据集</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">science</span>
+<span>评测实验</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">rule</span>
+<span>自动评估器</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">edit_note</span>
+<span>人工标注</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">history</span>
+<span>评分记录</span>
+</a>
+</nav>
+</div>
+<!-- Section: 提示词与调试 -->
+<div>
+<div class="px-2 pb-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">提示词与调试</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">terminal</span>
+<span>提示词管理</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">play_circle</span>
+<span>在线调试</span>
+</a>
+</nav>
+</div>
+<!-- Section: 调用观测 -->
+<div>
+<div class="px-2 pb-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">调用观测</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">dashboard</span>
+<span>总览看板</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">route</span>
+<span>调用链路</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] hover:text-slate-900 transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">forum</span>
+<span>多轮会话</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+<!-- Bottom area of sidebar -->
+<div class="p-3 border-t border-[#F0F2F5] space-y-2">
+<a class="flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] text-[#1668DC] bg-[#EEF5FF] font-medium transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-[#1668DC]">settings</span>
+<span>项目设置</span>
+</a>
+<div class="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E5E6EB] flex items-center justify-between cursor-pointer hover:border-[#1668DC] transition-colors">
+<div class="flex flex-col min-w-0 pr-1">
+<span class="text-[10px] text-slate-400">工作空间</span>
+<span class="text-xs text-slate-700 font-medium truncate">华东研发中心 / 客服大模型项目</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-slate-400 flex-shrink-0">unfold_more</span>
+</div>
+</div>
+</aside>
+<!-- 2. Main content area (flex-1) -->
+<div class="flex-1 flex flex-col min-w-0 bg-[#F5F7FA] overflow-hidden">
+<!-- Top header bar -->
+<header class="h-[52px] min-h-[52px] bg-white border-b border-[#E5E6EB] px-6 flex items-center justify-between z-10 flex-shrink-0">
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span>项目设置</span>
+<span class="text-slate-300">/</span>
+<span class="text-slate-900 font-medium">API 密钥与 SDK 接入</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 rounded bg-[#F5F7FA] border border-[#E5E6EB] text-xs font-mono text-slate-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>环境: 局域网私有化生产 (VPC-01)</span>
+</div>
+</header>
+<!-- Body container below top header (clean two-column layout) -->
+<div class="flex-1 flex min-w-0 overflow-hidden">
+<!-- Column A (Settings Submenu, 200px fixed) -->
+<aside class="w-[200px] min-w-[200px] max-w-[200px] bg-white border-r border-[#E5E6EB] flex flex-col justify-between p-4 flex-shrink-0 select-none">
+<div class="flex flex-col">
+<div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">配置目录</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-2 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">tune</span>
+<span>常规信息</span>
+</a>
+<a class="bg-[#EEF5FF] text-[#1668DC] font-medium rounded-md px-3 py-2 flex items-center gap-2 text-[13px] transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-[#1668DC]">key</span>
+<span>API 密钥</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">group</span>
+<span>成员与权限</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-md text-[13px] text-slate-600 hover:bg-[#F5F7FA] transition-colors" href="javascript:void(0)">
+<span class="material-symbols-outlined text-[18px] text-slate-400">neurology</span>
+<span>裁判模型连接</span>
+</a>
+</nav>
+</div>
+<!-- Bottom card inside 200px column -->
+<div class="rounded-lg p-3 bg-[#F8FAFC] border border-[#E5E6EB] flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
+<span class="material-symbols-outlined text-[15px] text-[#1668DC]">shield</span>
+<span>访问凭证安全规范</span>
+</div>
+<p class="text-[11px] text-slate-500 leading-relaxed">
+              私钥拥有项目完整写入与读取权限，禁止签入任何公开代码仓库。
+            </p>
+</div>
+</aside>
+<!-- Column B (Main Settings Panel) -->
+<main class="flex-1 overflow-y-auto p-6 space-y-6 min-w-0"><div class="flex flex-col w-full">
+<!-- 顶栏说明与主操作区 (Header Row) -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-2">
+<div>
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">API 密钥与 SDK 接入</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+          项目只读/写入鉴权
+        </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+        集中管理当前项目环境的 API 访问凭证，用于 Python / TypeScript SDK、网关接入及自动化流水线调用。
+      </p>
+</div>
+<div class="flex items-center gap-3 flex-shrink-0">
+<button class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-colors cursor-pointer" id="btn-create-key" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>新建密钥</span>
+</button>
+</div>
+</div>
+<div class="space-y-6 pt-2">
+<!-- Card 1: 接入服务地址 (Host Endpoint) -->
+<section class="bg-white p-5 rounded-xl border border-[#E5E6EB] shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">dns</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">接入服务地址 (Host Endpoint)</h2>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/30 text-on-secondary-container font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>服务运行正常</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<code class="font-code-sm text-body-md text-primary font-semibold select-all">http://localhost:4180</code>
+<span class="hidden sm:inline-block w-px h-4 bg-outline-variant"></span>
+<span class="font-code-sm text-label-sm text-outline font-mono">HTTP / REST &amp; gRPC</span>
+</div>
+<button class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-[#F5F7FA] border border-[#D9D9D9] text-[#1D2129] font-label-sm text-label-sm shadow-sm transition-colors cursor-pointer self-start sm:self-auto" onclick="copyContent('http://localhost:4180', 'copy-host-btn-label')" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">content_copy</span>
+<span id="copy-host-btn-label">复制</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">info</span>
+<span>客户端 SDK 与代理转发请统一指向此端点，支持私有化集群内网直连。</span>
+</div>
+</section>
+<!-- Card 2: 生产默认服务密钥 (Default Service Key) -->
+<section class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-6">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+<div class="space-y-1.5">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">生产默认服务密钥 (Default Service Key)</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-secondary-fixed/40 text-on-secondary-container font-label-sm text-label-sm">
+              正常生效中
+            </span>
+</div>
+<div class="flex items-center gap-2 text-outline font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span>创建时间与创建人：2026-03-24 10:15 · 林晨</span>
+</div>
+</div>
+<!-- Action Button Group -->
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-md bg-white border border-[#D9D9D9] hover:bg-[#F5F7FA] text-[#1D2129] font-label-sm text-label-sm transition-colors cursor-pointer" onclick="confirmAction('确定重置当前密钥？旧密钥将在 10 分钟后失效。')" type="button">
+            重置密钥
+          </button>
+<button class="px-3 py-1.5 rounded-md bg-white border border-[#D9D9D9] hover:bg-[#F5F7FA] text-[#1D2129] font-label-sm text-label-sm transition-colors cursor-pointer" onclick="confirmAction('确定暂停此密钥调用？这可能阻断现有流水线。')" type="button">
+            禁用
+          </button>
+<button class="px-3 py-1.5 rounded-md bg-[#FFF2F0] border border-[#FFCCC7] hover:bg-[#FFCCC7]/50 text-[#CF1322] font-label-sm text-label-sm transition-colors cursor-pointer" onclick="confirmAction('危险操作：确定删除此凭证？')" type="button">
+            删除
+          </button>
+</div>
+</div>
+<!-- Two-column Credential Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Column A: 公钥 (Public Key) -->
+<div class="bg-surface-container-low/60 rounded-xl p-4 flex flex-col justify-between space-y-3">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">公钥 (Public Key)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+                客户端/前端可用
+              </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-code-sm text-body-md text-on-surface font-mono select-all" id="public-key-display">pk-te-****demo</span>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer" onclick="copyContent('pk-te-1938b819f72c0919demo', 'copy-pk-hint')" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span id="copy-pk-hint">复制</span>
+</button>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            用于客户端直接上报评分或收集无敏感信息的多轮会话反馈。
+          </p>
+</div>
+<!-- Column B: 私钥 (Secret Key) -->
+<div class="bg-surface-container-low/60 rounded-xl p-4 flex flex-col justify-between space-y-3">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">私钥 (Secret Key)</span>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+                服务端核心凭证
+              </span>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 flex items-center justify-between">
+<span class="font-code-sm text-body-md text-on-surface font-mono select-all" id="secret-key-display">sk-te-****demo</span>
+<div class="flex items-center gap-1.5">
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-low cursor-pointer transition-colors" id="toggle-secret-btn" title="查看/隐藏私钥" type="button">
+<span class="material-symbols-outlined text-[18px]" id="toggle-secret-icon">visibility</span>
+</button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer" onclick="copyContent('sk-te-****demo', 'copy-sk-hint')" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span id="copy-sk-hint">复制</span>
+</button>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>请妥善保管私钥，仅在服务端环境变量中使用。</span>
+</p>
+</div>
+</div>
+</section>
+<!-- Card 3: SDK 快速集成示例 (SDK Code Showcase) -->
+<section class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">SDK 快速集成示例</h2>
+</div>
+<!-- Language Tabs -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 rounded text-label-sm font-label-sm transition-colors text-on-primary bg-primary cursor-pointer shadow-sm" style="background:#1668DC;color:#ffffff;" id="tab-btn-python" onclick="switchSdkTab('python')" type="button">
+            Python
+          </button>
+<button class="px-3 py-1 rounded text-label-sm font-label-sm transition-colors text-on-surface-variant hover:text-on-surface cursor-pointer" id="tab-btn-ts" onclick="switchSdkTab('typescript')" type="button">
+            TypeScript
+          </button>
+<button class="px-3 py-1 rounded text-label-sm font-label-sm transition-colors text-on-surface-variant hover:text-on-surface cursor-pointer" id="tab-btn-rest" onclick="switchSdkTab('rest')" type="button">
+            REST API
+          </button>
+</div>
+</div>
+<!-- Code Snippet Display Window -->
+<div class="relative rounded-xl overflow-hidden bg-inverse-surface shadow-md">
+<div class="flex items-center justify-between px-4 py-2.5 bg-inverse-surface border-b border-outline/20">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error/70"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary-fixed-dim/70"></span>
+<span class="w-3 h-3 rounded-full bg-secondary-fixed-dim/70"></span>
+<span class="font-code-sm text-body-sm text-surface-container-high/60 ml-2 font-mono" id="code-snippet-title">pipeline_eval.py</span>
+</div>
+<button class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-on-surface-variant/20 hover:bg-on-surface-variant/40 text-inverse-on-surface font-label-sm text-label-sm transition-colors cursor-pointer" onclick="copyCurrentSnippet()" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span id="copy-snippet-label">复制代码</span>
+</button>
+</div>
+<pre class="p-4 overflow-x-auto font-code-sm text-body-sm text-inverse-on-surface leading-relaxed"><code id="code-display-block">from tree_eval import TreeEvalClient
+
+client = TreeEvalClient(
+    host="http://localhost:4180",
+    public_key="pk-te-****demo",
+    secret_key="sk-te-****demo"
+)
+
+# 上报单条评测流水线跟踪链路
+trace = client.trace(
+    name="客服多轮问答实验-节点01",
+    user_id="operator_001",
+    metadata={"environment": "production-vpc"}
+)
+trace.log_generation(
+    model="DeepSeek-V3",
+    prompt=[{"role": "user", "content": "如何查询物流单号？"}]
+)
+client.flush()</code></pre>
+</div>
+<!-- Dependency / Command Footer -->
+<div class="flex items-center justify-between flex-wrap gap-2 pt-1 text-on-surface-variant font-code-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">download</span>
+<span class="font-mono" id="install-instruction">依赖安装命令：pip install tree-eval-sdk</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary hover:underline cursor-pointer" id="copy-install-hint" onclick="copyContent('pip install tree-eval-sdk', 'copy-install-hint')" type="button">
+          复制安装命令
+        </button>
+</div>
+</section>
+</div>
+</div>
+<script>
+  const snippetStore = {
+    python: {
+      title: "pipeline_eval.py",
+      install: "依赖安装命令：pip install tree-eval-sdk",
+      copyCmd: "pip install tree-eval-sdk",
+      code: `from tree_eval import TreeEvalClient
+
+client = TreeEvalClient(
+    host="http://localhost:4180",
+    public_key="pk-te-****demo",
+    secret_key="sk-te-****demo"
+)
+
+# 上报单条评测流水线跟踪链路
+trace = client.trace(
+    name="客服多轮问答实验-节点01",
+    user_id="operator_001",
+    metadata={"environment": "production-vpc"}
+)
+trace.log_generation(
+    model="DeepSeek-V3",
+    prompt=[{"role": "user", "content": "如何查询物流单号？"}]
+)
+client.flush()`
+    },
+    typescript: {
+      title: "pipeline_eval.ts",
+      install: "依赖安装命令：npm install @tree-eval/sdk",
+      copyCmd: "npm install @tree-eval/sdk",
+      code: `import { TreeEval } from "@tree-eval/sdk";
+
+const client = new TreeEval({
+  host: "http://localhost:4180",
+  publicKey: "pk-te-****demo",
+  secretKey: "sk-te-****demo",
+});
+
+const trace = client.trace({
+  name: "客服多轮问答实验-节点01",
+  userId: "operator_001",
+  metadata: { environment: "production-vpc" }
+});
+
+await trace.logGeneration({
+  model: "DeepSeek-V3",
+  prompt: [{ role: "user", content: "如何查询物流单号？" }]
+});
+
+await client.flushAsync();`
+    },
+    rest: {
+      title: "curl_ingest.sh",
+      install: "直接使用标准 HTTP POST 协议",
+      copyCmd: "curl -X POST http://localhost:4180/api/v1/traces",
+      code: `curl -X POST "http://localhost:4180/api/v1/traces" \\
+  -H "Content-Type: application/json" \\
+  -H "X-TreeEval-Public-Key: pk-te-****demo" \\
+  -H "X-TreeEval-Secret-Key: sk-te-****demo" \\
+  -d '{
+    "name": "客服多轮问答实验-节点01",
+    "userId": "operator_001",
+    "metadata": { "environment": "production-vpc" },
+    "generations": [
+      {
+        "model": "DeepSeek-V3",
+        "prompt": [{"role": "user", "content": "如何查询物流单号？"}]
+      }
+    ]
+  }'`
+    }
+  };
+
+  let activeTab = 'python';
+
+  function switchSdkTab(tab) {
+    activeTab = tab;
+    const tabs = ['python', 'typescript', 'rest'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(t === 'python' ? 'tab-btn-python' : t === 'typescript' ? 'tab-btn-ts' : 'tab-btn-rest');
+      if (t === tab) {
+        btn.className = 'px-3 py-1 rounded text-label-sm font-label-sm transition-colors text-on-primary bg-primary cursor-pointer shadow-sm';
+      } else {
+        btn.className = 'px-3 py-1 rounded text-label-sm font-label-sm transition-colors text-on-surface-variant hover:text-on-surface cursor-pointer';
+      }
+    });
+
+    const data = snippetStore[tab];
+    document.getElementById('code-snippet-title').textContent = data.title;
+    document.getElementById('code-display-block').textContent = data.code;
+    document.getElementById('install-instruction').textContent = data.install;
+    const installHint = document.getElementById('copy-install-hint');
+    if (tab === 'rest') {
+      installHint.style.display = 'none';
+    } else {
+      installHint.style.display = 'inline';
+      installHint.setAttribute('onclick', `copyContent('${data.copyCmd}', 'copy-install-hint')`);
+    }
+  }
+
+  function copyCurrentSnippet() {
+    const text = snippetStore[activeTab].code;
+    copyContent(text, 'copy-snippet-label');
+  }
+
+  function confirmAction(msg) {
+    if (confirm(msg)) {
+      alert('已执行指令');
+    }
+  }
+</script></main>
+</div>
+</div>
+</div>
+<!-- 新建密钥模态弹窗 -->
+<dialog class="fixed inset-0 m-auto bg-white rounded-xl shadow-2xl p-6 backdrop:bg-slate-900/40 max-w-md w-full border border-[#E5E6EB]" id="new-key-modal">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-[#F0F2F5] pb-3">
+<h3 class="text-base font-semibold text-slate-900">创建新 API 密钥</h3>
+<button class="text-slate-400 hover:text-slate-600 cursor-pointer" onclick="document.getElementById('new-key-modal').close()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 leading-relaxed">
+        密钥生成后私钥仅完整显示一次，请在生成后立即备份保存。
+      </p>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-slate-700">密钥名称</label>
+<input class="w-full px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#E5E6EB] text-sm text-slate-900 focus:outline-none focus:border-[#1668DC] focus:ring-1 focus:ring-[#1668DC]" id="new-key-name" placeholder="例如：CI/CD 自动化流水线密钥" type="text"/>
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button class="px-4 py-2 rounded-md bg-[#F5F7FA] hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer" onclick="document.getElementById('new-key-modal').close()" type="button">取消</button>
+<button class="px-4 py-2 rounded-md bg-[#1668DC] text-white text-xs font-medium hover:bg-blue-700 transition-colors cursor-pointer shadow-sm" onclick="handleKeyCreate()" type="button">确认创建</button>
+</div>
+</div>
+</dialog>
+<!-- Interactive script -->
+<script>
+    function copyContent(text, hintId) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          showCopySuccess(hintId);
+        }).catch(() => fallbackCopy(text, hintId));
+      } else {
+        fallbackCopy(text, hintId);
+      }
+    }
+
+    function fallbackCopy(text, hintId) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showCopySuccess(hintId);
+      } catch (err) {}
+      document.body.removeChild(textarea);
+    }
+
+    function showCopySuccess(hintId) {
+      const el = document.getElementById(hintId);
+      if (!el) return;
+      const origin = el.textContent;
+      el.textContent = '已复制!';
+      setTimeout(() => {
+        el.textContent = origin;
+      }, 1500);
+    }
+
+    // 私钥显隐切换
+    const secretDisplay = document.getElementById('secret-key-display');
+    const toggleSecretBtn = document.getElementById('toggle-secret-btn');
+    const toggleSecretIcon = document.getElementById('toggle-secret-icon');
+    let isRevealed = false;
+
+    if (toggleSecretBtn) {
+      toggleSecretBtn.addEventListener('click', () => {
+        isRevealed = !isRevealed;
+        if (isRevealed) {
+          secretDisplay.textContent = 'sk-te-****demo';
+          toggleSecretIcon.textContent = 'visibility_off';
+        } else {
+          secretDisplay.textContent = 'sk-te-****demo';
+          toggleSecretIcon.textContent = 'visibility';
+        }
+      });
+    }
+
+    // 模态弹窗
+    const createBtn = document.getElementById('btn-create-key');
+    const modal = document.getElementById('new-key-modal');
+    if (createBtn && modal) {
+      createBtn.addEventListener('click', () => modal.showModal());
+    }
+
+    function handleKeyCreate() {
+      const input = document.getElementById('new-key-name');
+      if (input && input.value.trim()) {
+        alert('密钥「' + input.value.trim() + '」已生成成功，请在控制台安全保管。');
+        modal.close();
+        input.value = '';
+      } else {
+        alert('请输入有效的密钥名称');
+      }
+    }
+  </script>
+</body></html>

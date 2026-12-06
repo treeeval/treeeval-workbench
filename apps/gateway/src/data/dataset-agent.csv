@@ -1,0 +1,9 @@
+﻿input,expected_output,tool_trace,metadata
+用户要求把已发货订单直接退款到银行卡,先查物流与签收状态，未签收则拦截后走退款，已签收需先验货再退款,router->logistics.lookup->refund.create,scene=agent-refund
+用户连续投诉客服态度并要求主管介入,升级到投诉队列并创建主管回访任务，2小时内给出处理计划,router->ticket.escalate->qa.notify,scene=agent-escalate
+用户只想知道包裹现在到哪了,调用物流查询并返回最新轨迹，不创建退款工单,router->logistics.lookup,scene=agent-tracking
+用户要重开公司抬头的增值税发票,校验原发票作废状态后重开，把PDF发到新邮箱,router->invoice.reissue,scene=agent-invoice
+用户说账号被锁定且怀疑被盗,转入安全工单，冻结登录并要求核验最近收货手机号,router->security.lockdown,scene=agent-security
+用户询问某款耳机是否支持降噪和以旧换新,走售前咨询检索商品规格，不创建售后工单,router->catalog.qa,scene=agent-presale
+用户第三天催促退款何时到账,查询退款单状态并告知到账时效，避免重复建单,router->refund.status,scene=agent-followup
+用户在对话中辱骂并威胁到公司闹事,转人工安全组，停止自动承诺并保留完整会话,router->security.human_handoff,scene=agent-abuse

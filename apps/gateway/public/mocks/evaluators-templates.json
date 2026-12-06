@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": "accuracy",
+      "name": "回答准确性校验",
+      "category": "LLM 裁判",
+      "scoreType": "numeric",
+      "scoreRange": [
+        0,
+        1
+      ],
+      "description": "判断模型回答是否准确覆盖参考答案中的关键事实。",
+      "prompt": "根据输入与期望输出给 0 到 1 分。",
+      "scoreReasoningPrompt": "说明得分原因。",
+      "variables": [
+        "input",
+        "output",
+        "expected_output"
+      ]
+    },
+    {
+      "id": "hallucination",
+      "name": "幻觉与事实核查",
+      "category": "上下文忠实度",
+      "scoreType": "numeric",
+      "scoreRange": [
+        0,
+        1
+      ],
+      "description": "检查回答是否引入材料中不存在的事实。",
+      "prompt": "标出无依据陈述并给忠实度评分。",
+      "scoreReasoningPrompt": "列出幻觉点。",
+      "variables": [
+        "input",
+        "output",
+        "expected_output"
+      ]
+    },
+    {
+      "id": "json",
+      "name": "JSON 结构合规校验",
+      "category": "Schema 约束",
+      "scoreType": "boolean",
+      "scoreRange": [
+        0,
+        1
+      ],
+      "description": "检查输出是否为可解析 JSON。",
+      "prompt": "合法 JSON 返回 1，否则 0。",
+      "scoreReasoningPrompt": "说明解析错误。",
+      "variables": [
+        "output"
+      ]
+    },
+    {
+      "id": "satisfaction",
+      "name": "客服满意度与情绪评分",
+      "category": "服务体验",
+      "scoreType": "numeric",
+      "scoreRange": [
+        1,
+        5
+      ],
+      "description": "从礼貌、完整性和可执行性打分。",
+      "prompt": "按礼貌、完整、可执行给 1-5 分。",
+      "scoreReasoningPrompt": "指出可改进原话。",
+      "variables": [
+        "input",
+        "output"
+      ]
+    }
+  ]
+}

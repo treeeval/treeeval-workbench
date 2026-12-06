@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<title>11 在线调试 - tree_eval</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#1668DC',
+            'brand-light': '#EEF5FF',
+            'brand-hover': '#0E55B7',
+            canvas: '#F5F7FA',
+            border: '#E5E6EB',
+            title: '#1D2129',
+            sub: '#4E5969',
+            mute: '#86909C',
+            success: '#00B42A',
+            'success-light': '#E8FFEA',
+            warning: '#FF7D00',
+            danger: '#F53F3F'
+          },
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'Microsoft YaHei', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      background-color: #F5F7FA;
+      color: #1D2129;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      width: 1440px;
+      min-height: 1024px;
+    }
+  </style>
+</head>
+<body class="flex flex-row w-[1440px] min-h-[1024px] bg-[#F5F7FA] font-sans antialiased text-[#1D2129]">
+<!-- 左侧固定白侧栏 220px -->
+<aside class="w-[220px] min-w-[220px] flex-shrink-0 bg-white border-r border-[#E5E6EB] flex flex-col justify-between select-none">
+<div class="flex flex-col">
+<!-- 品牌字标 -->
+<div class="h-[52px] flex items-center px-5 border-b border-[#E5E6EB]">
+<div class="flex items-center gap-2">
+<!-- 自定义清晰简约节点图标 -->
+<svg class="w-4 h-4 text-[#1668DC]" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24">
+<line x1="6" x2="6" y1="3" y2="15"></line>
+<circle cx="18" cy="6" r="3"></circle>
+<circle cx="6" cy="18" r="3"></circle>
+<path d="M18 9a9 9 0 0 1-9 9"></path>
+</svg>
+<span class="font-bold text-[17px] tracking-tight text-[#1D2129]">tree_eval</span>
+</div>
+</div>
+<!-- 导航列表 -->
+<div class="py-4 px-2 space-y-4">
+<!-- 分组 1: 评测中心 -->
+<div>
+<div class="px-3 pb-1 text-[12px] font-medium text-[#86909C]">评测中心</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="14" y="14"></rect><rect height="7" width="7" x="3" y="14"></rect></svg>
+<span>数据集</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10 2v7.31"></path><path d="M14 9.3V1.99"></path><path d="M8.5 2h7"></path><path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path><path d="M5.52 16h12.96"></path></svg>
+<span>评测实验</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+<span>自动评估器</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+<span>人工标注</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 20v-6M6 20V10M18 20V4"></path></svg>
+<span>评分记录</span>
+</a>
+</nav>
+</div>
+<!-- 分组 2: 提示词与调试 -->
+<div>
+<div class="px-3 pb-1 text-[12px] font-medium text-[#86909C]">提示词与调试</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+<span>提示词管理</span>
+</a>
+<!-- 当前激活项: 在线调试 -->
+<a class="relative flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] font-medium text-[#1668DC] bg-[#EEF5FF]" href="#">
+<span class="absolute left-0 top-1.5 bottom-1.5 w-[3px] bg-[#1668DC] rounded-r-[2px]"></span>
+<svg class="w-4 h-4 text-[#1668DC]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+<span>在线调试</span>
+</a>
+</nav>
+</div>
+<!-- 分组 3: 调用观测 -->
+<div>
+<div class="px-3 pb-1 text-[12px] font-medium text-[#86909C]">调用观测</div>
+<nav class="space-y-0.5">
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="9" x2="9" y1="21" y2="9"></line></svg>
+<span>总览看板</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+<span>调用链路</span>
+</a>
+<a class="flex items-center gap-2.5 px-3 h-[36px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span>多轮会话</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+<!-- 底部：项目设置与工作空间切换器 -->
+<div class="p-3 border-t border-[#E5E6EB] space-y-2">
+<a class="flex items-center gap-2.5 px-3 h-[34px] rounded-[6px] text-[13px] text-[#4E5969] hover:bg-[#F2F3F5] transition-colors" href="#">
+<svg class="w-4 h-4 text-[#86909C]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<span>项目设置</span>
+</a>
+<!-- 工作空间切换器 -->
+<div class="p-2.5 bg-[#F7F8FA] border border-[#E5E6EB] rounded-[6px] flex items-center justify-between cursor-pointer hover:border-[#C9CDD4] transition-colors">
+<div class="flex flex-col min-w-0">
+<span class="text-[11px] text-[#86909C] leading-none mb-1">工作空间</span>
+<span class="text-[12px] font-medium text-[#1D2129] leading-tight truncate">华东研发中心</span>
+<span class="text-[12px] text-[#4E5969] leading-tight truncate">客服大模型项目</span>
+</div>
+<svg class="w-3.5 h-3.5 text-[#86909C] flex-shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</aside>
+<!-- 右侧主区域 -->
+<main class="flex-1 flex flex-col min-w-0 bg-[#F5F7FA]">
+<!-- 顶栏 52px -->
+<header class="h-[52px] bg-white border-b border-[#E5E6EB] px-5 flex items-center justify-between flex-shrink-0">
+<div class="flex items-center text-[13px] text-[#86909C]">
+<span>提示词与调试</span>
+<span class="mx-2 text-[#C9CDD4]">/</span>
+<span class="text-[#1D2129] font-medium">在线调试</span>
+</div>
+<!-- 纯净顶栏，无头像、无问号、无外部链接 -->
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[12px] font-normal bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4BE]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00B42A] mr-1.5"></span>
+          双模型引擎就绪
+        </span>
+</div>
+</header>
+<!-- 主画布内边距 20px -->
+<div class="p-5 flex-1 flex flex-col min-w-0">
+<!-- 页面头部 -->
+<div class="flex items-center justify-between mb-4 flex-shrink-0">
+<div>
+<h1 class="text-[20px] font-bold text-[#1D2129] leading-tight">在线调试</h1>
+<p class="text-[13px] text-[#4E5969] mt-0.5">对比同一提示词在两个模型上的回复</p>
+</div>
+<div class="flex items-center gap-2.5">
+<button class="px-3.5 h-[34px] rounded-[6px] border border-[#E5E6EB] bg-white text-[13px] font-medium text-[#1D2129] hover:bg-[#F7F8FA] hover:border-[#C9CDD4] transition-colors whitespace-nowrap shadow-none" type="button">
+            加载提示词
+          </button>
+<button class="px-3.5 h-[34px] rounded-[6px] border border-[#E5E6EB] bg-white text-[13px] font-medium text-[#1D2129] hover:bg-[#F7F8FA] hover:border-[#C9CDD4] transition-colors whitespace-nowrap shadow-none" type="button">
+            保存到提示词库
+          </button>
+<button class="px-4 h-[34px] rounded-[6px] bg-[#1668DC] hover:bg-[#0E55B7] text-white text-[13px] font-medium transition-colors whitespace-nowrap shadow-none" type="button">
+            对数据集批量跑测
+          </button>
+</div>
+</div>
+<!-- 等高双栏工作区：间距 16px -->
+<div class="flex-1 flex gap-4 min-h-0">
+<!-- 左栏白卡片：约占 46% -->
+<section class="w-[46%] min-w-0 bg-white border border-[#E5E6EB] rounded-[6px] flex flex-col justify-between">
+<!-- 卡片上部滚动容器 -->
+<div class="p-4 flex-1 flex flex-col gap-3.5 overflow-hidden">
+<!-- 卡片头：提示词名与标签 -->
+<div class="flex items-center justify-between pb-2.5 border-b border-[#E5E6EB]">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-semibold text-[15px] text-[#1D2129] truncate">客服拒答策略</span>
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#F2F3F5] text-[#4E5969]">v14</span>
+<span class="px-2 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#EEF5FF] text-[#1668DC] border border-[#BED7FD]">staging</span>
+</div>
+<div class="text-[12px] text-[#86909C]">中文对话模板</div>
+</div>
+<!-- 编辑块 1：系统消息 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-[12px] font-semibold text-[#1D2129]">系统消息</label>
+</div>
+<div class="p-2.5 bg-[#F7F8FA] border border-[#E5E6EB] rounded-[6px] text-[13px] text-[#1D2129] leading-relaxed select-text font-normal">
+<p>你是客服大模型。只依据知识库回答退款政策。</p>
+<p>无法确认时明确拒答，不要编造时效。</p>
+</div>
+</div>
+<!-- 编辑块 2：用户消息 -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-[12px] font-semibold text-[#1D2129]">用户消息</label>
+</div>
+<div class="p-2.5 bg-[#F7F8FA] border border-[#E5E6EB] rounded-[6px] text-[13px] text-[#1D2129] leading-relaxed select-text">
+<div class="mb-1"><span class="px-1.5 py-0.5 rounded-[4px] bg-[#EEF5FF] text-[#1668DC] font-mono text-[12px] border border-[#BED7FD] font-semibold">{{question}}</span></div>
+<div>请按 policy_version 给出可执行结论。</div>
+</div>
+</div>
+<!-- 下方「变量」区三行 -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="flex items-center justify-between">
+<span class="text-[12px] font-semibold text-[#1D2129]">变量</span>
+<span class="text-[11px] text-[#86909C]">3 个变量已绑定</span>
+</div>
+<div class="space-y-1.5 bg-[#FAFAFC] p-2.5 rounded-[6px] border border-[#E5E6EB]"><div class="flex items-center text-[12px]"><span class="w-[115px] flex-shrink-0 font-mono text-[#4E5969] font-medium">question：</span><span class="flex-1 text-[#1D2129] bg-white px-2 py-1 rounded-[4px] border border-[#E5E6EB] truncate">订单已签收三天，还能申请退款吗？</span></div><div class="flex items-center text-[12px]"><span class="w-[115px] flex-shrink-0 font-mono text-[#4E5969] font-medium">policy_version：</span><span class="flex-1 text-[#1D2129] bg-white px-2 py-1 rounded-[4px] border border-[#E5E6EB] font-mono">2026-退款-v3</span></div><div class="flex items-center text-[12px]"><span class="w-[115px] flex-shrink-0 font-mono text-[#4E5969] font-medium">tone：</span><span class="flex-1 text-[#1D2129] bg-white px-2 py-1 rounded-[4px] border border-[#E5E6EB]">克制、明确</span></div></div>
+</div>
+</div>
+<!-- 卡片底栏：温度 0.2，最大 Token 1024，右侧主按钮「运行对比」（已运行完成态） -->
+<div class="px-4 py-3 bg-white border-t border-[#E5E6EB] flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-4 text-[12px] text-[#4E5969]">
+<div class="flex items-center gap-1.5">
+<span class="text-[#86909C]">温度:</span>
+<span class="font-medium text-[#1D2129] font-mono">0.2</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-[#86909C]">最大 Token:</span>
+<span class="font-medium text-[#1D2129] font-mono">1024</span>
+</div>
+</div>
+<button class="px-4 h-[32px] rounded-[6px] bg-[#1668DC] hover:bg-[#0E55B7] text-white text-[12px] font-medium flex items-center gap-1.5 transition-colors shadow-none whitespace-nowrap" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+<span>运行对比</span>
+</button>
+</div>
+</section>
+<!-- 右栏：两个并排白卡片各占一半，加底部对比条 -->
+<section class="flex-1 min-w-0 flex flex-col gap-3">
+<!-- 上部两个并排模型回复白卡片 -->
+<div class="flex-1 flex gap-3.5 min-h-0">
+<!-- 左卡: DeepSeek-V3 -->
+<div class="flex-1 min-w-0 bg-white border border-[#E5E6EB] rounded-[6px] flex flex-col justify-between">
+<div class="p-4 flex-1 flex flex-col gap-3">
+<!-- 头部：模型名与状态 -->
+<div class="flex items-center justify-between pb-2.5 border-b border-[#E5E6EB]">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-[15px] text-[#1D2129]">DeepSeek-V3</span>
+<span class="px-1.5 py-0.5 rounded-[4px] text-[10px] bg-[#F2F3F5] text-[#86909C]">默认基准</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#E8FFEA] text-[#00B42A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00B42A] mr-1.5"></span>
+                    已完成
+                  </span>
+</div>
+<!-- 三枚指标横排 -->
+<div class="grid grid-cols-3 gap-2 p-2.5 bg-[#F7F8FA] rounded-[6px] border border-[#E5E6EB] text-center">
+<div class="flex flex-col">
+<span class="text-[11px] text-[#86909C]">耗时</span>
+<span class="text-[14px] font-semibold text-[#1D2129] mt-0.5">1.8 秒</span>
+</div>
+<div class="flex flex-col border-x border-[#E5E6EB]">
+<span class="text-[11px] text-[#86909C]">Token</span>
+<span class="text-[14px] font-semibold text-[#1D2129] mt-0.5">642</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-[#86909C]">成本</span>
+<span class="text-[14px] font-semibold text-[#00B42A] mt-0.5">¥0.012</span>
+</div>
+</div>
+<!-- 回复正文四行，完整显示不截断 -->
+<div class="flex-1 flex flex-col gap-1.5">
+<div class="text-[12px] font-medium text-[#86909C]">模型回复</div>
+<div class="p-3 bg-[#FAFAFC] border border-[#E5E6EB] rounded-[6px] text-[13px] text-[#1D2129] leading-[24px] select-text">
+<p>可以申请。签收后 7 日内可走原路退款。</p>
+<p>请在订单详情提交退款原因，审核约 1 个工作日。</p>
+<p>超过 7 日不再受理。</p>
+</div>
+</div>
+</div>
+<!-- 左卡底部微状态 -->
+<div class="px-4 py-2 bg-[#F9FAFC] border-t border-[#E5E6EB] text-[11px] text-[#86909C] flex items-center justify-between">
+<span>生成长度: 58 字</span>
+<span class="text-[#00B42A] font-medium">首包延迟 0.34s</span>
+</div>
+</div>
+<!-- 右卡: Qwen2.5-72B -->
+<div class="flex-1 min-w-0 bg-white border border-[#E5E6EB] rounded-[6px] flex flex-col justify-between">
+<div class="p-4 flex-1 flex flex-col gap-3">
+<!-- 头部：模型名与状态 -->
+<div class="flex items-center justify-between pb-2.5 border-b border-[#E5E6EB]">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-[15px] text-[#1D2129]">Qwen2.5-72B</span>
+<span class="px-1.5 py-0.5 rounded-[4px] text-[10px] bg-[#F2F3F5] text-[#86909C]">候选模型</span>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-[4px] text-[11px] font-medium bg-[#E8FFEA] text-[#00B42A]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00B42A] mr-1.5"></span>
+                    已完成
+                  </span>
+</div>
+<!-- 三枚指标横排 -->
+<div class="grid grid-cols-3 gap-2 p-2.5 bg-[#F7F8FA] rounded-[6px] border border-[#E5E6EB] text-center">
+<div class="flex flex-col">
+<span class="text-[11px] text-[#86909C]">耗时</span>
+<span class="text-[14px] font-semibold text-[#1D2129] mt-0.5">2.4 秒</span>
+</div>
+<div class="flex flex-col border-x border-[#E5E6EB]">
+<span class="text-[11px] text-[#86909C]">Token</span>
+<span class="text-[14px] font-semibold text-[#1D2129] mt-0.5">711</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] text-[#86909C]">成本</span>
+<span class="text-[14px] font-semibold text-[#4E5969] mt-0.5">¥0.018</span>
+</div>
+</div>
+<!-- 回复正文四行，完整显示不截断 -->
+<div class="flex-1 flex flex-col gap-1.5">
+<div class="text-[12px] font-medium text-[#86909C]">模型回复</div>
+<div class="p-3 bg-[#FAFAFC] border border-[#E5E6EB] rounded-[6px] text-[13px] text-[#1D2129] leading-[24px] select-text">
+<p>签收未满 7 日，本次可以申请退款。</p>
+<p>请保留物流签收记录。</p>
+<p>审核通过后原路退回，不再承诺额外补偿。</p>
+</div>
+</div>
+</div>
+<!-- 右卡底部微状态 -->
+<div class="px-4 py-2 bg-[#F9FAFC] border-t border-[#E5E6EB] text-[11px] text-[#86909C] flex items-center justify-between">
+<span>生成长度: 63 字</span>
+<span class="text-[#86909C]">首包延迟 0.48s</span>
+</div>
+</div>
+</div>
+<!-- 两卡底部一条对比条，文字完整 -->
+<div class="h-[44px] bg-white border border-[#E5E6EB] rounded-[6px] px-4 flex items-center justify-between flex-shrink-0"><div class="flex items-center gap-6 text-[13px] whitespace-nowrap"><div class="flex items-center gap-1.5"><span class="text-[#86909C]">更快：</span><span class="font-medium text-[#00B42A]">DeepSeek-V3</span></div><div class="w-px h-3.5 bg-[#E5E6EB]"></div><div class="flex items-center gap-1.5"><span class="text-[#86909C]">更省：</span><span class="font-medium text-[#00B42A]">¥0.006</span></div><div class="w-px h-3.5 bg-[#E5E6EB]"></div><div class="flex items-center gap-1.5"><span class="text-[#86909C]">输出差异：</span><span class="font-medium text-[#FF7D00]">2 处</span></div></div></div>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>

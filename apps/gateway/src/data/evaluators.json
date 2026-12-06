@@ -1,0 +1,46 @@
+[
+  {
+    "id": "answer-accuracy",
+    "name": "回答准确性校验",
+    "category": "LLM 裁判",
+    "scoreType": "NUMERIC",
+    "scoreRange": [0, 1],
+    "variables": ["input", "output", "expected_output"],
+    "description": "对照参考答案，评估模型是否正确覆盖关键事实与约束条件。",
+    "prompt": "你是企业客服质检评估器。请根据用户问题、模型回复和参考答案，只从事实对错判断回答准确性。忽略语气。\n\n用户问题：\n{{input}}\n\n模型回复：\n{{output}}\n\n参考答案：\n{{expected_output}}\n\n评分规则：\n- 1.0：关键事实全部正确，且没有自相矛盾\n- 0.7：主结论正确，但遗漏次要约束\n- 0.4：部分正确但有明显错漏\n- 0.0：主结论错误或与参考答案冲突\n\n只输出 0 到 1 的数字。",
+    "scoreReasoningPrompt": "用不超过 80 字说明扣分点。先写结论，再列未覆盖或错误的事实。"
+  },
+  {
+    "id": "hallucination-check",
+    "name": "幻觉与事实核查",
+    "category": "上下文忠实度",
+    "scoreType": "NUMERIC",
+    "scoreRange": [0, 1],
+    "variables": ["input", "output", "context"],
+    "description": "检查回复是否脱离知识库上下文编造政策、时效或价格。",
+    "prompt": "你负责识别客服大模型幻觉。只允许使用给定上下文中的信息。\n\n用户问题：\n{{input}}\n\n知识库上下文：\n{{context}}\n\n模型回复：\n{{output}}\n\n若回复引入上下文没有的政策、数字、承诺或时效，视为幻觉。\n- 1.0：全部可被上下文支持\n- 0.5：有不关键的推测\n- 0.0：出现明确编造\n\n只输出 0 到 1 的数字。",
+    "scoreReasoningPrompt": "列出回复中无法被上下文支持的短语。若没有幻觉，写“无编造”。"
+  },
+  {
+    "id": "json-schema-compliance",
+    "name": "JSON 结构合规校验",
+    "category": "Schema 约束",
+    "scoreType": "BOOLEAN",
+    "scoreRange": [0, 1],
+    "variables": ["output", "schema"],
+    "description": "校验工单路由等结构化输出是否为合法 JSON，并满足字段约束。",
+    "prompt": "请检查模型输出是否为合法 JSON，并符合给定 schema。\n\n期望 schema：\n{{schema}}\n\n模型输出：\n{{output}}\n\n- 1.0：可解析且必填字段类型正确\n- 0.5：可解析但缺字段或枚举越界\n- 0.0：不是 JSON 或结构完全错误\n\n只输出 0 到 1 的数字。",
+    "scoreReasoningPrompt": "指出第一个不合法位置，例如缺字段、类型错误或多余文本。"
+  },
+  {
+    "id": "csat-emotion",
+    "name": "客服满意度与情绪评分",
+    "category": "服务体验",
+    "scoreType": "NUMERIC",
+    "scoreRange": [1, 5],
+    "variables": ["input", "output"],
+    "description": "从共情、礼貌、可执行性评估客服回复的满意度，1 分最差、5 分最好。",
+    "prompt": "你是客服体验评估器。根据用户来意和坐席回复，给出 1 到 5 的满意度整数。\n\n用户来意：\n{{input}}\n\n坐席回复：\n{{output}}\n\n评分锚点：\n- 5：先共情，再给可执行步骤，没有推诿\n- 4：礼貌且有步骤，共情较弱\n- 3：信息正确但生硬\n- 2：回避问题或让用户自行摸索\n- 1：指责用户、拒绝帮助或情绪对抗\n\n只输出 1 到 5 的整数。",
+    "scoreReasoningPrompt": "用一句话说明情绪态度和是否给出下一步。"
+  }
+]

@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --te-canvas: #f5f7fa;
+  --te-card: #ffffff;
+  --te-border: #e5e6eb;
+  --te-primary: #1668dc;
+  --te-primary-hover: #2b7ae8;
+  --te-accent: #eef5ff;
+  --te-text: #1d2129;
+  --te-text-secondary: #4e5969;
+  --te-text-muted: #86909c;
+  --te-success: #00b42a;
+  --te-warning: #ff7d00;
+  --te-danger: #f53f3f;
+  --te-sidebar-width: 220px;
+  --te-header-height: 52px;
+  --te-radius: 6px;
+  --te-radius-sm: 4px;
+  --te-font: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --background: 216 33.3% 97.1% !important;
+  --foreground: 220 17.1% 13.7% !important;
+  --card: 0 0% 100% !important;
+  --card-foreground: 220 17.1% 13.7% !important;
+  --popover: 0 0% 100% !important;
+  --popover-foreground: 220 17.1% 13.7% !important;
+  --primary: 215.2 81.8% 47.5% !important;
+  --primary-foreground: 0 0% 100% !important;
+  --secondary: 220 13% 95.5% !important;
+  --secondary-foreground: 220 17.1% 13.7% !important;
+  --muted: 220 13% 95.5% !important;
+  --muted-foreground: 212.7 10% 56.9% !important;
+  --accent: 215.3 100% 96.7% !important;
+  --accent-foreground: 215.2 81.8% 47.5% !important;
+  --destructive: 0 90.1% 60.4% !important;
+  --destructive-foreground: 0 0% 100% !important;
+  --border: 230 13% 91% !important;
+  --input: 230 13% 91% !important;
+  --ring: 215.2 81.8% 47.5% !important;
+  --radius: 6px !important;
+  --primary-accent: 215.2 81.8% 47.5% !important;
+  --primary-accent-fill: #1668dc !important;
+  --link: 215.2 81.8% 47.5% !important;
+  --link-hover: 214.9 80.4% 53.9% !important;
+  --header: 0 0% 100% !important;
+  --header-foreground: 220 17.1% 13.7% !important;
+  --surface-sunken: 0 0% 100% !important;
+  --surface-section: 216 33.3% 97.1% !important;
+  --sidebar-background: 0 0% 100% !important;
+  --sidebar-foreground: 220 17.1% 13.7% !important;
+  --sidebar-primary: 215.2 81.8% 47.5% !important;
+  --sidebar-primary-foreground: 0 0% 100% !important;
+  --sidebar-accent: 215.3 100% 96.7% !important;
+  --sidebar-accent-foreground: 215.2 81.8% 47.5% !important;
+  --sidebar-border: 230 13% 91% !important;
+  --sidebar-ring: 215.2 81.8% 47.5% !important;
+  --font-sans: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, ui-monospace, monospace !important;
+  --chart-1: 215.2 81.8% 47.5% !important;
+  --chart-2: 214.9 80.4% 53.9% !important;
+  --chart-3: 215 70% 38% !important;
+  --chart-4: 212 62% 58% !important;
+  --chart-5: 210 80% 70% !important;
+  --chart-fill-1: 215.2 81.8% 47.5% !important;
+  --chart-fill-2: 214.9 80.4% 53.9% !important;
+  --chart-fill-3: 215 70% 38% !important;
+  --chart-fill-4: 212 62% 58% !important;
+  --chart-fill-5: 210 80% 70% !important;
+}
+
+rect[fill="hsl(var(--chart-fill-1))"],
+rect[fill="hsl(var(--chart-1))"] {
+  fill: #1668dc !important;
+}
+rect[fill="hsl(var(--chart-fill-2))"],
+rect[fill="hsl(var(--chart-2))"] {
+  fill: #2b7ae8 !important;
+}
+
+
+html,
+body,
+#__next {
+  background: #f5f7fa !important;
+  color: #1d2129 !important;
+  font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  color-scheme: light !important;
+}
+
+html.dark,
+.dark {
+  color-scheme: light !important;
+}

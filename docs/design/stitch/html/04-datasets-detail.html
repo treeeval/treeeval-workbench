@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "primary-fixed-dim": "#aec6ff",
+          "on-tertiary-fixed": "#311300",
+          "on-background": "#181c23",
+          "surface-container-high": "#e5e8f3",
+          "on-surface-variant": "#424754",
+          "error-container": "#ffdad6",
+          "surface-variant": "#dfe2ed",
+          "inverse-on-surface": "#eef0fc",
+          "background": "#f9f9ff",
+          "primary-fixed": "#d8e2ff",
+          "on-error": "#ffffff",
+          "tertiary-fixed": "#ffdbc8",
+          "primary": "#0050b2",
+          "surface-bright": "#f9f9ff",
+          "on-secondary-fixed-variant": "#00530e",
+          "on-secondary-fixed": "#002203",
+          "on-secondary": "#ffffff",
+          "tertiary-container": "#ae5300",
+          "secondary": "#006e16",
+          "secondary-fixed-dim": "#4ee253",
+          "surface-container-lowest": "#ffffff",
+          "outline-variant": "#c2c6d6",
+          "secondary-container": "#6bfd6a",
+          "on-error-container": "#93000a",
+          "inverse-primary": "#aec6ff",
+          "inverse-surface": "#2c3039",
+          "error": "#ba1a1a",
+          "on-primary-fixed-variant": "#004397",
+          "surface-tint": "#0059c5",
+          "on-surface": "#181c23",
+          "on-primary-container": "#ecefff",
+          "on-secondary-container": "#007317",
+          "on-tertiary-fixed-variant": "#733500",
+          "on-primary-fixed": "#001a43",
+          "surface-container": "#ebedf9",
+          "on-tertiary": "#ffffff",
+          "primary-container": "#1668dc",
+          "outline": "#727785",
+          "surface-container-low": "#f1f3ff",
+          "tertiary-fixed-dim": "#ffb689",
+          "surface": "#f9f9ff",
+          "tertiary": "#894000",
+          "on-primary": "#ffffff",
+          "on-tertiary-container": "#ffece2",
+          "secondary-fixed": "#72ff70",
+          "surface-container-highest": "#dfe2ed",
+          "surface-dim": "#d7dae5"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-xs": "4px",
+          "margin-page": "20px",
+          "space-sm": "8px",
+          "gutter": "16px",
+          "space-xl": "24px",
+          "margin": "16px",
+          "space-lg": "16px",
+          "gutter-dense": "12px",
+          "space-md": "12px"
+        },
+        "fontFamily": {
+          "code-sm": [
+            "\"JetBrains Mono, Menlo, Monaco, Consolas, monospace\""
+          ],
+          "label-sm": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "headline-xl": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "headline-lg": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "body-md": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "headline-sm": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "label-md": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "body-sm": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ],
+          "body-lg": [
+            "\"Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif\""
+          ]
+        },
+        "fontSize": {
+          "code-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "14px",
+            {
+              "lineHeight": "22px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-[#F5F7FA] font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-[220px] bg-surface-container-lowest border-r border-[#E5E6EB] z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-[52px] flex items-center px-space-lg border-b border-[#E5E6EB]"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary-container text-[20px]">account_tree</span><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">tree_eval</span></div></div><div class="py-space-md flex flex-col gap-space-lg"><div class="flex flex-col"><div class="px-space-lg pb-space-xs text-[11px] font-label-sm text-outline tracking-wider uppercase">评测中心</div><nav class="flex flex-col" data-active-classes="bg-[#EEF5FF] text-primary-container font-medium border-l-2 border-primary-container"><a aria-current="page" class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md bg-[#EEF5FF] text-[#1668DC] font-semibold rounded-lg transition-colors" data-path="dataset" href="#"><span class="material-symbols-outlined text-[16px]">dataset</span><span>数据集</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="eval-experiments" href="#"><span class="material-symbols-outlined text-[16px]">science</span><span>评测实验</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="auto-evaluators" href="#"><span class="material-symbols-outlined text-[16px]">smart_toy</span><span>自动评估器</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="manual-annotation" href="#"><span class="material-symbols-outlined text-[16px]">rate_review</span><span>人工标注</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="score-records" href="#"><span class="material-symbols-outlined text-[16px]">analytics</span><span>评分记录</span></a></nav></div><div class="flex flex-col"><div class="px-space-lg pb-space-xs text-[11px] font-label-sm text-outline tracking-wider uppercase">提示词与调试</div><nav class="flex flex-col" data-active-classes="bg-[#EEF5FF] text-primary-container font-medium border-l-2 border-primary-container"><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="prompt-management" href="#"><span class="material-symbols-outlined text-[16px]">terminal</span><span>提示词管理</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="online-debug" href="#"><span class="material-symbols-outlined text-[16px]">bug_report</span><span>在线调试</span></a></nav></div><div class="flex flex-col"><div class="px-space-lg pb-space-xs text-[11px] font-label-sm text-outline tracking-wider uppercase">调用观测</div><nav class="flex flex-col" data-active-classes="bg-[#EEF5FF] text-primary-container font-medium border-l-2 border-primary-container"><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="telemetry-overview" href="#"><span class="material-symbols-outlined text-[16px]">dashboard</span><span>总览看板</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="trace-chains" href="#"><span class="material-symbols-outlined text-[16px]">route</span><span>调用链路</span></a><a class="flex items-center gap-space-sm px-space-lg py-[7px] text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="multi-turn-sessions" href="#"><span class="material-symbols-outlined text-[16px]">forum</span><span>多轮会话</span></a></nav></div></div></div><div class="border-t border-[#E5E6EB] p-space-sm flex flex-col gap-1"><a class="flex items-center gap-space-sm px-space-md py-[7px] rounded text-[13px] font-body-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="project-settings" href="#"><span class="material-symbols-outlined text-[16px]">settings</span><span>项目设置</span></a><div class="flex items-center justify-between px-space-md py-[6px] rounded bg-surface-container-low text-on-surface cursor-pointer hover:bg-surface-container transition-colors"><div class="flex flex-col truncate mr-1"><span class="text-[10px] text-outline leading-tight">当前项目</span><span class="text-[12px] font-label-sm truncate leading-snug">华东研发中心 / 客服大模型</span></div><span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span></div></div></aside><div class="pl-[220px]"><header class="fixed top-0 left-[220px] right-0 h-[52px] bg-surface-container-lowest border-b border-[#E5E6EB] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-sm text-[13px] font-body-md leading-none text-[#4E5969]"><span>华东研发中心</span><span class="text-outline-variant">/</span><span>客服大模型项目</span><span class="text-outline-variant">/</span><span>数据集</span><span class="text-outline-variant">/</span><span class="text-[#1D2129] font-medium">客服意图问答集</span></div><div class="flex items-center gap-space-md"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-[52px] w-full min-h-screen bg-[#F5F7FA]"><div class="flex flex-col w-full min-h-screen bg-[#F5F7FA] text-on-surface">
+<!-- Top Hero / Page Title Area -->
+<div class="px-space-xl pt-space-xl pb-space-lg bg-[#FFFFFF] shadow-sm mb-space-lg">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-space-sm">
+<h1 class="text-headline-xl font-semibold text-on-surface tracking-tight">客服意图问答集</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#EEF5FF] text-primary-container border border-[#BED8FB]">公开基准</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#E8FFEA] text-[#00B42A] border border-[#B7F4C0]">生产同步中</span>
+</div>
+<p class="text-body-md text-on-surface-variant">包含多轮会话、电商物流、退换货及售后服务的标准客服意图与意图槽位对齐评测集。</p>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FFFFFF] text-[#1D2129] border border-[#E5E6EB] rounded hover:border-primary hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+<span>导入样本</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[#FFFFFF] text-[#1D2129] border border-[#E5E6EB] rounded hover:border-primary hover:text-primary transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>导出</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-primary-container text-white rounded hover:bg-[#0E52B5] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[16px]">science</span>
+<span>发起实验</span>
+</button>
+</div>
+</div>
+<!-- Metadata Bar -->
+<div class="flex items-center gap-6 mt-4 pt-4 border-t border-[#E5E6EB] text-xs text-outline">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">database</span>
+<span>128 条样本</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>今天 14:32 更新</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">person</span>
+<span>创建人 林晓</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">tag</span>
+<span>版本 v2.4.0</span>
+</div>
+</div>
+</div>
+<!-- Main Content Layout -->
+<div class="px-space-xl pb-space-xl flex gap-space-lg items-start">
+<!-- Left Table Section -->
+<div class="flex-1 bg-[#FFFFFF] rounded shadow-sm border border-[#E5E6EB] overflow-hidden">
+<!-- Tabs & Search Header -->
+<div class="flex items-center justify-between px-space-lg border-b border-[#E5E6EB] bg-[#F5F7FA]">
+<div class="flex items-center gap-6">
+<button class="py-3 text-xs font-semibold text-primary border-b-2 border-primary flex items-center gap-1.5">
+<span>样本 Items</span>
+<span class="px-1.5 py-0.2 rounded-full bg-[#EEF5FF] text-primary text-[10px]">128</span>
+</button>
+<button class="py-3 text-xs font-medium text-outline hover:text-on-surface flex items-center gap-1.5 transition-colors">
+<span>实验 Runs</span>
+<span class="px-1.5 py-0.2 rounded-full bg-[#E5E6EB] text-on-surface-variant text-[10px]">3</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[16px] text-outline">search</span>
+<input class="pl-8 pr-3 py-1 text-xs bg-[#FFFFFF] border border-[#E5E6EB] rounded focus:outline-none focus:border-primary w-64 text-on-surface placeholder:text-outline" placeholder="搜索样本内容、标签..." type="text"/>
+</div>
+<button class="p-1 text-outline hover:text-on-surface border border-[#E5E6EB] rounded bg-[#FFFFFF]">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full table-fixed text-left border-collapse">
+<thead>
+<tr class="bg-[#F5F7FA] text-[#4E5969] text-[12px] font-medium border-b border-[#E5E6EB]">
+<th class="py-2.5 px-4 w-10">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</th>
+<th class="py-2.5 px-4 w-24">ID</th>
+<th class="py-2.5 px-4">用户输入 (Input)</th>
+<th class="py-2.5 px-4 pr-8">理想输出 (Expected)</th>
+<th class="py-2.5 px-4 w-28">业务标签</th>
+<th class="py-2.5 px-4 w-24">标注状态</th>
+</tr>
+</thead>
+<tbody class="text-xs divide-y divide-[#E5E6EB]">
+<!-- Row 1: Selected & Highlighted -->
+<tr class="bg-[#EEF5FF] hover:bg-[#EEF5FF] cursor-pointer transition-colors border-l-2 border-l-primary">
+<td class="py-3 px-4">
+<input checked="" class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-primary font-medium">CS-0142</td>
+<td class="py-3 px-4 text-on-surface font-medium truncate max-w-xs">订单已发货后如何申请退款？顺丰到付能直接拒收吗？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">若订单已发货，您可在物流详情页点击「申请售后-退款/退货」。顺丰到付件可以直接联系快递员拒收，但需承担寄回运费。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">售后/退款</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0141</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">运费险赔多少到账？为什么这次只赔了8块钱？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">运费险理赔金额根据收发货地基础运费及险种保额决定。系统自动打款至您的支付账户，通常在1-3个工作日内到账。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">物流/运费</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0140</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">充值会员卡后没有到账，怎么联系人工客服？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">非常抱歉给您带来不便，请提供您的充值订单号及支付截图，我们将为您转接高级客服专员核实处理。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">账户/充值</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#EEF5FF] text-primary">待二审</span></td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0139</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">发票抬头写错了可以重新开具吗？电子发票多久发送？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">支持重新开具。请在订单中心点击“修改发票”，电子发票通常会在提交申请后24小时内发送至您的预留邮箱。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">发票报销</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0138</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">收到商品有破损，需要提供哪些凭证进行理赔？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">请您保留破损商品及外包装快递箱，并在48小时内上传清晰的照片或视频凭证，我们将为您安排补发或全额退款。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">售后/破损</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0137</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">活动期间满减优惠券为什么在结算时没有自动扣减？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">请检查商品是否满足满减门槛、是否属于活动特例商品。部分店铺券与跨店满减不可叠加使用。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">营销优惠</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#FFECE8] text-[#F53F3F]">需优化</span></td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0136</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">修改收货地址会影响配送时效吗？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">若包裹尚未出库，修改地址不影响时效；若已在派送途中，修改地址可能会产生二次转寄费用并延误1-2天。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">物流/地址</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+<!-- Row 8 -->
+<tr class="hover:bg-[#F2F3F5] cursor-pointer transition-colors">
+<td class="py-3 px-4">
+<input class="rounded border-[#C9CDD4]" type="checkbox"/>
+</td>
+<td class="py-3 px-4 font-mono text-on-surface-variant">CS-0135</td>
+<td class="py-3 px-4 text-on-surface truncate max-w-xs">7天无理由退货的运费是由谁承担？</td>
+<td class="py-3 px-4 pr-8 text-outline truncate">若商品购买时附带运费险，退货可由保险公司承担首重运费；未购买运费险或超重的部分需由买家自行承担。</td>
+<td class="py-3 px-4"><span class="px-1.5 py-0.5 bg-surface-container rounded text-[11px] text-on-surface-variant">售后/规则</span></td>
+<td class="py-3 px-4"><span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-[#E8FFEA] text-[#00B42A]">已人工校对</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="px-space-lg py-3 flex items-center justify-between border-t border-[#E5E6EB] bg-[#F5F7FA] text-xs text-outline">
+<span>显示 1 - 8 条，共 128 条样本</span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface-variant disabled:opacity-50" disabled="">上一页</button>
+<button class="px-2.5 py-1 bg-primary text-white rounded">1</button>
+<button class="px-2.5 py-1 border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface-variant">2</button>
+<button class="px-2.5 py-1 border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface-variant">3</button>
+<span class="px-1">...</span>
+<button class="px-2.5 py-1 border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface-variant">16</button>
+<button class="px-2.5 py-1 border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface-variant">下一页</button>
+</div>
+</div>
+</div>
+<!-- Right Drawer / Inspector Panel (CS-0142) -->
+<div class="w-[420px] bg-[#FFFFFF] rounded shadow-md border border-[#E5E6EB] flex flex-col shrink-0">
+<!-- Drawer Header -->
+<div class="px-space-lg py-3.5 border-b border-[#E5E6EB] flex items-center justify-between bg-[#F5F7FA]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">rule_settings</span>
+<span class="font-semibold text-sm text-on-surface">样本抽检与详情</span>
+<span class="font-mono text-xs text-primary font-medium px-1.5 py-0.2 bg-[#EEF5FF] rounded">CS-0142</span>
+</div>
+<button class="text-outline hover:text-on-surface p-1">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Drawer Body -->
+<div class="p-space-lg flex flex-col gap-4 overflow-y-auto max-h-[calc(100vh-260px)]">
+<!-- Input Section -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Input (用户输入内容)</span>
+</label>
+<span class="text-[11px] text-outline">28 tokens</span>
+</div>
+<textarea class="w-full p-2.5 text-xs font-body-md border border-[#E5E6EB] rounded focus:outline-none focus:border-primary text-on-surface bg-[#FAFAFC] resize-none" rows="3">订单已发货后如何申请退款？顺丰到付能直接拒收吗？</textarea>
+</div>
+<!-- Expected Output Section -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#00B42A]"></span>
+<span>Expected Output (理想参考答案)</span>
+</label>
+<button class="flex items-center gap-1 text-xs text-primary hover:underline font-medium">
+<span class="material-symbols-outlined text-[14px]">auto_fix_high</span>
+<span>润色参考</span>
+</button>
+</div>
+<textarea class="w-full p-2.5 text-xs font-body-md border border-[#E5E6EB] rounded focus:outline-none focus:border-primary text-on-surface bg-[#FAFAFC] resize-none" rows="4">若订单已发货，您可在物流详情页点击「申请售后-退款/退货」。顺丰到付件可以直接联系快递员拒收，但需承担寄回运费。</textarea>
+</div>
+<!-- Metadata & Config Form -->
+<div class="flex flex-col gap-3 pt-2 border-t border-[#E5E6EB]">
+<span class="text-xs font-semibold text-on-surface">元数据与关联配置</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1">
+<label class="text-[11px] text-outline">业务标签</label>
+<select class="px-2.5 py-1.5 text-xs border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface focus:outline-none focus:border-primary">
+<option selected="">售后/退款</option>
+<option>物流/运费</option>
+<option>账户/充值</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[11px] text-outline">标注状态</label>
+<select class="px-2.5 py-1.5 text-xs border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface focus:outline-none focus:border-primary">
+<option selected="">已人工校对</option>
+<option>待二审</option>
+<option>需优化</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[11px] text-outline">关联评测实验</label>
+<div class="flex items-center justify-between px-2.5 py-1.5 bg-[#F5F7FA] rounded border border-[#E5E6EB] text-xs">
+<span class="text-on-surface-variant font-medium">exp_客服大模型基准_v2.4</span>
+<span class="text-[#00B42A] text-[11px]">通过 (98.2%)</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[11px] text-outline">系统备注</label>
+<input class="px-2.5 py-1.5 text-xs border border-[#E5E6EB] rounded bg-[#FFFFFF] text-on-surface focus:outline-none focus:border-primary" type="text" value="高频咨询意图，已纳入自动化回归测试集"/>
+</div>
+</div>
+</div>
+<!-- Drawer Footer Actions -->
+<div class="p-space-lg border-t border-[#E5E6EB] bg-[#F5F7FA] flex items-center justify-between">
+<button class="px-3 py-1.5 text-xs font-medium text-[#1D2129] bg-[#FFFFFF] border border-[#E5E6EB] rounded hover:border-primary hover:text-primary transition-colors shadow-sm">
+          保存修改
+        </button>
+<button class="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-white bg-primary-container rounded hover:bg-[#0E52B5] transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>用此样本发起实验</span>
+</button>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
