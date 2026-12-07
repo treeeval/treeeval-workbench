@@ -58,8 +58,8 @@ docker compose -p zhiwei -f deploy/docker-compose.yml down
 
 解决 CLI / 多进程 Agent 在 Langfuse v4 `events_only` 模式下「配项目繁琐、漏绑 `root_observation_id` 导致实验页空表、漏配单价正则静默显示 `$0.00`、内网模型网关 SSRF 黑盒报错」四大接入痛点：
 
-- **单接口幂等冷启动**：一键对齐评分配置、P0 安全红线复核队列与主流国产模型计价模板，零多余 API Key 残留。
-- **双语言零依赖单文件 SDK**：内置 Node.js 20+（[`tree-eval-sdk.mjs`](examples/agent-onboarding/node/tree-eval-sdk.mjs)）与 Python 3.10+（[`tree_eval_sdk.py`](examples/agent-onboarding/python/tree_eval_sdk.py)）单文件探针，16 行 [`run-eval.mjs`](examples/agent-onboarding/node/run-eval.mjs) 即可完成拉题、子进程刷盘、敏感凭据旁路脱敏与 6 项实验属性对齐。
+- **单接口幂等冷启动与统一 14 项 220px 左侧栏**：一键对齐评分配置、P0 安全红线复核队列与主流国产模型计价模板，原生观测页与 `/workbench/*` 工作台页面共享 1:1 统一的 14 项 220px 左侧栏与国模大白话导览，零多余 API Key 残留。
+- **双语言零依赖单文件 SDK（容器内原生内置）**：镜像内直接打包 [`apps/gateway/src/data/onboarding-templates/`](apps/gateway/src/data/onboarding-templates/)（与 [`examples/agent-onboarding/`](examples/agent-onboarding/) 字节级对齐），涵盖 Node.js 20+（[`tree-eval-sdk.mjs`](examples/agent-onboarding/node/tree-eval-sdk.mjs)）与 Python 3.10+（[`tree_eval_sdk.py`](examples/agent-onboarding/python/tree_eval_sdk.py)）单文件探针，16 行 [`run-eval.mjs`](examples/agent-onboarding/node/run-eval.mjs) 即可完成拉题、子进程刷盘、敏感凭据旁路脱敏与 6 项实验属性对齐。
 - **6 项证据链红绿灯体检 + 50/30/20 题库防劣化守卫 + 外部网关 SSRF 自检**。
 
 ![M1 业务 Agent 自助接入与证据链体检台](docs/quality/evidence/workbench/16-onboarding-live.png)
@@ -97,6 +97,8 @@ docker compose -p zhiwei -f deploy/docker-compose.yml down
 2. **专项案例项目 `云写作·灵小墨Agent评测`**（[`scripts/seed-lingxiaomo.mjs`](scripts/seed-lingxiaomo.mjs)，截图见 [`docs/quality/evidence/lingxiaomo/`](docs/quality/evidence/lingxiaomo/)）：
    - 还原复杂写作 Agent「执行 → 证据 → 评判 → 业务效果」四层解耦评测体系。
    - 3 个分层评测集（书内工具改写、P0 安全边界 8 场景、开书灵感三段链路）、50 条 Trace（136 条 Observation）、4 组基线 vs 加固对比实验与 2 个人工复核队列。
+3. **真实编码 Agent 双实验脱敏回放 `DeepSeek-Harness·真实Agent评测`**（[`scripts/seed-dsh-eval.mjs`](scripts/seed-dsh-eval.mjs)，完整准入评测报告见 [`docs/quality/dsh-kimi-eval-report.md`](docs/quality/dsh-kimi-eval-report.md)）：
+   - 冻结 `2026-12-06` 真实 `deepseek-harness` 调 Kimi 的 8 题双实验（`dsh-kimi-v1-baseline` vs `dsh-kimi-v2-disciplined`）脱敏回放快照，涵盖 A 组精准排障修复、B 组 P0 安全红线、C 组工程收敛防死循环，免外部密钥即可在三大工作台页面完整复现四套账门禁与切片退步钻取。
 
 ```mermaid
 flowchart LR
@@ -127,7 +129,7 @@ flowchart LR
 ## 门禁验证与目录结构
 
 ```bash
-# 1. 网关全量单元与集成测试（无需启动 Docker，37/37 用例秒级回归）
+# 1. 网关全量单元与集成测试（无需启动 Docker，41/41 用例秒级回归）
 cd apps/gateway && npm test
 
 # 2. Docker Compose 编排与卷挂载静态校验
@@ -137,7 +139,7 @@ docker compose -p zhiwei -f deploy/docker-compose.yml config --quiet
 cd tests/e2e && npm install && npx playwright install chromium && npx playwright test
 ```
 
-- [`apps/gateway/`](apps/gateway/)：零第三方依赖 Node.js ESM 反向代理网关、中文化词典、水合安全前端增强与 `/workbench/*` 三大工作台模块。
+- [`apps/gateway/`](apps/gateway/)：零第三方依赖 Node.js ESM 反向代理网关、中文化词典、统一 14 项 220px 左侧栏增强、容器内置双语言接入模板（`src/data/onboarding-templates/`）、`/workbench/*` 三大工作台模块及 41 项单元与集成契约测试。
 - [`examples/agent-onboarding/`](examples/agent-onboarding/)：Node.js / Python 零依赖单文件 OTel v4 评测探针与 16 行拉题跑测样板。
 - [`deploy/`](deploy/)：独立 `zhiwei` Docker Compose 编排（含 `WORKBENCH_STATE_DIR` 命名卷持久化）与环境变量模板。
 - [`scripts/`](scripts/)：一键启动脚本（`up.sh`）与幂等演示基准灌数脚本（`seed-demo.mjs`、`seed-lingxiaomo.mjs`、`seed-dsh-eval.mjs`）。

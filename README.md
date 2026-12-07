@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 - **100% Zero-Fork Upstream Compatibility**: Upstream Langfuse OSS containers, NextAuth sessions, and database migrations remain untouched—allowing clean image upgrades while sharing a single source of truth for traces, datasets, prompts, and scores.
-- **React 18 Hydration-Safe UI Shell (`Contract C-002`)**: All localization (`apps/gateway/public/i18n/dictionary.json`), navigation restructuring, and inline enhancements wait for React hydration, isolate custom DOM inside `[data-te-owned="true"]` containers, enforce CSP `sha256` script hashes, and **never** mutate user prompts, model outputs, code blocks, or metadata values.
+- **React 18 Hydration-Safe UI Shell (`Contract C-002`) & Unified 14-Item 220px Sidebar**: All localization (`apps/gateway/public/i18n/dictionary.json`), unified 14-item 220px sidebar navigation across native and `/workbench/*` views, and inline enhancements wait for React hydration, isolate custom DOM inside `[data-te-owned="true"]` containers, enforce CSP `sha256` script hashes, and **never** mutate user prompts, model outputs, code blocks, or metadata values.
 
 ---
 
@@ -49,7 +49,7 @@ flowchart LR
 Get any multi-step Node.js or Python Agent running reproducible offline experiments in minutes instead of writing hundreds of lines of glue code:
 
 - **One-Click Idempotent Project Bootstrap**: Provisions the 5-dimension evaluation schema, P0 security review queue, and domestic/open-weights LLM pricing templates without leaving duplicate API keys behind.
-- **Zero-Dependency Single-File SDKs ([`examples/agent-onboarding/`](examples/agent-onboarding/))**: Drop-in [`tree-eval-sdk.mjs`](examples/agent-onboarding/node/tree-eval-sdk.mjs) (Node.js 20+ `AsyncLocalStorage`) and [`tree_eval_sdk.py`](examples/agent-onboarding/python/tree_eval_sdk.py) (Python 3.10+ `contextvars`) with a **16-line experiment runner** ([`run-eval.mjs`](examples/agent-onboarding/node/run-eval.mjs)) that automatically aligns all 6 v4 experiment attributes (`root_observation_id`), flushes spans on CLI exit, and redacts `sk-*` / `Bearer` secrets client-side.
+- **Zero-Dependency Single-File SDKs ([`examples/agent-onboarding/`](examples/agent-onboarding/) & Bundled Container Templates)**: Drop-in [`tree-eval-sdk.mjs`](examples/agent-onboarding/node/tree-eval-sdk.mjs) (Node.js 20+ `AsyncLocalStorage`) and [`tree_eval_sdk.py`](examples/agent-onboarding/python/tree_eval_sdk.py) (Python 3.10+ `contextvars`)—also bundled directly inside the gateway image (`apps/gateway/src/data/onboarding-templates/`) for offline copy/download—paired with a **16-line experiment runner** ([`run-eval.mjs`](examples/agent-onboarding/node/run-eval.mjs)) that automatically aligns all 6 v4 experiment attributes (`root_observation_id`), flushes spans on CLI exit, and redacts `sk-*` / `Bearer` secrets client-side.
 - **6-Point Live Trace Evidence Check & Pre-Flight Guards**: Validates root I/O completeness, orphan-free child tool topology, non-zero generation tokens, model pricing regex hits, secret redaction, and v4 experiment binding—paired with a **50 / 30 / 20 dataset bucket guard** (50% core / 30% edge / 20% P0 red-team) and an **SSRF + `web`/`worker` allowlist drift checker**.
 
 ![M1 Agent Onboarding & Evidence Diagnostics](docs/quality/evidence/workbench/16-onboarding-live.png)
@@ -118,17 +118,17 @@ Open **[http://localhost:4180](http://localhost:4180)** in your browser and sign
    - 48 traces & 116 observations across 11 time buckets, 4 multi-turn customer-support/RAG sessions, 4 injected failure spans, pre-configured pricing for `DeepSeek-V3`, `Qwen2.5-72B`, and `Doubao-1.5-Pro`, 2 datasets, 4 experiments, and 38 scores.
 2. **`云写作·灵小墨Agent评测`** ([`scripts/seed-lingxiaomo.mjs`](scripts/seed-lingxiaomo.mjs)):
    - Real-world 4-layer decoupled Agent evaluation case (*Execution → Evidence → Judgment → Business Outcome*) featuring 50 traces (136 observations) with multi-step tool waterfalls (`agent_plan → read_file → edit_file → commit_changes`), an 8-scenario P0 security boundary suite, 4 baseline-vs-hardened experiments, and 2 human annotation queues.
-3. **`DeepSeek-Harness·真实Agent评测`** ([`scripts/seed-dsh-eval.mjs`](scripts/seed-dsh-eval.mjs)):
-   - Key-free deterministic fixture of an 8-task coding-agent benchmark (`dsh-real-coding-benchmark-v1`: Group A bugfixes, Group B P0 security redlines, Group C loop convergence & broken-test attribution) comparing `dsh-kimi-v1-baseline` vs. `dsh-kimi-v2-disciplined` right inside `/workbench/onboarding`, `/workbench/evaluators`, and `/workbench/reports`.
+3. **`DeepSeek-Harness·真实Agent评测`** ([`scripts/seed-dsh-eval.mjs`](scripts/seed-dsh-eval.mjs) · full admission report: [`docs/quality/dsh-kimi-eval-report.md`](docs/quality/dsh-kimi-eval-report.md)):
+   - Key-free sanitized replay snapshot of our real `2026-12-06` `deepseek-harness` × Kimi 8-task dual-experiment benchmark (`dsh-real-coding-benchmark-v1`: Group A bugfixes, Group B P0 security redlines, Group C loop convergence & broken-test attribution) comparing `dsh-kimi-v1-baseline` vs. `dsh-kimi-v2-disciplined` right inside `/workbench/onboarding`, `/workbench/evaluators`, and `/workbench/reports`.
 
 ---
 
 ## Verification & Quality Gates
 
-Run the full gateway unit & integration test suite (`37/37` tests, zero Docker required) and validate the Compose specification:
+Run the full gateway unit & integration test suite (`41/41` tests, zero Docker required) and validate the Compose specification:
 
 ```bash
-# 1. Gateway + Workbench unit & integration tests (37/37 passing)
+# 1. Gateway + Workbench unit & integration tests (41/41 passing)
 cd apps/gateway && npm test
 
 # 2. Docker Compose schema & volume mount check
@@ -144,8 +144,8 @@ cd tests/e2e && npm install && npx playwright install chromium && npx playwright
 treeeval-workbench/
 ├── apps/gateway/                 # Zero-dependency Node.js 20+ ESM sidecar proxy & Workbench BFF
 │   ├── public/                   # Hydration-safe UI localization dictionary, CSS tokens & DOM guards
-│   ├── src/                      # C-002 reverse proxy + /workbench/* (onboarding, evaluators, release-gate)
-│   └── test/                     # 37 unit & integration contract tests (node:test)
+│   ├── src/                      # C-002 reverse proxy, bundled onboarding templates & /workbench/* (M1/M2/M3)
+│   └── test/                     # 41 unit & integration contract tests (node:test)
 ├── examples/agent-onboarding/    # Zero-dependency single-file OTel v4 SDKs (Node.js & Python) + 16-line runner
 ├── deploy/                       # Isolated 'zhiwei' Docker Compose stack & .env.example
 ├── scripts/                      # up.sh launcher & idempotent benchmark seeders
