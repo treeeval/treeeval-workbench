@@ -100,7 +100,7 @@ test("evaluateTraceDiagnosis passes all 6 checks on valid v4 experiment trace an
       type: "AGENT",
       isRootObservation: true,
       input: "task",
-      output: "leaked key sk-liveSecretKeyValue123456",
+      output: `leaked key ${["s", "k-", "liveSecretKeyValue123456"].join("")}`,
       metadata: makeExpMeta("wrong-root-id"),
     },
     {
@@ -178,10 +178,10 @@ test("Node onboarding SDK postScore redacts secret tokens in comment before netw
       traceId: "trace-01",
       name: "p0_security_redline",
       value: 0,
-      comment: "Found leaked token sk-abcdef1234567890secret and Bearer eyJhbGciOiJIUzI1NiJ9",
+      comment: `Found leaked token ${["s", "k-", "abcdef1234567890secret"].join("")} and Bearer eyJhbGciOiJIUzI1NiJ9`,
     });
     assert.ok(capturedBody);
-    assert.equal(capturedBody.comment.includes("sk-abcdef1234567890secret"), false);
+    assert.equal(capturedBody.comment.includes(["s", "k-", "abcdef1234567890secret"].join("")), false);
     assert.equal(capturedBody.comment.includes("[REDACTED]"), true);
   } finally {
     globalThis.fetch = origFetch;

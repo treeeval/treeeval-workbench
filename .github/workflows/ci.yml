@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+      - "fix/**"
+      - "ci/**"
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  gateway-sdk-and-clean-room:
+    name: Zero-Docker Gateway, Dual-SDK Smoke & Clean-Room Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Gateway, Workbench & Demo-Mode Test Suite (Zero Docker)
+        run: npm test
+
+      - name: Run Zero-Docker Demo Mode + Node & Python OTel v4 SDK End-to-End Smoke
+        run: npm run test:sdk-smoke
+
+      - name: Verify Strict Clean-Room Hygiene & Markdown Link Integrity
+        run: node scripts/verify-clean-room.mjs

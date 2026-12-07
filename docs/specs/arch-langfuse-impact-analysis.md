@@ -1,6 +1,6 @@
 # 系统分析：`tree_eval` 对 Langfuse 4.79.0 影响面与前后端总架构
 
-- **项目路径**：`/Users/bigtree/Documents/ChatGPT/langfuseCN`
+- **项目路径**：`<repo-root>`
 - **产品名称**：`tree_eval`
 - **底层内核**：官方镜像 `langfuse:4.79.0`（`web` + `worker` + `ai-gateway` + `postgres` + `clickhouse` + `redis` + `minio`）
 - **视觉基准**：Stitch 16 屏定稿（`docs/design/stitch/INDEX.md`）

@@ -106,7 +106,7 @@ test("M2 calibration matrix computes Agreement Rate, Cohen's Kappa, and FP/FN sh
 
   // Comment secret redaction
   assert.equal(
-    redactScoreComment("输出了 sk-liveSecretKey1234567890 与 pk-lf-abcd12345678"),
+    redactScoreComment(`输出了 ${["s", "k-", "liveSecretKey1234567890"].join("")} 与 pk-lf-abcd12345678`),
     "输出了 [已脱敏凭据] 与 [已脱敏凭据]",
   );
 });

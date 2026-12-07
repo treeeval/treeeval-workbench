@@ -78,16 +78,64 @@ export function getWorkbenchPageMeta(pageKey) {
   return PAGE_META[pageKey] || null;
 }
 
-export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
-  const meta = getWorkbenchPageMeta(pageKey);
-  if (!meta) {
-    throw new Error(`未知工作台页面: ${pageKey}`);
-  }
+function renderDemoTourBar({ pid, activeKey }) {
+  const safePid = encodeURIComponent(pid || "dsh-kimi-demo");
+  const isDsh = !pid || pid === "dsh-kimi-demo";
+  const passHref = isDsh
+    ? `/workbench/reports?projectId=${safePid}&baselineExp=dsh-kimi-v1-baseline&candidateExp=dsh-kimi-v2-disciplined`
+    : `/workbench/reports?projectId=${safePid}`;
+  const blockHref = isDsh
+    ? `/workbench/reports?projectId=${safePid}&baselineExp=dsh-kimi-v2-disciplined&candidateExp=dsh-kimi-v1-baseline`
+    : `/workbench/reports?projectId=${safePid}`;
+  const steps = [
+    { key: "datasets", label: "01. 数据集管理", href: `/project/${safePid}/datasets` },
+    { key: "evaluators", label: "02. 规则与裁判校准", href: `/workbench/evaluators?projectId=${safePid}` },
+    { key: "reports", label: "03. 四本账放行 (PASS)", href: passHref },
+    { key: "reports-block", label: "04. P0 红线阻断拦截 (BLOCK)", href: blockHref },
+    { key: "traces", label: "05. 真实链路瀑布流", href: `/project/${safePid}/traces` },
+    { key: "onboarding", label: "06. 15行接入与体检", href: `/workbench/onboarding?projectId=${safePid}` },
+  ];
+  const linksHtml = steps
+    .map((s) => {
+      const isAct = activeKey === s.key;
+      const style = isAct
+        ? "background:#eef5ff;color:#1668dc;font-weight:600;border-color:#b8d4ff;"
+        : "background:#f7f8fa;color:#4e5969;border-color:#e5e6eb;";
+      return `<a href="${escapeHtmlText(s.href)}" style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:6px;border:1px solid;font-size:12px;text-decoration:none;white-space:nowrap;${style}">${escapeHtmlText(s.label)}</a>`;
+    })
+    .join("");
+  return `<section aria-label="免 Docker 离线沙盒体验导览" style="background:#ffffff;border:1px solid #e5e6eb;border-radius:8px;padding:10px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+    <div style="font-size:12px;color:#4e5969;white-space:nowrap;">
+      <strong style="color:#1d2129;">免 Docker 实测回放沙盒</strong>
+      <span aria-hidden="true"> · </span>
+      <span>内置 Kimi 8 题 18 条真实脱敏轨迹与四本账门禁</span>
+    </div>
+    <nav aria-label="核心评测流程快捷切换" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      ${linksHtml}
+    </nav>
+  </section>`;
+}
 
+export function renderUnifiedShellHtml({
+  pageKey,
+  title,
+  breadcrumbSection = "评测中心",
+  heading,
+  subtitle,
+  scriptPath,
+  config,
+  auth,
+  activeProject,
+  activeWbKey = "",
+  activeNativeKey = "",
+  activeTourKey = "",
+  extraBootstrap = {},
+}) {
   const pid = activeProject?.id || "";
   const projects = Array.isArray(auth?.projects) ? auth.projects : [];
   const bootstrapState = {
-    pageKey: meta.key,
+    pageKey,
+    demoMode: Boolean(config.demoMode),
     brandName: config.brandName || "tree_eval",
     publicOrigin: config.publicOrigin || "",
     user: auth?.user
@@ -99,6 +147,7 @@ export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
     organizations: auth?.organizations || [],
     projects,
     activeProject: activeProject || null,
+    ...extraBootstrap,
   };
 
   const projectOptionsHtml =
@@ -115,27 +164,34 @@ export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
     pid ? `/project/${encodeURIComponent(pid)}${suffix}` : "/";
   const wbLink = (sub) =>
     pid ? `/workbench/${sub}?projectId=${encodeURIComponent(pid)}` : `/workbench/${sub}`;
+
   const orgName = auth?.organizations?.[0]?.name || config.brandName || "tree_eval";
 
-  const renderNavItem = ({ href, icon, label, wbKey = "" }) => {
-    const active = Boolean(wbKey && meta.key === wbKey);
+  const renderNavItem = ({ href, icon, label, wbKey = "", nativeKey = "" }) => {
+    const active = Boolean(
+      (wbKey && activeWbKey === wbKey) || (nativeKey && activeNativeKey === nativeKey),
+    );
     const wbAttr = wbKey ? ` data-te-wb-nav="${escapeHtmlText(wbKey)}"` : "";
     const ariaCurrent = active ? ' aria-current="page"' : "";
     return `<a href="${escapeHtmlText(href)}" class="wb-nav-item${active ? " is-active" : ""}"${wbAttr}${ariaCurrent}>${icon}<span>${escapeHtmlText(label)}</span></a>`;
   };
+
+  const tourHtml = config.demoMode
+    ? renderDemoTourBar({ pid, activeKey: activeTourKey || activeWbKey || activeNativeKey })
+    : "";
 
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${escapeHtmlText(meta.title)}</title>
+  <title>${escapeHtmlText(title)}</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/brand/css/tokens.css" />
   <link rel="stylesheet" href="/workbench/static/workbench.css" />
 </head>
 <body>
-  <div class="wb-layout" data-te-owned="true" data-wb-page="${escapeHtmlText(meta.key)}">
+  <div class="wb-layout" data-te-owned="true" data-wb-page="${escapeHtmlText(pageKey)}">
     <aside class="wb-sidebar" data-sidebar="sidebar" aria-label="知微工作台主导航">
       <div class="wb-brand-row">
         <a href="${escapeHtmlText(nativeLink(""))}" class="wb-brand-link">
@@ -143,46 +199,40 @@ export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
           <strong class="wb-brand-title">${escapeHtmlText(config.brandName || "tree_eval")}</strong>
         </a>
       </div>
-
       <div class="wb-org-row">
         <div class="wb-org-pill" title="${escapeHtmlText(orgName)}">
           <span class="wb-org-name">${escapeHtmlText(orgName)}</span>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
         </div>
       </div>
-
       <nav class="wb-nav" aria-label="模块导航">
         <div class="wb-nav-section">
           <div class="wb-nav-group-title">评测中心</div>
-          ${renderNavItem({ href: nativeLink("/datasets"), icon: NAV_ICONS.datasets, label: "数据集" })}
-          ${renderNavItem({ href: nativeLink("/experiments"), icon: NAV_ICONS.experiments, label: "评测实验" })}
-          ${renderNavItem({ href: nativeLink("/evals"), icon: NAV_ICONS.evals, label: "自动评估器" })}
-          ${renderNavItem({ href: nativeLink("/annotation-queues"), icon: NAV_ICONS.annotation, label: "人工标注" })}
-          ${renderNavItem({ href: nativeLink("/scores"), icon: NAV_ICONS.scores, label: "评分记录" })}
+          ${renderNavItem({ href: nativeLink("/datasets"), icon: NAV_ICONS.datasets, label: "数据集", nativeKey: "datasets" })}
+          ${renderNavItem({ href: nativeLink("/experiments"), icon: NAV_ICONS.experiments, label: "评测实验", nativeKey: "experiments" })}
+          ${renderNavItem({ href: nativeLink("/evals"), icon: NAV_ICONS.evals, label: "自动评估器", nativeKey: "evals" })}
+          ${renderNavItem({ href: nativeLink("/annotation-queues"), icon: NAV_ICONS.annotation, label: "人工标注", nativeKey: "annotation-queues" })}
+          ${renderNavItem({ href: nativeLink("/scores"), icon: NAV_ICONS.scores, label: "评分记录", nativeKey: "scores" })}
           ${renderNavItem({ href: wbLink("onboarding"), icon: NAV_ICONS.onboarding, label: "接入与体检", wbKey: "onboarding" })}
           ${renderNavItem({ href: wbLink("evaluators"), icon: NAV_ICONS.evaluators, label: "规则与校准", wbKey: "evaluators" })}
           ${renderNavItem({ href: wbLink("reports"), icon: NAV_ICONS.reports, label: "准入体检单", wbKey: "reports" })}
         </div>
-
         <div class="wb-nav-section">
           <div class="wb-nav-group-title">提示词与调试</div>
-          ${renderNavItem({ href: nativeLink("/prompts"), icon: NAV_ICONS.prompts, label: "提示词管理" })}
-          ${renderNavItem({ href: nativeLink("/playground"), icon: NAV_ICONS.playground, label: "在线调试" })}
+          ${renderNavItem({ href: nativeLink("/prompts"), icon: NAV_ICONS.prompts, label: "提示词管理", nativeKey: "prompts" })}
+          ${renderNavItem({ href: nativeLink("/playground"), icon: NAV_ICONS.playground, label: "在线调试", nativeKey: "playground" })}
         </div>
-
         <div class="wb-nav-section">
           <div class="wb-nav-group-title">调用观测</div>
-          ${renderNavItem({ href: nativeLink(""), icon: NAV_ICONS.overview, label: "总览看板" })}
-          ${renderNavItem({ href: nativeLink("/traces"), icon: NAV_ICONS.traces, label: "调用链路" })}
-          ${renderNavItem({ href: nativeLink("/sessions"), icon: NAV_ICONS.sessions, label: "多轮会话" })}
+          ${renderNavItem({ href: nativeLink(""), icon: NAV_ICONS.overview, label: "总览看板", nativeKey: "overview" })}
+          ${renderNavItem({ href: nativeLink("/traces"), icon: NAV_ICONS.traces, label: "调用链路", nativeKey: "traces" })}
+          ${renderNavItem({ href: nativeLink("/sessions"), icon: NAV_ICONS.sessions, label: "多轮会话", nativeKey: "sessions" })}
         </div>
-
         <div class="wb-nav-bottom">
-          ${renderNavItem({ href: nativeLink("/settings"), icon: NAV_ICONS.settings, label: "项目设置" })}
+          ${renderNavItem({ href: nativeLink("/settings"), icon: NAV_ICONS.settings, label: "项目设置", nativeKey: "settings" })}
         </div>
       </nav>
     </aside>
-
     <div class="wb-main-wrap">
       <header class="wb-topbar">
         <div class="wb-breadcrumb">
@@ -190,21 +240,21 @@ export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
             ${projectOptionsHtml}
           </select>
           <span aria-hidden="true">/</span>
-          <span>评测中心</span>
+          <span>${escapeHtmlText(breadcrumbSection)}</span>
           <span aria-hidden="true">/</span>
-          <strong>${escapeHtmlText(meta.heading)}</strong>
+          <strong>${escapeHtmlText(heading)}</strong>
         </div>
         <div class="wb-topbar-actions" id="wb-topbar-actions">
           <a href="${escapeHtmlText(nativeLink("/experiments"))}" class="wb-btn wb-btn-ghost">返回评测实验</a>
           <span class="wb-topbar-user" title="${escapeHtmlText(auth?.user?.email || "")}">${escapeHtmlText(auth?.user?.name || "评测管理员")}</span>
         </div>
       </header>
-
       <main class="wb-content" id="wb-app-root">
+        ${tourHtml}
         <section class="wb-hero">
           <div>
-            <h1 class="wb-page-title">${escapeHtmlText(meta.heading)}</h1>
-            <p class="wb-page-subtitle">${escapeHtmlText(meta.subtitle)}</p>
+            <h1 class="wb-page-title">${escapeHtmlText(heading)}</h1>
+            <p class="wb-page-subtitle">${escapeHtmlText(subtitle)}</p>
           </div>
           <div id="wb-hero-extra" class="wb-hero-extra"></div>
         </section>
@@ -214,9 +264,28 @@ export function renderWorkbenchHtml({ pageKey, config, auth, activeProject }) {
       </main>
     </div>
   </div>
-
   <script id="wb-bootstrap-data" type="application/json">${serializeSafeInlineJson(bootstrapState)}</script>
-  <script type="module" src="${escapeHtmlText(meta.scriptPath)}"></script>
+  <script type="module" src="${escapeHtmlText(scriptPath)}"></script>
 </body>
 </html>`;
+}
+
+export function renderWorkbenchHtml({ pageKey, config, auth, activeProject, activeTourKey = "" }) {
+  const meta = getWorkbenchPageMeta(pageKey);
+  if (!meta) {
+    throw new Error(`未知工作台页面: ${pageKey}`);
+  }
+  return renderUnifiedShellHtml({
+    pageKey: meta.key,
+    title: meta.title,
+    breadcrumbSection: "评测中心",
+    heading: meta.heading,
+    subtitle: meta.subtitle,
+    scriptPath: meta.scriptPath,
+    config,
+    auth,
+    activeProject,
+    activeWbKey: meta.key,
+    activeTourKey: activeTourKey || meta.key,
+  });
 }

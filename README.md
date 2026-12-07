@@ -1,10 +1,24 @@
 # TreeEval Workbench
 
+[![CI](https://github.com/treeeval/treeeval-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/treeeval/treeeval-workbench/actions/workflows/ci.yml) ![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1668DC) ![Zero npm Dependencies](https://img.shields.io/badge/gateway_deps-0_external-009A29) ![License: MIT](https://img.shields.io/badge/license-MIT-4E5969)
+
 **English** | [简体中文](README.zh-CN.md) · [Evaluation Methodology & Field Guide (treeeval.github.io)](https://treeeval.github.io/)
 
 **TreeEval Workbench** is an open-source, **Zero-Fork Agent Evaluation, Judge Calibration, and Release-Gate Workbench** built as an independent sidecar proxy in front of the unmodified official [`langfuse/langfuse:4.79.0`](https://github.com/langfuse/langfuse) (MIT) container stack.
 
 It turns raw OpenTelemetry trace collection into an actionable **pre-release engineering gate** for multi-step tool-using AI Agents—without forking upstream source code, mutating Postgres/ClickHouse schemas, or touching any `/ee` proprietary code.
+
+---
+
+## 30-Second Zero-Docker Quickstart (Interviewer / Reviewer Instant Demo)
+
+Don't want to pull a Postgres + ClickHouse Docker cluster just to review the codebase? Run the built-in zero-dependency offline sandbox (requires **only Node.js 20+**, zero `npm install`, zero Docker, zero API keys—preloaded with real sanitized Kimi 8-task Agent traces, CSV datasets, and Four-Ledger release-gate rules):
+
+```bash
+git clone https://github.com/treeeval/treeeval-workbench.git && cd treeeval-workbench
+npm run demo
+# Open http://localhost:4180 — interactively test Dataset Management, Judge Calibration & PASS/BLOCK Release Gates
+```
 
 ---
 

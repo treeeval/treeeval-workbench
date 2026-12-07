@@ -1,5 +1,7 @@
 # TreeEval Workbench (`treeeval-workbench`)
 
+[![CI](https://github.com/treeeval/treeeval-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/treeeval/treeeval-workbench/actions/workflows/ci.yml) ![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-1668DC) ![零外部运行时依赖](https://img.shields.io/badge/gateway_deps-0_external-009A29) ![License: MIT](https://img.shields.io/badge/license-MIT-4E5969)
+
 [English](README.md) | **简体中文** · [TreeEval 评测方法论专栏 (treeeval.github.io)](https://treeeval.github.io/)
 
 **TreeEval Workbench** 是一套面向大模型与复杂多步 Agent 的「零侵入中文化观测 + 15 行自助接入体检 + 轨迹硬规则与裁判人工校准 + 四套账发版准入」工程工作台。它以独立 Sidecar 反向代理网关运行在**未修改的官方 `langfuse/langfuse:4.79.0`（MIT）容器镜像**之上，完整保留上游追踪、数据集、提示词、实验与权限能力，同时补齐工业级 Agent 上线前的评测闭环。
@@ -10,7 +12,19 @@
 
 ---
 
-## 一分钟快速启动 (Quickstart)
+## ⚡ 30 秒免 Docker 极速体验（面试官 / 审阅者一键沙盒）
+
+审阅代码或面试复盘时不想在本地拉起整套 Postgres + ClickHouse 容器集群？仅需本机装有 **Node.js 20+**（零 `npm install`、零 Docker、零 API Key），3 行命令即可启动内置真实脱敏 Kimi 8 题双实验回放的离线沙盒：
+
+```bash
+git clone https://github.com/treeeval/treeeval-workbench.git && cd treeeval-workbench
+npm run demo
+# 浏览器打开 http://localhost:4180 即可完整交互体验「数据集管理、裁判校准、四本账发版放行与 P0 红线阻断拦截」
+```
+
+---
+
+## 完整生产栈一分钟快速启动 (Docker Compose)
 
 需要本机或云端 VM 已安装 Docker（含 Docker Compose）与 Node.js 20+（推荐 Node.js 22）。
 

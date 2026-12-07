@@ -1,6 +1,6 @@
 # Spec: tree_eval 国产化 AI 评测工作台全量 Stitch 交互稿与需求规格
 
-- **项目路径**：`/Users/bigtree/Documents/ChatGPT/langfuseCN`
+- **项目路径**：`<repo-root>`
 - **产品名称**：`tree_eval`
 - **目标产物**：在现有 Stitch 项目中补全并打磨 **15 屏高保真桌面端交互稿**（覆盖全功能闭环、空态、列表态、详情抽屉与配置弹窗），全部导出截图与 HTML 至 `docs/design/stitch/`，作为下一阶段 `apps/gateway` 代码重构的唯一视觉与交互验收基准。
 - **既有 Stitch 基准（必须复用，严禁另起炉灶）**：

@@ -1,7 +1,7 @@
 {
   "checked_at": "2026-11-29",
-  "dictionary_js": "/Users/bigtree/Documents/ChatGPT/效果评测/langfuse-zh-ui/extension/dictionary.js",
-  "dictionary_json": "/Users/bigtree/Documents/ChatGPT/langfuseCN/apps/gateway/public/dictionary.json",
+  "dictionary_js": "<legacy-zh-extension>/extension/dictionary.js",
+  "dictionary_json": "<repo-root>/apps/gateway/public/dictionary.json",
   "dictionary_js_sha256": "91b8359728891d90df57124c8eedd8cdaf89cd851db485086e5f657f2a8efe1b",
   "dictionary_json_sha256": "c3beee11d43edb3ace4ff02cb6a96cc79adfc7dd2124c0f3f9c430088bbd5767",
   "extension_entry_count": 493,

@@ -180,7 +180,9 @@ async function handleWorkbenchPage(req, res, requestUrl, config, pageKey) {
     activeProject = resolveDefaultProject(auth.projects, config, "dsh");
   }
 
-  const html = renderWorkbenchHtml({ pageKey, config, auth, activeProject });
+  const candExp = requestUrl.searchParams.get("candidateExp") || "";
+  const activeTourKey = pageKey === "reports" && candExp.includes("v1-baseline") ? "reports-block" : pageKey;
+  const html = renderWorkbenchHtml({ pageKey, config, auth, activeProject, activeTourKey });
   const body = Buffer.from(html, "utf8");
   res.writeHead(200, {
     "content-type": "text/html; charset=utf-8",

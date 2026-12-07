@@ -56,7 +56,7 @@ export function verifySameOriginMutation(req, config) {
 
 export async function fetchSessionContext(req, config) {
   const cookie = String(req.headers.cookie || "").trim();
-  if (!cookie) {
+  if (!cookie && !config.demoMode) {
     return { authenticated: false, user: null, projects: [], organizations: [], cookie: "" };
   }
   const controller = new AbortController();

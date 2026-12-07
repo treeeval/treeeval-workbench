@@ -52,6 +52,7 @@ export function loadConfig(env = process.env) {
     dataDir: path.resolve(env.DATA_DIR || path.join(SRC_DIR, "data")),
     defaultProjectId: env.DEFAULT_PROJECT_ID || env.LANGFUSE_INIT_PROJECT_ID || "zhiwei-demo",
     version: env.GATEWAY_VERSION || "0.1.0",
+    demoMode: env.DEMO_MODE === "1" || env.DEMO_MODE === "true",
     features: {
       debrand: true,
       navRestructure: true,
@@ -108,6 +109,7 @@ export function resolveGatewayOptions(options = {}) {
     assetVersion: options.assetVersion || loaded.assetVersion,
     defaultProjectId: options.defaultProjectId || loaded.defaultProjectId,
     version: options.version || loaded.version,
+    demoMode: Boolean(options.demoMode ?? loaded.demoMode),
     features: options.features || loaded.features,
     hiddenNavPaths: options.hiddenNavPaths || loaded.hiddenNavPaths,
     blockedDomains: options.blockedDomains || loaded.blockedDomains,

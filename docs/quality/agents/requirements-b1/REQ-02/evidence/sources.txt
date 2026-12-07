@@ -1,14 +1,14 @@
 read_only
-/Users/bigtree/Documents/ChatGPT/langfuse/docker-compose.yml
-/Users/bigtree/Documents/ChatGPT/langfuse/docker-compose.build.yml
-/Users/bigtree/Documents/ChatGPT/langfuse/README.md
-/Users/bigtree/Documents/ChatGPT/langfuse/.env.prod.example
-/Users/bigtree/Documents/ChatGPT/langfuse/web/src/env.mjs
-/Users/bigtree/Documents/ChatGPT/langfuse/web/src/initialize.ts
-/Users/bigtree/Documents/ChatGPT/langfuse/web/Dockerfile
-/Users/bigtree/Documents/ChatGPT/langfuse/packages/shared/src/env.ts
-/Users/bigtree/Documents/ChatGPT/langfuse/web/package.json
-/Users/bigtree/Documents/ChatGPT/langfuse/package.json
+<langfuse-upstream>/docker-compose.yml
+<langfuse-upstream>/docker-compose.build.yml
+<langfuse-upstream>/README.md
+<langfuse-upstream>/.env.prod.example
+<langfuse-upstream>/web/src/env.mjs
+<langfuse-upstream>/web/src/initialize.ts
+<langfuse-upstream>/web/Dockerfile
+<langfuse-upstream>/packages/shared/src/env.ts
+<langfuse-upstream>/web/package.json
+<langfuse-upstream>/package.json
 not_run
 docker compose up
 docker pull

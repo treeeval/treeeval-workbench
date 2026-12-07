@@ -2,7 +2,7 @@
 
 ## 结论
 
-按 Langfuse web 4.79.0 源码逐项核对后，`apps/gateway/public/dictionary.json` 已覆盖侧栏和设置标题，译文值中没有 Langfuse。原扩展词典 `/Users/bigtree/Documents/ChatGPT/效果评测/langfuse-zh-ui/extension/dictionary.js` 仍有 7 个译文值带 Langfuse；网关 JSON 中对应译文已改为“知微观测”或去掉品牌。
+按 Langfuse web 4.79.0 源码逐项核对后，`apps/gateway/public/dictionary.json` 已覆盖侧栏和设置标题，译文值中没有 Langfuse。原扩展词典 `<legacy-zh-extension>/extension/dictionary.js` 仍有 7 个译文值带 Langfuse；网关 JSON 中对应译文已改为“知微观测”或去掉品牌。
 
 当前词典还不能直接达到 REQ 演示路径的完整中文覆盖。登录页缺 2 个提示词，五个演示列表合计缺 17 个表头或操作词。侧栏词和设置标题没有缺项。报告只复核词典，不改词典。
 
@@ -12,7 +12,7 @@
 
 ## 隐含假设
 
-- 演示入口走 `/Users/bigtree/Documents/ChatGPT/langfuseCN/apps/gateway/public/brand.js` 加载 `/brand/dictionary.json`。
+- 演示入口走 `<repo-root>/apps/gateway/public/brand.js` 加载 `/brand/dictionary.json`。
 - 评估器演示使用当前 `/project/[projectId]/evals` 的 v2 页面。旧版评估日志表中的 `Score Name`、`Score Value` 不列入核心缺词。
 - AI Gateway、Cloud status、Upgrade plan、Topics 等条件入口仍按词典覆盖处理，但不纳入核心演示主流程。
 - 词典匹配按折叠空白后的精确键处理；大小写不同的键必须分别存在。
@@ -40,25 +40,25 @@ REQ-01 按原扩展词典统计出 7 个 Langfuse 译文残留，这个结论对
 
 | 场景 | 英文原文 | 建议中文 | 源码 |
 | --- | --- | --- | --- |
-| 登录 | Last used | 上次使用 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/auth/SignInPage.tsx:969` |
-| 登录 | Invalid email address | 邮箱地址无效 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/auth/SignInPage.tsx:772` |
-| 调用链列表 | Observation Levels | 观测级别 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/traces/TracesTable.tsx:818` |
-| 调用链列表 | Session | 会话 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/traces/TracesTable.tsx:1001` |
-| 调用链列表 | Action | 操作 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/traces/TracesTable.tsx:1249` |
-| 会话列表 | Add to Annotation Queue | 加入人工标注队列 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/sessions/SessionsTable.tsx:565` |
-| 提示词列表 | Versions | 版本数 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/components/PromptTable.tsx:325` |
-| 提示词列表 | Latest Version Created At | 最新版本创建时间 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/components/PromptTable.tsx:343` |
-| 提示词列表 | Number of Observations (7d) | 观测数（近 7 天） | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/components/PromptTable.tsx:357` |
-| 提示词列表 | Latest version per prompt | 每个提示词的最新版本 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/PromptsPage.tsx:143` |
-| 提示词列表 | All versions | 所有版本 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/PromptsPage.tsx:149` |
-| 数据集列表 | Items | 条目 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/datasets/components/DatasetsTable.tsx:378` |
-| 数据集列表 | Last Run | 最近运行 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/datasets/components/DatasetsTable.tsx:398` |
-| 数据集列表 | Input Schema | 输入结构 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/datasets/components/DatasetsTable.tsx:404` |
-| 数据集列表 | Expected Output Schema | 期望输出结构 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/datasets/components/DatasetsTable.tsx:421` |
-| 评估器列表 | Cost (7d) | 费用（近 7 天） | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:433` |
-| 评估器列表 | Created by | 创建者 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:465` |
-| 评估器列表 | Created at | 创建时间 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:474` |
-| 评估器列表 | Updated at | 更新时间 | `/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:484` |
+| 登录 | Last used | 上次使用 | `<langfuse-upstream>/web/src/features/auth/SignInPage.tsx:969` |
+| 登录 | Invalid email address | 邮箱地址无效 | `<langfuse-upstream>/web/src/features/auth/SignInPage.tsx:772` |
+| 调用链列表 | Observation Levels | 观测级别 | `<langfuse-upstream>/web/src/features/traces/TracesTable.tsx:818` |
+| 调用链列表 | Session | 会话 | `<langfuse-upstream>/web/src/features/traces/TracesTable.tsx:1001` |
+| 调用链列表 | Action | 操作 | `<langfuse-upstream>/web/src/features/traces/TracesTable.tsx:1249` |
+| 会话列表 | Add to Annotation Queue | 加入人工标注队列 | `<langfuse-upstream>/web/src/features/sessions/SessionsTable.tsx:565` |
+| 提示词列表 | Versions | 版本数 | `<langfuse-upstream>/web/src/features/prompts/components/PromptTable.tsx:325` |
+| 提示词列表 | Latest Version Created At | 最新版本创建时间 | `<langfuse-upstream>/web/src/features/prompts/components/PromptTable.tsx:343` |
+| 提示词列表 | Number of Observations (7d) | 观测数（近 7 天） | `<langfuse-upstream>/web/src/features/prompts/components/PromptTable.tsx:357` |
+| 提示词列表 | Latest version per prompt | 每个提示词的最新版本 | `<langfuse-upstream>/web/src/features/prompts/PromptsPage.tsx:143` |
+| 提示词列表 | All versions | 所有版本 | `<langfuse-upstream>/web/src/features/prompts/PromptsPage.tsx:149` |
+| 数据集列表 | Items | 条目 | `<langfuse-upstream>/web/src/features/datasets/components/DatasetsTable.tsx:378` |
+| 数据集列表 | Last Run | 最近运行 | `<langfuse-upstream>/web/src/features/datasets/components/DatasetsTable.tsx:398` |
+| 数据集列表 | Input Schema | 输入结构 | `<langfuse-upstream>/web/src/features/datasets/components/DatasetsTable.tsx:404` |
+| 数据集列表 | Expected Output Schema | 期望输出结构 | `<langfuse-upstream>/web/src/features/datasets/components/DatasetsTable.tsx:421` |
+| 评估器列表 | Cost (7d) | 费用（近 7 天） | `<langfuse-upstream>/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:433` |
+| 评估器列表 | Created by | 创建者 | `<langfuse-upstream>/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:465` |
+| 评估器列表 | Created at | 创建时间 | `<langfuse-upstream>/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:474` |
+| 评估器列表 | Updated at | 更新时间 | `<langfuse-upstream>/web/src/features/evals/v2/pages/EvaluatorsPage.tsx:484` |
 
 原扩展词典仍有 Langfuse 的 7 个译文值：
 
@@ -74,17 +74,17 @@ REQ-01 按原扩展词典统计出 7 个 Langfuse 译文残留，这个结论对
 
 ## 依据
 
-- 侧栏标题：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/components/layouts/routes.tsx`。
-- 登录页：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/auth/SignInPage.tsx`。
-- 项目设置：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/projects/ProjectSettingsPage.tsx`。
-- 组织设置：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/organizations/OrganizationSettingsPage.tsx`。
-- 调用链列表：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/traces/TracesTable.tsx`。
-- 会话列表：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/sessions/SessionsTable.tsx`。
-- 提示词列表：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/prompts/components/PromptTable.tsx` 与 `PromptsPage.tsx`。
-- 数据集列表：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/datasets/components/DatasetsTable.tsx`。
-- 评估器列表：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/evals/v2/pages/EvaluatorsPage.tsx`。
-- 原扩展词典：`/Users/bigtree/Documents/ChatGPT/效果评测/langfuse-zh-ui/extension/dictionary.js`。
-- 当前网关词典：`/Users/bigtree/Documents/ChatGPT/langfuseCN/apps/gateway/public/dictionary.json`。
+- 侧栏标题：`<langfuse-upstream>/web/src/components/layouts/routes.tsx`。
+- 登录页：`<langfuse-upstream>/web/src/features/auth/SignInPage.tsx`。
+- 项目设置：`<langfuse-upstream>/web/src/features/projects/ProjectSettingsPage.tsx`。
+- 组织设置：`<langfuse-upstream>/web/src/features/organizations/OrganizationSettingsPage.tsx`。
+- 调用链列表：`<langfuse-upstream>/web/src/features/traces/TracesTable.tsx`。
+- 会话列表：`<langfuse-upstream>/web/src/features/sessions/SessionsTable.tsx`。
+- 提示词列表：`<langfuse-upstream>/web/src/features/prompts/components/PromptTable.tsx` 与 `PromptsPage.tsx`。
+- 数据集列表：`<langfuse-upstream>/web/src/features/datasets/components/DatasetsTable.tsx`。
+- 评估器列表：`<langfuse-upstream>/web/src/features/evals/v2/pages/EvaluatorsPage.tsx`。
+- 原扩展词典：`<legacy-zh-extension>/extension/dictionary.js`。
+- 当前网关词典：`<repo-root>/apps/gateway/public/dictionary.json`。
 
 ## 产物
 
