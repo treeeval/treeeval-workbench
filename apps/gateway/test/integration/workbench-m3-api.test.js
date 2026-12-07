@@ -186,6 +186,19 @@ test("M3 /workbench/api/release-gate returns JSON and Markdown reports with CNY/
     assert.equal(json.candidateExperiment.name, "dsh-kimi-v2-disciplined");
     assert.equal(json.currency, "CNY");
     assert.equal(json.ledger4CostLatency.candidateTotalCostFormatted.startsWith("¥"), true);
+    assert.equal(
+      json.ledger2Stability.rerunCommand.includes("examples/agent-onboarding/node/run-eval.mjs"),
+      true,
+    );
+    assert.equal(
+      json.ledger2Stability.rerunCommand.includes('TREE_EVAL_DATASET="dsh-real-coding-benchmark-v1"'),
+      true,
+    );
+    assert.equal(
+      json.ledger2Stability.rerunCommand.includes('TREE_EVAL_RUN_NAME="dsh-kimi-v2-disciplined"'),
+      true,
+    );
+    assert.equal(json.ledger2Stability.rerunCommand.includes("run-15lines.mjs"), false);
 
     // 2. Markdown export
     const mdRes = await fetch(`${base}/workbench/api/release-gate?projectId=dsh-proj&currency=CNY&format=markdown`, {

@@ -1,6 +1,6 @@
 # 云端 Agent 容器内研发与免 Docker 全栈运行手册
 
-本文档面向所有接手 `tree_eval`（`treeeval-workbench`）的云端智能体（Cloud Agent，如 AI Studio、Codex Cloud、Claude Code Cloud、Cursor Background Agent、Codespaces 等），解决**当 Agent 自身的操作环境已经是一个 Docker 容器时**如何拉起全栈、运行门禁测试与安全同步远端的工程问题，并记录当前云端实例的实测基线。
+本文档面向所有接手 `tree_eval`（`zhiwei-observe`）的云端智能体（Cloud Agent，如 AI Studio、Codex Cloud、Claude Code Cloud、Cursor Background Agent、Codespaces 等），解决**当 Agent 自身的操作环境已经是一个 Docker 容器时**如何拉起全栈、运行门禁测试与安全同步远端的工程问题，并记录当前云端实例的实测基线。
 
 ---
 
@@ -83,7 +83,7 @@ free -h && nproc
    - 新增 `/workbench/*` 路由或前端增强时，可在 `apps/gateway/test/` 中复用集成测试里的本地 Mock Upstream Server 完成 HTML 注入、Cookie/鉴权透传与 DOM 行为验证，无需拉起重量级存储。
 2. **确需全栈真库联调时的用户态替代路径**：
    - 在 `$HOME/.local/` 下放置用户态单文件二进制启动 ClickHouse（官方 `curl https://clickhouse.com/ | sh`）、MinIO 与 Redis；Postgres 可使用便携二进制或外部测试库连接串。
-   - 应用层若无法直接运行 RHEL UBI 预编译层（因宿主 OpenSSL/Prisma 引擎路径差异），可通过 `gh repo clone langfuse/langfuse /tmp/langfuse -- -b release/4.79.0` 拉取同版本源码，配合 Node 24 + `pnpm 12.16.1` 执行 `dx:skip-infra`（注意：Next.js 源码构建需确保容器可用内存 **≥ 10 GiB**，且严禁修改源码或将其提交进本仓库）。
+   - 应用层若无法直接运行 RHEL UBI 预编译层（因宿主 OpenSSL/Prisma 引擎路径差异），可通过 `gh repo clone gengzongyuan/langfuse /tmp/langfuse -- -b release/4.79.0` 拉取同版本源码，配合 Node 24 + `pnpm 12.16.1` 执行 `dx:skip-infra`（注意：Next.js 源码构建需确保容器可用内存 **≥ 10 GiB**，且严禁修改源码或将其提交进本仓库）。
 
 ---
 
@@ -96,12 +96,12 @@ free -h && nproc
    - 若通过 Web 工作台上传目录导致缺少 `.git`，切勿重新初始化空仓库覆盖历史，应执行：
      ```bash
      git clone --bare https://github.com/treeeval/treeeval-workbench.git /tmp/zw-git
-     mv /tmp/zw-git /path/to/treeeval-workbench/.git
-     git -C /path/to/treeeval-workbench config --bool core.bare false
-     git -C /path/to/treeeval-workbench config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-     git -C /path/to/treeeval-workbench fetch origin
-     git -C /path/to/treeeval-workbench reset --mixed origin/main
-     git -C /path/to/treeeval-workbench branch --set-upstream-to=origin/main main
+     mv /tmp/zw-git /path/to/zhiwei-observe/.git
+     git -C /path/to/zhiwei-observe config --bool core.bare false
+     git -C /path/to/zhiwei-observe config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
+     git -C /path/to/zhiwei-observe fetch origin
+     git -C /path/to/zhiwei-observe reset --mixed origin/main
+     git -C /path/to/zhiwei-observe branch --set-upstream-to=origin/main main
      ```
 3. **沙箱休眠重置后的恢复步骤**：
    - 若发现 `gh` 或 `:4180` 不可达，说明容器曾因闲置被平台回收重建：先重装/登录 `gh`，再执行 `./scripts/up-container.sh --reset --seed-all`（约 60 秒即可完整恢复）。
@@ -116,7 +116,7 @@ free -h && nproc
 | --- | --- |
 | **宿主环境规格** | Google AI Studio Build 容器（Debian GNU/Linux 12 Bookworm `x86_64`），`uid=0(root)`，具备 `chroot` 与 `/proc`、`/dev` 挂载能力，**无 `dockerd`** |
 | **计算与存储配额** | **4 vCPU** / **12 GiB RAM** / **189 GB 磁盘**（当前全栈 7 服务常驻后仅占用约 **2.7 GiB**，空闲可用内存约 **5.8 GiB+**） |
-| **工具链状态** | Node.js `v22.23.5`、预装全局 `playwright-cli` + Headless Chromium、`gh v2.106.0`（已配置 受控 HTTPS Git 凭据）、`/opt/zhiwei-runtime/bin/crane v0.20.3` |
+| **工具链状态** | Node.js `v22.23.5`、预装全局 `playwright-cli` + Headless Chromium、`gh v2.106.0`（已配置 `gengzongyuan` HTTPS Git 凭据）、`/opt/zhiwei-runtime/bin/crane v0.20.3` |
 | **仓库与分支状态** | 已挂载并对齐远端 `treeeval/treeeval-workbench`（`main` 分支），工作区干净无敏感文件残留 |
 | **全栈运行状态** | 已通过**场景 B（`scripts/up-container.sh` 同源机制）**完整拉起 7 个常驻进程：`redis(:16379)`、`postgres(:15432)`、`minio(:19090)`、`clickhouse(:18123/:19000)`、`langfuse-web 4.79.0(:13000)`、`langfuse-worker 4.79.0(:13030)`、`zhiwei-gateway(:4180)`，`/brand/health` 返回 `200 OK`（上游延迟 ~7ms） |
 | **数据与测试门禁** | 1) `apps/gateway` 单元与集成测试 **22 / 22 全部通过**；<br>2) `seed-demo.mjs` 灌入并通过强校验（`tree_eval-demo`：48 traces / 116 observations / 36 sessions / 4 experiments / 38 scores）；<br>3) `seed-lingxiaomo.mjs` 灌入并通过强校验（`云写作·灵小墨Agent评测`：50 traces / 136 observations / 40 sessions / 55 scores / 4 experiments / 3 datasets / 3 prompts / 2 queues）；<br>4) Headless Chromium 实机完成 `demo@zhiwei.local` 登录及双项目「总览看板」截图验收，页面标题、中文导航与图表渲染全部正常 |

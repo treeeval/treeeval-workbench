@@ -324,7 +324,7 @@
 <button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container-low cursor-pointer transition-colors" id="toggle-secret-btn" title="查看/隐藏私钥" type="button">
 <span class="material-symbols-outlined text-[18px]" id="toggle-secret-icon">visibility</span>
 </button>
-<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer" onclick="copyContent('sk-te-****demo', 'copy-sk-hint')" type="button">
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm cursor-pointer" onclick="copyContent('sk-te-77a89f91a0c49120de381demo', 'copy-sk-hint')" type="button">
 <span class="material-symbols-outlined text-[15px]">content_copy</span>
 <span id="copy-sk-hint">复制</span>
 </button>
@@ -585,7 +585,7 @@ await client.flushAsync();`
       toggleSecretBtn.addEventListener('click', () => {
         isRevealed = !isRevealed;
         if (isRevealed) {
-          secretDisplay.textContent = 'sk-te-****demo';
+          secretDisplay.textContent = 'sk-te-77a89f91a0c49120de381demo';
           toggleSecretIcon.textContent = 'visibility_off';
         } else {
           secretDisplay.textContent = 'sk-te-****demo';

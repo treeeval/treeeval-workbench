@@ -368,6 +368,10 @@ if ! curl -fsS http://127.0.0.1:13030/api/health >/dev/null 2>&1; then
 fi
 
 # 8. zhiwei-gateway (:4180)
+mkdir -p "$RUNTIME_DIR/workbench-state"
+if [ -n "${WORKBENCH_STATE_DIR:-}" ]; then
+  mkdir -p "$WORKBENCH_STATE_DIR"
+fi
 if ! curl -fsS http://127.0.0.1:4180/brand/health >/dev/null 2>&1; then
   echo "[up-container] 启动 zhiwei-gateway (:4180)..."
   (
@@ -376,6 +380,8 @@ if ! curl -fsS http://127.0.0.1:4180/brand/health >/dev/null 2>&1; then
     PORT=4180 \
     BRAND_NAME=tree_eval \
     LANGFUSE_INIT_PROJECT_ID=zhiwei-demo \
+    WORKBENCH_STATE_DIR="${WORKBENCH_STATE_DIR:-$RUNTIME_DIR/workbench-state}" \
+    ONBOARDING_EXAMPLES_DIR="${ONBOARDING_EXAMPLES_DIR:-$REPO_ROOT/examples/agent-onboarding}" \
     nohup node "$REPO_ROOT/apps/gateway/src/server.js" \
       >"$RUNTIME_DIR/logs/gateway.log" 2>&1 &
   )

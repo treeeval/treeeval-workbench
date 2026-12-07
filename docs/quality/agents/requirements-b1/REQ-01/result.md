@@ -71,7 +71,7 @@ Langfuse web 4.79.0 的可见导航集中在 `web/src/components/layouts/routes.
 
 ### 侧栏与路由
 
-文件：`/path/to/langfuse-upstream/web/src/components/layouts/routes.tsx`
+文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/components/layouts/routes.tsx`
 
 分组枚举原文：Observability、Context management、Evaluation、AI Gateway、Infrastructure。
 
@@ -106,13 +106,13 @@ Langfuse web 4.79.0 的可见导航集中在 `web/src/components/layouts/routes.
 | Book a call | 无 href | Secondary | 组件 `BookACallButton` |
 | Support | 无 href | Secondary | 组件 `SupportButton` |
 
-追踪页签文件：`/path/to/langfuse-upstream/web/src/features/navigation/utils/tracing-tabs.ts`。原文是 Traces、Observations，路径分别为 `/project/${projectId}/traces` 与 `/observations`。
+追踪页签文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/navigation/utils/tracing-tabs.ts`。原文是 Traces、Observations，路径分别为 `/project/${projectId}/traces` 与 `/observations`。
 
-网关 slug 文件：`/path/to/langfuse-upstream/web/src/features/ai-gateway/constants/gatewayPageSlugs.ts`。overview 的 slug 是 `index`，models 是 `models`，apiKeys 是 `api-keys`。
+网关 slug 文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/ai-gateway/constants/gatewayPageSlugs.ts`。overview 的 slug 是 `index`，models 是 `models`，apiKeys 是 `api-keys`。
 
 ### 登录、组织与项目入口
 
-文件：`/path/to/langfuse-upstream/web/src/features/auth/SignInPage.tsx`
+文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/auth/SignInPage.tsx`
 
 可见原文包括：Sign in to your account、Email、jsdoe@example.com、Password、forgot password?、Sign in、Continue、Last used、No account yet?、Sign up、Unable to check SSO configuration. Please try again.、Invalid email address、Contact support if this error is unexpected。云环境另有缓存刷新说明和 `support@langfuse.com`。SSO 按钮名包括 Google、GitHub、GitLab、Azure AD、Okta 等，OSS 演示通常不会全部出现。
 
@@ -120,11 +120,11 @@ Langfuse web 4.79.0 的可见导航集中在 `web/src/components/layouts/routes.
 
 ### 设置
 
-项目设置文件：`/path/to/langfuse-upstream/web/src/features/projects/ProjectSettingsPage.tsx`
+项目设置文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/projects/ProjectSettingsPage.tsx`
 
 标题与 slug：General `index`、API Keys `api-keys`、MCP & CLI `developer-tools`、LLM Connections `llm-connections`、Model Definitions `models`、Protected Labels `protected-prompt-labels`、Scores Configs `scores`、Members `members`、Integrations `integrations`、Exports `exports`、Batch Actions `batch-actions`、Audit Logs `audit-logs`、Notifications `notifications`、Billing `billing`、Organization Settings `organization`、V4 migration `v4-migration`。同文件还有 Transfer ownership、Delete this project。
 
-组织设置文件：`/path/to/langfuse-upstream/web/src/features/organizations/OrganizationSettingsPage.tsx`
+组织设置文件：`/Users/bigtree/Documents/ChatGPT/langfuse/web/src/features/organizations/OrganizationSettingsPage.tsx`
 
 标题：General、Feature Previews、API Keys、LLM Connections、Members、Audit Logs、Usage、Billing、SSO、Projects、V4 migration，以及 Delete this organization。
 
@@ -142,7 +142,7 @@ Langfuse web 4.79.0 的可见导航集中在 `web/src/components/layouts/routes.
 
 ### 中文扩展
 
-- 词典：`/path/to/langfuse-zh-ui/extension/dictionary.js`，516 行。顶层键值 502 条，唯一键 493 个。重复键 9 个：System、LLM-as-a-Judge、Categorical Scores、Numeric Scores、Boolean Scores、Create evaluator、New evaluator、Tools、No connections yet。
+- 词典：`/Users/bigtree/Documents/ChatGPT/效果评测/langfuse-zh-ui/extension/dictionary.js`，516 行。顶层键值 502 条，唯一键 493 个。重复键 9 个：System、LLM-as-a-Judge、Categorical Scores、Numeric Scores、Boolean Scores、Create evaluator、New evaluator、Tools、No connections yet。
 - 机制：`extension/translate.js`。`translate()` 先 trim 并折叠空白，再要求键精确存在于词典。它不是模糊或模型翻译。
 - 扫描范围：按钮、label、th、部分 ARIA 角色、侧栏分组、h1 到 h3。h1 到 h3 还要命中白名单，并且详情页路径不翻译标题。
 - 明确不翻译：`script,style,code,pre`、可编辑节点、带 `translate=no` 或 `data-no-translate` 的节点、表格单元格、CodeMirror、Monaco、Markdown、等宽文本、textarea 和 input。

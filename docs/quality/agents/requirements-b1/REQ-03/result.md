@@ -16,7 +16,7 @@
 
 ## 能证明的范围
 
-以下来自 `/path/to/langfuse-upstream` 当前源码，web 包 4.79.0。
+以下来自 `/Users/bigtree/Documents/ChatGPT/langfuse` 当前源码，web 包 4.79.0。
 
 ### 可识别信号
 

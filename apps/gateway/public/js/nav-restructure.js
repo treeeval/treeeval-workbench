@@ -100,6 +100,15 @@ function mountWorkbenchNavLinks(content) {
     return;
   }
 
+  const WB_NAV_ICONS = {
+    onboarding:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+    evaluators:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>',
+    reports:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>',
+  };
+
   const specs = [
     { key: "onboarding", label: "接入与体检", order: 15, path: "/workbench/onboarding" },
     { key: "evaluators", label: "规则与校准", order: 16, path: "/workbench/evaluators" },
@@ -116,7 +125,7 @@ function mountWorkbenchNavLinks(content) {
       link.setAttribute("data-te-wb-nav", spec.key);
       link.setAttribute("data-sidebar", "menu-button");
       link.className = "te-wb-sidebar-link";
-      link.textContent = spec.label;
+      link.innerHTML = (WB_NAV_ICONS[spec.key] || "") + "<span>" + spec.label + "</span>";
       content.appendChild(link);
     }
     if (link.getAttribute("href") !== href) {

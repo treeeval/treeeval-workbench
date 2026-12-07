@@ -1,12 +1,22 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { postScore, configure } from "../../../../examples/agent-onboarding/node/tree-eval-sdk.mjs";
+import { renderWorkbenchHtml } from "../../src/workbench/html-shell.js";
 import {
+  BUILTIN_ONBOARDING_TEMPLATES_DIR,
   checkExternalLlmGatewayConfig,
   evaluateDatasetBucketGuard,
   evaluateTraceDiagnosis,
+  loadOnboardingTemplates,
+  resolveOnboardingTemplatesDir,
 } from "../../src/workbench/onboarding.js";
 import { convertMillionTokenPrice, matchesModelDefinition } from "../../src/workbench/pricing-templates.js";
+
+const TEST_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(TEST_DIR, "../../../..");
 
 test("convertMillionTokenPrice divides per-million CNY and USD prices by 1,000,000 accurately", () => {
   const cny = convertMillionTokenPrice({
@@ -90,7 +100,7 @@ test("evaluateTraceDiagnosis passes all 6 checks on valid v4 experiment trace an
       type: "AGENT",
       isRootObservation: true,
       input: "task",
-      output: "leaked key " + "sk-" + "liveSecretKeyValue123456",
+      output: "leaked key sk-liveSecretKeyValue123456",
       metadata: makeExpMeta("wrong-root-id"),
     },
     {
@@ -132,7 +142,7 @@ test("evaluateDatasetBucketGuard validates 50/30/20 distribution and checkExtern
   assert.equal(guardOk.healthy, true);
 
   const gwFail = await checkExternalLlmGatewayConfig({
-    endpointUrl: "http://" + ["10", "20", "30", "40"].join(".") + ":8080/v1",
+    endpointUrl: "http://10.20.30.40:8080/v1",
     webWhitelistedHost: "api.moonshot.cn",
     workerWhitelistedHost: "",
     whitelistedIpSegments: "",
@@ -164,17 +174,147 @@ test("Node onboarding SDK postScore redacts secret tokens in comment before netw
       publicKey: "pk-test",
       secretKey: "sk-test",
     });
-    const mockToken = "sk-" + "abcdef1234567890secret";
     await postScore({
       traceId: "trace-01",
       name: "p0_security_redline",
       value: 0,
-      comment: `Found leaked token ${mockToken} and Bearer eyJhbGciOiJIUzI1NiJ9`,
+      comment: "Found leaked token sk-abcdef1234567890secret and Bearer eyJhbGciOiJIUzI1NiJ9",
     });
     assert.ok(capturedBody);
-    assert.equal(capturedBody.comment.includes(mockToken), false);
+    assert.equal(capturedBody.comment.includes("sk-abcdef1234567890secret"), false);
     assert.equal(capturedBody.comment.includes("[REDACTED]"), true);
   } finally {
     globalThis.fetch = origFetch;
   }
+});
+
+test("loadOnboardingTemplates falls back to built-in src/data/onboarding-templates when templatesDir does not exist", async () => {
+  const resolvedFallbackDir = await resolveOnboardingTemplatesDir({
+    templatesDir: "/nonexistent-container-dir",
+    candidateDirs: ["/nonexistent-repo-examples", "/nonexistent-container-mount"],
+  });
+  assert.equal(resolvedFallbackDir, BUILTIN_ONBOARDING_TEMPLATES_DIR);
+
+  const fallbackResult = await loadOnboardingTemplates({
+    templatesDir: "/nonexistent-container-dir",
+    candidateDirs: ["/nonexistent-repo-examples", "/nonexistent-container-mount"],
+    publicOrigin: "http://localhost:4180",
+    maskedPublicKey: "te_pk_****8f2a",
+    datasetName: "dsh-real-coding-benchmark-v1",
+    projectName: "DeepSeek-Harness·真实Agent评测",
+  });
+  assert.ok(fallbackResult.runners.node.code.length > 100);
+  assert.ok(fallbackResult.runners.python.code.length > 100);
+  assert.ok(fallbackResult.sdks.node.code.length > 1000);
+  assert.ok(fallbackResult.sdks.python.code.length > 1000);
+  assert.ok(fallbackResult.aiPrompt.code.includes("TREE_EVAL_PUBLIC_KEY"));
+
+  // Direct call with only nonexistent templatesDir also succeeds cleanly
+  const directFallback = await loadOnboardingTemplates({
+    templatesDir: "/nonexistent-container-dir",
+    publicOrigin: "http://localhost:4180",
+  });
+  assert.ok(directFallback.runners.node.code.length > 100);
+  assert.ok(directFallback.runners.python.code.length > 100);
+  assert.ok(directFallback.sdks.node.code.length > 1000);
+  assert.ok(directFallback.sdks.python.code.length > 1000);
+  assert.ok(directFallback.aiPrompt.code.length > 100);
+});
+
+test("built-in src/data/onboarding-templates files match examples/agent-onboarding byte-for-byte", async () => {
+  const relFiles = [
+    "node/tree-eval-sdk.mjs",
+    "node/run-eval.mjs",
+    "python/tree_eval_sdk.py",
+    "python/run_eval.py",
+    "prompts/coding-agent-onboarding-zh.md",
+  ];
+  const examplesRoot = path.join(REPO_ROOT, "examples/agent-onboarding");
+
+  for (const rel of relFiles) {
+    const [srcBuf, builtinBuf] = await Promise.all([
+      fs.readFile(path.join(examplesRoot, rel)),
+      fs.readFile(path.join(BUILTIN_ONBOARDING_TEMPLATES_DIR, rel)),
+    ]);
+    assert.equal(
+      Buffer.compare(srcBuf, builtinBuf),
+      0,
+      `模板文件 ${rel} 与 examples/agent-onboarding/${rel} 不一致`,
+    );
+  }
+});
+
+test("renderWorkbenchHtml renders unified 14-item 220px sidebar with icons and topbar project selector", () => {
+  const html = renderWorkbenchHtml({
+    pageKey: "onboarding",
+    config: { brandName: "tree_eval", publicOrigin: "http://localhost:4180" },
+    auth: {
+      user: { name: "评测管理员", email: "demo@zhiwei.local" },
+      organizations: [{ id: "zhiwei-org", name: "tree_eval" }],
+      projects: [
+        { id: "zhiwei-demo", name: "tree_eval-demo" },
+        { id: "dsh-proj", name: "DeepSeek-Harness·真实Agent评测" },
+      ],
+    },
+    activeProject: { id: "dsh-proj", name: "DeepSeek-Harness·真实Agent评测" },
+  });
+
+  // Zero brand leaks or mojibake
+  assert.equal(/langfuse|pk-lf-|sk-lf-|v4\.79\.0/i.test(html), false);
+  assert.equal(html.includes("\uFFFD"), false);
+
+  // Extract sidebar and topbar slices
+  const sidebarMatch = html.match(/<aside class="wb-sidebar"[\s\S]*?<\/aside>/);
+  const topbarMatch = html.match(/<header class="wb-topbar">[\s\S]*?<\/header>/);
+  assert.ok(sidebarMatch, "missing .wb-sidebar");
+  assert.ok(topbarMatch, "missing .wb-topbar");
+  const sidebarHtml = sidebarMatch[0];
+  const topbarHtml = topbarMatch[0];
+
+  // Sidebar has inline 24x24 logo, org pill, exact 3 group headings, no project select
+  assert.equal(sidebarHtml.includes('width="24" height="24"'), true);
+  assert.equal(sidebarHtml.includes("wb-org-pill"), true);
+  assert.equal(sidebarHtml.includes("wb-project-select"), false);
+  assert.equal(sidebarHtml.includes("特色工作台"), false);
+  assert.equal(sidebarHtml.includes("原生评测资产"), false);
+  assert.equal(sidebarHtml.includes("调用观测与配置"), false);
+
+  const groupTitles = [...sidebarHtml.matchAll(/<div class="wb-nav-group-title">([^<]+)<\/div>/g)].map((m) => m[1]);
+  assert.deepEqual(groupTitles, ["评测中心", "提示词与调试", "调用观测"]);
+
+  // Exact 14 nav items in exact order, each with a 16x16 stroke="currentColor" SVG icon
+  const navMatches = [
+    ...sidebarHtml.matchAll(/<a href="[^"]+" class="wb-nav-item[^"]*"[^>]*>(<svg[^>]*>[\s\S]*?<\/svg>)<span>([^<]+)<\/span><\/a>/g),
+  ];
+  assert.equal(navMatches.length, 14);
+  for (const m of navMatches) {
+    assert.equal(m[1].includes('width="16" height="16"'), true);
+    assert.equal(m[1].includes('stroke="currentColor"'), true);
+  }
+  const navLabels = navMatches.map((m) => m[2]);
+  assert.deepEqual(navLabels, [
+    "数据集",
+    "评测实验",
+    "自动评估器",
+    "人工标注",
+    "评分记录",
+    "接入与体检",
+    "规则与校准",
+    "准入体检单",
+    "提示词管理",
+    "在线调试",
+    "总览看板",
+    "调用链路",
+    "多轮会话",
+    "项目设置",
+  ]);
+  assert.equal(sidebarHtml.includes('data-te-wb-nav="onboarding" aria-current="page"'), true);
+  assert.equal(sidebarHtml.includes('data-te-wb-nav="evaluators"'), true);
+  assert.equal(sidebarHtml.includes('data-te-wb-nav="reports"'), true);
+
+  // Topbar owns #wb-project-select and user badge
+  assert.equal(topbarHtml.includes('id="wb-project-select"'), true);
+  assert.equal(topbarHtml.includes("DeepSeek-Harness·真实Agent评测"), true);
+  assert.equal(topbarHtml.includes("wb-topbar-user"), true);
+  assert.equal(topbarHtml.includes("评测管理员"), true);
 });

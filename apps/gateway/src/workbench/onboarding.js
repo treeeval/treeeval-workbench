@@ -11,6 +11,33 @@ import { fetchAllModels, fetchAllObservations } from "./upstream-client.js";
 const WORKBENCH_DIR = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(WORKBENCH_DIR, "../../../..");
 const ONBOARDING_EXAMPLES_DIR = path.join(REPO_ROOT, "examples/agent-onboarding");
+const CONTAINER_ONBOARDING_EXAMPLES_DIR = path.resolve(WORKBENCH_DIR, "../../examples/agent-onboarding");
+export const BUILTIN_ONBOARDING_TEMPLATES_DIR = path.resolve(WORKBENCH_DIR, "../data/onboarding-templates");
+
+export async function resolveOnboardingTemplatesDir(options = {}) {
+  const configuredDir = options.templatesDir || process.env.ONBOARDING_EXAMPLES_DIR || "";
+  const middleDirs = Array.isArray(options.candidateDirs)
+    ? options.candidateDirs
+    : [ONBOARDING_EXAMPLES_DIR, CONTAINER_ONBOARDING_EXAMPLES_DIR];
+  const probeDirs = [configuredDir, ...middleDirs, BUILTIN_ONBOARDING_TEMPLATES_DIR].filter(Boolean);
+
+  const visited = new Set();
+  for (const dir of probeDirs) {
+    const resolved = path.resolve(dir);
+    if (visited.has(resolved)) continue;
+    visited.add(resolved);
+    try {
+      await fs.access(path.join(resolved, "node/tree-eval-sdk.mjs"));
+      return resolved;
+    } catch {
+      // Probe next fallback directory
+    }
+  }
+
+  const err = new Error("未找到 Agent 接入代码模板目录（缺少 node/tree-eval-sdk.mjs）");
+  err.code = "ENOENT";
+  throw err;
+}
 
 export const REQUIRED_V4_EXPERIMENT_ATTRS = [
   "attributes.langfuse.experiment.id",
@@ -507,18 +534,20 @@ export async function checkExternalLlmGatewayConfig(input = {}) {
   };
 }
 
-export async function loadOnboardingTemplates({ publicOrigin, maskedPublicKey, datasetName, projectName }) {
+export async function loadOnboardingTemplates(options = {}) {
+  const { publicOrigin, maskedPublicKey, datasetName, projectName } = options;
   const host = String(publicOrigin || "http://localhost:4180").replace(/\/$/, "");
   const pkDisplay = maskPublicKeyDisplay(maskedPublicKey);
   const ds = String(datasetName || "dsh-real-coding-benchmark-v1").trim();
   const proj = String(projectName || "DeepSeek-Harness·真实Agent评测").trim();
+  const templatesDir = await resolveOnboardingTemplatesDir(options);
 
   const [nodeSdkRaw, pySdkRaw, nodeRunnerRaw, pyRunnerRaw, aiPromptRaw] = await Promise.all([
-    fs.readFile(path.join(ONBOARDING_EXAMPLES_DIR, "node/tree-eval-sdk.mjs"), "utf8"),
-    fs.readFile(path.join(ONBOARDING_EXAMPLES_DIR, "python/tree_eval_sdk.py"), "utf8"),
-    fs.readFile(path.join(ONBOARDING_EXAMPLES_DIR, "node/run-eval.mjs"), "utf8"),
-    fs.readFile(path.join(ONBOARDING_EXAMPLES_DIR, "python/run_eval.py"), "utf8"),
-    fs.readFile(path.join(ONBOARDING_EXAMPLES_DIR, "prompts/coding-agent-onboarding-zh.md"), "utf8"),
+    fs.readFile(path.join(templatesDir, "node/tree-eval-sdk.mjs"), "utf8"),
+    fs.readFile(path.join(templatesDir, "python/tree_eval_sdk.py"), "utf8"),
+    fs.readFile(path.join(templatesDir, "node/run-eval.mjs"), "utf8"),
+    fs.readFile(path.join(templatesDir, "python/run_eval.py"), "utf8"),
+    fs.readFile(path.join(templatesDir, "prompts/coding-agent-onboarding-zh.md"), "utf8"),
   ]);
 
   const customizedNodeRunner = nodeRunnerRaw

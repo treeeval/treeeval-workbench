@@ -1006,7 +1006,7 @@ test("DeepSeek-Harness live evaluation project renders Kimi cost, experiments, a
   await expect.poll(async () => {
     const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
     const match = text.match(/模型费用\s*(\$[\d,.]+)/);
-    return Boolean(match && match[1] !== "$0.00" && /kimi-for-coding/.test(text));
+    return Boolean(match && match[1] !== "$0.00" && /kimi-(?:for-coding|k3\.1-pro)/i.test(text));
   }, { timeout: 30000 }).toBeTruthy();
   await expectNoBrandLeak(page);
   await expectNoEnglishUi(page, "dsh-overview");

@@ -7,7 +7,7 @@
 - 项目名称：`tree_eval`（国产化 AI 评测与观测工作台）
 - 当前阶段：`release`（Plan 1 零侵入反代底座 + Plan 1.5 三大特色评测工作台 `/workbench/*` 全量研发与双套件实机验收封版）
 - 当前状态：`done`
-- 最近更新：`2026-12-05`
+- 最近更新：`2026-12-06`
 - 当前契约版本：`C-003`（见 `docs/specs/feat-plan-1.5-workbench.md`、`docs/specs/arch-langfuse-impact-analysis.md`）
 - 协作分工：**Gemini 负责架构系分、Spec 制定与代码/截图验收；Cloud Agent 负责编码实现、容器编排验证与全量 E2E 回归**。
 
@@ -23,7 +23,7 @@
 3. **三独立演示与真题评测项目（幂等脚本化）及 Stitch 22 屏设计资产维护闭环**：
    - `tree_eval-demo`（`scripts/seed-demo.mjs`）：通用客服与 RAG 评测演示数据。
    - `云写作·灵小墨Agent评测`（`scripts/seed-lingxiaomo.mjs`）：写作 Agent 四层解耦评测、P0 安全边界、工具改写瀑布图、工程异常归因与双队列人工复核演示数据（5 张核心截图归档于 `docs/quality/evidence/lingxiaomo/`）。
-   - `DeepSeek-Harness·真实Agent评测`（`scripts/seed-deepseek-harness.mjs`）：基于 Kimi 真实推理与离线快照回放的编码 Agent 双版本（`dsh-kimi-v1-baseline` vs `dsh-kimi-v2-disciplined`）8 题评测基线（18 traces / 159 spans / 78 scores）。
+   - `DeepSeek-Harness·真实Agent评测`（`scripts/seed-dsh-eval.mjs` + `scripts/fixtures/dsh-kimi-real-snapshot-2026-12-06.json`）：基于 `2026-12-06` `deepseek-harness`（`dec06ab51b`）× `kimi-k3.1-pro` 真机实测与彻底脱敏快照回放（`来源于真实实测回放`，禁回退手写假 fixture）的编码 Agent 双版本（`dsh-kimi-v1-baseline` vs `dsh-kimi-v2-disciplined`）8 题评测基准（18 traces / 215 spans / 80 scores）。
    - Stitch Wave 5 归档收口：完成第 6 行 `16`（接入与体检台）、`17`（规则与校准中心）、`18`（四套账准入报告）三屏导出与 `13b`/`13c` 清理，`docs/design/stitch/manifest.json` 与 `INDEX.md` 扩充至 **22 屏**，全量静态 HTML 去痕扫描 `0` 命中。
 4. **Plan 1.5 三大特色评测工作台（`/workbench/*`）与原生导航融合（M1～M4）**：
    - **M1 业务 Agent 自助接入与证据链体检台（`/workbench/onboarding`）**：同源 `/api/auth/session` 登录与越权校验、`POST /workbench/api/bootstrap` 单接口幂等冷启动（建项/单 Key 签发零残留、5 维 `score-configs`、`P0 安全红线复核队列`、5 套国产模型「¥/百万 Token」自动除以 `1,000,000` 全分页去重落库）、双语言零依赖单文件 SDK 与 AI 助手提示词实时定制（补齐 `postScore`/`post_score` 备注自动脱敏）、外部 LLM 网关连通性与 SSRF 配置自检、6 项调用树红绿灯实时体检与 50/30/20 分桶守卫。

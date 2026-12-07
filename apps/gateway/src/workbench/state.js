@@ -5,11 +5,20 @@ import path from "node:path";
 const STATE_BY_CONFIG = new WeakMap();
 
 export function resolveWorkbenchStateDir(config) {
+  const configured = config?.workbenchStateDir ? String(config.workbenchStateDir).trim() : "";
+  const fromEnv = process.env.WORKBENCH_STATE_DIR ? String(process.env.WORKBENCH_STATE_DIR).trim() : "";
   const raw =
-    config?.workbenchStateDir ||
-    process.env.WORKBENCH_STATE_DIR ||
+    configured ||
+    fromEnv ||
     path.join(os.tmpdir(), "zhiwei-workbench-state");
-  return path.resolve(String(raw));
+  return path.resolve(raw);
+}
+
+export async function ensureWorkbenchStateDir(config) {
+  const dir = resolveWorkbenchStateDir(config);
+  await fs.mkdir(dir, { recursive: true, mode: 0o700 });
+  await fs.access(dir, fs.constants.W_OK);
+  return dir;
 }
 
 export function getWorkbenchRuntimeState(config) {
@@ -68,7 +77,8 @@ export async function readStateJson(config, namespace, key, fallback = null) {
 }
 
 export async function writeStateJson(config, namespace, key, value) {
-  const dir = path.join(resolveWorkbenchStateDir(config), safeFileKey(namespace));
+  const rootDir = await ensureWorkbenchStateDir(config);
+  const dir = path.join(rootDir, safeFileKey(namespace));
   const filePath = path.resolve(dir, `${safeFileKey(key)}.json`);
   if (!filePath.startsWith(dir + path.sep)) {
     throw new Error("Invalid state path");

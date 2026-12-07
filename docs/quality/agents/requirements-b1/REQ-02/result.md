@@ -18,7 +18,7 @@
 
 ## 能证明的范围
 
-已读 `/path/to/langfuse-upstream/docker-compose.yml`、`docker-compose.build.yml`、`README.md`、`.env.prod.example`、`web/src/env.mjs`、`web/src/initialize.ts`、`web/Dockerfile`、`packages/shared/src/env.ts`、`web/package.json` 和根 `package.json`。两个 package 版本均为 `4.79.0`。源码提交为 `ec3df06`。
+已读 `/Users/bigtree/Documents/ChatGPT/langfuse/docker-compose.yml`、`docker-compose.build.yml`、`README.md`、`.env.prod.example`、`web/src/env.mjs`、`web/src/initialize.ts`、`web/Dockerfile`、`packages/shared/src/env.ts`、`web/package.json` 和根 `package.json`。两个 package 版本均为 `4.79.0`。源码提交为 `ec3df06`。
 
 ## 不能证明的范围
 

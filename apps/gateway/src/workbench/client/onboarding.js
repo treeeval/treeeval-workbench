@@ -280,12 +280,15 @@ function render() {
         <div class="wb-section-head">
           <div>
             <h2 class="wb-section-title" id="sec-pricing-title">03. 国产模型百万 Token 单价换算器</h2>
-            <p class="wb-section-desc">按国内厂商报价直填「每百万 Token 单价」，自动除以 1,000,000 并遍历全部分页去重写入。</p>
+            <p class="wb-section-desc">按国内官网习惯直填「元 / 百万 Token」，自动除以 1,000,000 并遍历全部分页去重写入平台计价表。</p>
           </div>
           <div class="wb-segmented" role="group" aria-label="计价录入币种">
             <button type="button" class="wb-seg-btn${state.pricingCurrency === "CNY" ? " is-active" : ""}" data-price-cur="CNY">¥ 人民币 / 百万</button>
             <button type="button" class="wb-seg-btn${state.pricingCurrency === "USD" ? " is-active" : ""}" data-price-cur="USD">$ 美元 / 百万</button>
           </div>
+        </div>
+        <div class="wb-notice" style="margin-bottom:12px;line-height:1.6">
+          <strong>为什么需要：</strong>开源底座默认只内置海外模型价格表，不认识 DeepSeek、Kimi、Qwen、GLM、Doubao 等国产模型名称，跑完实验费用会静默显示 $0.00；且原生后台要求按「单 Token 美元小数（如 $0.000002）」反直觉录入。在此直接按国内官网习惯填「元 / 百万 Token」，自动折算写入平台计价表，总览看板与准入体检单即可算出真实人民币与美元成本。
         </div>
 
         <div class="wb-field-grid" style="margin-bottom:12px">
@@ -381,9 +384,12 @@ function render() {
       <div class="wb-section-head">
         <div>
           <h2 class="wb-section-title" id="sec-gateway-title">05. 外部模型网关连通性与容器 SSRF 白名单对齐自检</h2>
-          <p class="wb-section-desc">前置诊断企业内网代理 DNS 私网拦截、web/worker 双容器环境变量漂移及专属网关请求头 403 拒绝问题。</p>
+          <p class="wb-section-desc">前置诊断企业内网代理 DNS 私网拦截、Web 与 Worker 双容器环境变量漂移及专属网关请求头 403 拒绝问题。</p>
         </div>
         <button type="button" class="wb-btn" id="btn-check-gateway">执行网关配置自检</button>
+      </div>
+      <div class="wb-notice" style="margin-bottom:12px;line-height:1.6">
+        <strong>为什么需要：</strong>国内团队接入私有化大模型或企业内网代理时，容器默认安全防护会拦截内网地址；且常因 Web 与 Worker 双容器白名单漏配，出现「网页点测试连接成功、后台自动评分却静默失败」的排障死角。在此填入网关地址即可一键前置排雷。
       </div>
 
       <div class="wb-field-grid">
@@ -736,23 +742,28 @@ async function refreshDiagnose(traceId = "") {
   if (res.maskedPublicKey) state.maskedPublicKey = res.maskedPublicKey;
   if (res.selectedDataset?.name && res.selectedDataset.name !== state.selectedDatasetName) {
     state.selectedDatasetName = res.selectedDataset.name;
-    await refreshTemplates();
+    try {
+      await refreshTemplates();
+    } catch (tplErr) {
+      state.errorMessage = tplErr.message || "加载接入代码模板失败";
+    }
   }
   render();
 }
 
 async function init() {
-  try {
-    await refreshTemplates();
-    if (state.projectId) {
-      await refreshDiagnose(state.selectedTraceId);
-    } else {
-      render();
-    }
-  } catch (err) {
-    state.errorMessage = err.message;
-    render();
+  const results = await Promise.allSettled([
+    refreshTemplates(),
+    state.projectId ? refreshDiagnose(state.selectedTraceId) : Promise.resolve(),
+  ]);
+  const errors = results
+    .filter((r) => r.status === "rejected")
+    .map((r) => r.reason?.message || "加载工作台数据失败")
+    .filter(Boolean);
+  if (errors.length > 0) {
+    state.errorMessage = errors.join("；");
   }
+  render();
 }
 
 init();

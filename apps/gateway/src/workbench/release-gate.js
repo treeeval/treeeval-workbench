@@ -419,11 +419,10 @@ export function computeFourLedgersReport({
 
   const candidateInfraFailureRate = Number(((candInfraFailed.length / totalItems) * 100).toFixed(1));
   const failedItemCodes = candInfraFailed.map((it) => it.itemCode);
-  const rerunDataset = datasetName || candidateExp.datasetId || datasetId || "onboarding-order-eval";
   const rerunCommand =
     failedItemCodes.length > 0
-      ? `TREE_EVAL_DATASET="${rerunDataset}" TREE_EVAL_RUN_NAME="${candidateExp.name}-rerun" TREE_EVAL_ITEMS="${failedItemCodes.join(",")}" node examples/agent-onboarding/node/run-eval.mjs`
-      : `TREE_EVAL_DATASET="${rerunDataset}" TREE_EVAL_RUN_NAME="${candidateExp.name}-verify" node examples/agent-onboarding/node/run-eval.mjs`;
+      ? `TREE_EVAL_DATASET="${datasetName || "dsh-real-coding-benchmark-v1"}" TREE_EVAL_RUN_NAME="${candidateExp.name}-retry" TREE_EVAL_ONLY_ITEMS="${failedItemCodes.join(",")}" node examples/agent-onboarding/node/run-eval.mjs`
+      : `TREE_EVAL_DATASET="${datasetName || "dsh-real-coding-benchmark-v1"}" TREE_EVAL_RUN_NAME="${candidateExp.name}" node examples/agent-onboarding/node/run-eval.mjs`;
 
   const ledger2Stability = {
     totalItems: pairedItems.length,

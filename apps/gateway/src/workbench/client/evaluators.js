@@ -309,7 +309,7 @@ async function initEvaluatorsPage() {
         <div class="wb-section-head">
           <div>
             <h2 class="wb-section-title" id="wb-cal-heading">03. 国产裁判校准矩阵与准入阈值滑块</h2>
-            <p class="wb-section-desc">基于人工金标集实时核算一致率、科恩一致性系数与四格混淆矩阵，量化过严误杀与过松漏放水样本</p>
+            <p class="wb-section-desc" style="max-width: 780px; line-height: 1.6;">为什么需要：用国产大模型替代昂贵海外模型充当自动评分裁判时，容易手松放水或受正反顺序影响改判。先用人工金标样本对表校准，拖动滑块找到最贴近人类专家的及格线（科恩 Kappa ≥ 0.75），直观拦截「过严误杀」与「过松漏放水」。</p>
           </div>
           <div class="wb-segmented" role="tablist" aria-label="校准样本筛选">
             <button type="button" class="wb-seg-btn ${sampleFilter === "disagreements" ? "is-active" : ""}" data-cal-filter="disagreements" aria-selected="${sampleFilter === "disagreements"}">

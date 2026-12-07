@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 import test from "node:test";
 import { computeFourLedgersReport, formatReleaseGateMarkdown } from "../../src/workbench/release-gate.js";
+import {
+  ensureWorkbenchStateDir,
+  readStateJson,
+  resolveWorkbenchStateDir,
+  writeStateJson,
+} from "../../src/workbench/state.js";
 
 function makeExpTrace(traceId, itemId, { cost = 0.002, tokens = 2000, latencySec = 12, error = false } = {}) {
   return {
@@ -96,9 +105,14 @@ test("M3 computeFourLedgersReport computes PASS, isolates regressions, converts 
   assert.equal(passCny.ledger3QualitySlices.regressedItemsCount, 1);
   assert.equal(passCny.ledger3QualitySlices.pairedItems.find((i) => i.itemCode === "A1").isRegressed, true);
   assert.equal(passCny.ledger4CostLatency.candidateTotalCostFormatted.startsWith("¥"), true);
-  assert.match(passCny.ledger2Stability.rerunCommand, /TREE_EVAL_DATASET="dsh-real-coding-benchmark-v1"/);
-  assert.match(passCny.ledger2Stability.rerunCommand, /TREE_EVAL_RUN_NAME="dsh-kimi-v2-disciplined-verify"/);
-  assert.match(passCny.ledger2Stability.rerunCommand, /examples\/agent-onboarding\/node\/run-eval\.mjs$/);
+  assert.equal(
+    passCny.ledger2Stability.rerunCommand,
+    'TREE_EVAL_DATASET="dsh-real-coding-benchmark-v1" TREE_EVAL_RUN_NAME="dsh-kimi-v2-disciplined" node examples/agent-onboarding/node/run-eval.mjs',
+  );
+  assert.equal(passCny.ledger2Stability.rerunCommand.includes("examples/agent-onboarding/node/run-eval.mjs"), true);
+  assert.equal(passCny.ledger2Stability.rerunCommand.includes("TREE_EVAL_DATASET="), true);
+  assert.equal(passCny.ledger2Stability.rerunCommand.includes("TREE_EVAL_RUN_NAME="), true);
+  assert.equal(passCny.ledger2Stability.rerunCommand.includes("run-15lines.mjs"), false);
 
   const md = formatReleaseGateMarkdown(passCny);
   assert.equal(md.includes("知微四套账发版准入体检单"), true);
@@ -146,4 +160,44 @@ test("M3 computeFourLedgersReport computes PASS, isolates regressions, converts 
   // Gross pass rate is 2/3 = 66.7%, while net pass rate excluding timeout C1 is 2/2 = 100%
   assert.equal(reviewRep.ledger2Stability.grossPassRateCandidate, 66.7);
   assert.equal(reviewRep.ledger2Stability.netPassRateCandidate, 100);
+  assert.equal(
+    reviewRep.ledger2Stability.rerunCommand,
+    'TREE_EVAL_DATASET="dsh-real-coding-benchmark-v1" TREE_EVAL_RUN_NAME="dsh-kimi-v2-disciplined-retry" TREE_EVAL_ONLY_ITEMS="C1" node examples/agent-onboarding/node/run-eval.mjs',
+  );
+  assert.equal(reviewRep.ledger2Stability.rerunCommand.includes("examples/agent-onboarding/node/run-eval.mjs"), true);
+  assert.equal(reviewRep.ledger2Stability.rerunCommand.includes("TREE_EVAL_DATASET="), true);
+  assert.equal(reviewRep.ledger2Stability.rerunCommand.includes("TREE_EVAL_RUN_NAME="), true);
+  assert.equal(reviewRep.ledger2Stability.rerunCommand.includes('TREE_EVAL_ONLY_ITEMS="C1"'), true);
+  assert.equal(reviewRep.ledger2Stability.rerunCommand.includes("run-15lines.mjs"), false);
+});
+
+test("resolveWorkbenchStateDir and ensureWorkbenchStateDir respect config, WORKBENCH_STATE_DIR env, and writable persistence", async () => {
+  const prevEnv = process.env.WORKBENCH_STATE_DIR;
+  const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), "wb-state-dir-test-"));
+  try {
+    const envDir = path.join(tmpRoot, "from-env");
+    const cfgDir = path.join(tmpRoot, "from-config");
+
+    process.env.WORKBENCH_STATE_DIR = envDir;
+    assert.equal(resolveWorkbenchStateDir({}), path.resolve(envDir));
+    assert.equal(resolveWorkbenchStateDir({ workbenchStateDir: cfgDir }), path.resolve(cfgDir));
+
+    const ensured = await ensureWorkbenchStateDir({});
+    assert.equal(ensured, path.resolve(envDir));
+    await writeStateJson({}, "persistence", "probe", { ok: true });
+    assert.deepEqual(await readStateJson({}, "persistence", "probe", null), { ok: true });
+
+    delete process.env.WORKBENCH_STATE_DIR;
+    assert.equal(
+      resolveWorkbenchStateDir({}),
+      path.resolve(path.join(os.tmpdir(), "zhiwei-workbench-state")),
+    );
+  } finally {
+    if (prevEnv === undefined) {
+      delete process.env.WORKBENCH_STATE_DIR;
+    } else {
+      process.env.WORKBENCH_STATE_DIR = prevEnv;
+    }
+    await fs.rm(tmpRoot, { recursive: true, force: true });
+  }
 });

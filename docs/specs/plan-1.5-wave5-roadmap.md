@@ -1,16 +1,16 @@
 # Plan 1.5（`/workbench/*`）三大落地课题与原型映射总览
 
 - **定位**：在不修改上游 `langfuse:4.79.0` 容器镜像、不改 Postgres/ClickHouse 表结构、不破坏 `apps/gateway/src/` 原有 6 个 `C-002` 冻结文件的前提下，于网关独立命名空间 `/workbench/*` 构建真正解决业务 Agent 评测闭环卡点的三大能力。
-- **云盘图文评审总目录**：`docs/specs/` 仓库架构与需求评审目录
+- **云盘图文评审总目录**：[Google Drive `01-项目/tree_eval-国产化评测工作台`](https://drive.google.com/drive/folders/1he1YBPcZN4Ezaajb5963aJxkbbsxIVs2)
 - **Stitch 原型项目**：`projects/1016090618862587923`（设计系统 `assets/37aa066512374808890d99e6d0b83b13`，排布于画布第 6 行 `y = 8000`）
 
 ## 1. 三大课题清单与多端资产索引
 
 | 课题编号与名称 | 网关路由 | Stitch Wave 5 原型（第 6 行） | 仓库需求文档 | 云盘图文评审版（含架构图与界面全览图） | 关联代码分支 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **课题 1：业务 Agent 自助接入向导与证据链体检台** | `/workbench/onboarding` | `16 接入向导与证据链体检台`<br>`879de3c203ac4911ba82934c66d413d3` `(0, 8000)` | `docs/specs/prd-01-agent-onboarding-workbench.md` | [`prd-01-agent-onboarding-workbench.md`](./prd-01-agent-onboarding-workbench.md) | `feat/agent-onboarding-kit` (`6c4b31b`) |
-| **课题 2：轨迹硬规则断言与国产裁判校准中心** | `/workbench/evaluators` | `17 轨迹规则与裁判校准中心`<br>`74a647c65b2e4e059405640f3337f915` `(1600, 8000)` | `docs/specs/prd-02-trajectory-rules-judge-calibration.md` | [`prd-02-trajectory-rules-judge-calibration.md`](./prd-02-trajectory-rules-judge-calibration.md) | `feat/dsh-kimi-live-eval` (`f7167f4` 已验证规则内核) |
-| **课题 3：四套账上线准入与防偏科切片门禁报告** | `/workbench/reports` | `18 四套账准入与切片门禁报告`<br>`ebfe0784617b432d9f26f7764220e466` `(3200, 8000)` | `docs/specs/prd-03-four-ledgers-release-gate.md` | [`prd-03-four-ledgers-release-gate.md`](./prd-03-four-ledgers-release-gate.md) | 待评审拍板后切分支施工 |
+| **课题 1：业务 Agent 自助接入向导与证据链体检台** | `/workbench/onboarding` | `16 接入向导与证据链体检台`<br>`879de3c203ac4911ba82934c66d413d3` `(0, 8000)` | `docs/specs/prd-01-agent-onboarding-workbench.md` | [01-课题1 需求评审文档](https://docs.google.com/document/d/1gEF5TFClAHkki7tWIPsqjm10dQtLRx-YCH6pqQAu5gI/edit) | `feat/agent-onboarding-kit` (`6c4b31b`) |
+| **课题 2：轨迹硬规则断言与国产裁判校准中心** | `/workbench/evaluators` | `17 轨迹规则与裁判校准中心`<br>`74a647c65b2e4e059405640f3337f915` `(1600, 8000)` | `docs/specs/prd-02-trajectory-rules-judge-calibration.md` | [02-课题2 需求评审文档](https://docs.google.com/document/d/1VRBi_ro_bfnjOV8FZfyhbxm1FVGBWy_mrhHCPPpjcXg/edit) | `feat/dsh-kimi-live-eval` (`f7167f4` 已验证规则内核) |
+| **课题 3：四套账上线准入与防偏科切片门禁报告** | `/workbench/reports` | `18 四套账准入与切片门禁报告`<br>`ebfe0784617b432d9f26f7764220e466` `(3200, 8000)` | `docs/specs/prd-03-four-ledgers-release-gate.md` | [03-课题3 需求评审文档](https://docs.google.com/document/d/1VUQ-G9-xQGGIAUovLzT8CZhluXYSH3I7dRcv-dAkwPs/edit) | 待评审拍板后切分支施工 |
 
 ## 2. 上游 `v4.79.0`（`events_only` 默认模式）强制技术护栏
 

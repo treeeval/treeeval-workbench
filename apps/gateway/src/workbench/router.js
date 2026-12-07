@@ -257,23 +257,30 @@ async function handleWorkbenchApi(req, res, requestUrl, config) {
     });
     if (!auth) return;
 
-    let maskedPk = "te_pk_****8f2a";
-    if (auth.project?.id) {
-      const sessionClient = createCookieSessionClient(config, auth.cookie);
-      const keys = await sessionClient
-        .trpcQuery("projectApiKeys.byProjectId", { projectId: auth.project.id }, "查询密钥摘要")
-        .catch(() => []);
-      if (Array.isArray(keys) && keys[0]?.publicKey) {
-        maskedPk = maskPublicKeyDisplay(keys[0].publicKey);
+    try {
+      let maskedPk = "te_pk_****8f2a";
+      if (auth.project?.id) {
+        const sessionClient = createCookieSessionClient(config, auth.cookie);
+        const keys = await sessionClient
+          .trpcQuery("projectApiKeys.byProjectId", { projectId: auth.project.id }, "查询密钥摘要")
+          .catch(() => []);
+        if (Array.isArray(keys) && keys[0]?.publicKey) {
+          maskedPk = maskPublicKeyDisplay(keys[0].publicKey);
+        }
       }
+      const templates = await loadOnboardingTemplates({
+        publicOrigin: config.publicOrigin,
+        maskedPublicKey: maskedPk,
+        datasetName: datasetName || "dsh-real-coding-benchmark-v1",
+        projectName: auth.project?.name || "tree_eval-demo",
+      });
+      sendJson(res, 200, { ok: true, project: auth.project, ...templates });
+    } catch (err) {
+      sendJson(res, err.httpStatus || 500, {
+        error: "templates_load_failed",
+        message: err.message || "加载接入代码模板失败",
+      });
     }
-    const templates = await loadOnboardingTemplates({
-      publicOrigin: config.publicOrigin,
-      maskedPublicKey: maskedPk,
-      datasetName: datasetName || "dsh-real-coding-benchmark-v1",
-      projectName: auth.project?.name || "tree_eval-demo",
-    });
-    sendJson(res, 200, { ok: true, project: auth.project, ...templates });
     return;
   }
 

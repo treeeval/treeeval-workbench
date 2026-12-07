@@ -38,7 +38,7 @@
 
 1. **受控仓库判定**：
    - 查询 `gh repo view treeeval/treeeval-workbench --json isPrivate -q .isPrivate`；
-   - 若返回 `true`，取 `TARGET_REPO="treeeval/treeeval-workbench"`；若返回 `false`，取 `TARGET_REPO="treeeval/treeeval-design-vault"`；
+   - 若返回 `true`，取 `TARGET_REPO="treeeval/treeeval-workbench"`；若返回 `false`，取 `TARGET_REPO="gengzongyuan/zhiwei-agent-vault"`；
    - 在当前 Shell 会话内存中执行 `export STITCH_MCP_URL="$(gh variable get STITCH_MCP_URL -R "$TARGET_REPO")"`，全程禁止打印变量值或写入磁盘。
 2. **Streamable HTTP JSON-RPC 探活**：
    - 请求头携带 `Content-Type: application/json` 与 `Accept: application/json, text/event-stream`；

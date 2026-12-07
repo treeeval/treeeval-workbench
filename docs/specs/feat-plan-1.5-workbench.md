@@ -6,6 +6,7 @@
   2. 课题 1 PRD：[`docs/specs/prd-01-agent-onboarding-workbench.md`](prd-01-agent-onboarding-workbench.md)（对应 Stitch Screen `16`，`screens/879de3c203ac4911ba82934c66d413d3`，坐标 `(0, 8000)`）
   3. 课题 2 PRD：[`docs/specs/prd-02-trajectory-rules-judge-calibration.md`](prd-02-trajectory-rules-judge-calibration.md)（对应 Stitch Screen `17`，`screens/74a647c65b2e4e059405640f3337f915`，坐标 `(1600, 8000)`）
   4. 课题 3 PRD：[`docs/specs/prd-03-four-ledgers-release-gate.md`](prd-03-four-ledgers-release-gate.md)（对应 Stitch Screen `18`，`screens/ebfe0784617b432d9f26f7764220e466`，坐标 `(3200, 8000)`）
+  5. 第一视角真实痛点复盘（必吸收 Top 5 高杠杆能力）：[`docs/quality/dsh-onboarding-friction-retro.md`](../quality/dsh-onboarding-friction-retro.md)
   6. 既有样板与规则资产：[`examples/agent-onboarding/`](../../examples/agent-onboarding/) 与 [`apps/gateway/src/workbench/trajectory-rules.js`](../../apps/gateway/src/workbench/trajectory-rules.js)
 
 ---

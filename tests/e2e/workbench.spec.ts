@@ -218,7 +218,7 @@ test("M1 /workbench/onboarding 6-check green diagnosis, million-token conversion
     await expect(page.getByTestId("btn-copy-sdk")).toHaveText("已复制");
 
     // Trigger external LLM gateway SSRF & worker drift check
-    await page.locator("#inp-gw-url").fill("http://" + ["10", "0", "0", "8"].join(".") + ":8080/v1");
+    await page.locator("#inp-gw-url").fill("http://10.0.0.8:8080/v1");
     await page.locator("#btn-check-gateway").click();
     await expect(page.getByTestId("gateway-check-result")).toBeVisible();
     await expect(page.getByTestId("gateway-check-result")).toContainText("私网");
@@ -309,13 +309,13 @@ test("M3 /workbench/reports Four-Ledgers PASS on DeepSeek-Harness, CNY/USD toggl
       fullPage: true,
     });
 
-    // 2. Toggle to CNY (¥ 人民币) and filter "仅看退步样本" (Δ < 0 -> A1)
+    // 2. Toggle to CNY (¥ 人民币) and filter "仅看退步样本" (Δ < 0 -> A2: 0.97 -> 0.95)
     await page.locator('[data-currency="CNY"]').click();
     await expect(page.locator("#wb-kpi-total-cost")).toContainText("¥");
     await expect(page.locator("#wb-kpi-task-valid-cost")).toContainText("¥");
 
     await page.locator('[data-item-filter="regressed"]').click();
-    await expect(page.locator('#wb-paired-table tbody tr[data-paired-item="A1"]')).toBeVisible();
+    await expect(page.locator('#wb-paired-table tbody tr[data-paired-item="A2"]')).toBeVisible();
     await expect(page.locator('#wb-paired-table tbody tr[data-paired-item="C1"]')).toHaveCount(0);
 
     await page.evaluate(() => window.scrollTo(0, 0));

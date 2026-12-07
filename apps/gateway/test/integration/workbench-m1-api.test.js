@@ -82,8 +82,8 @@ function createMockUpstream() {
         id: `key-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
         name,
         note: name,
-        publicKey: "pk-lf-eph",
-        secretKey: "sk-lf-eph",
+        publicKey: "pk-lf-ephemeral-1234",
+        secretKey: "sk-lf-ephemeral-5678",
       };
       state.apiKeysByProject[projectId] = [...(state.apiKeysByProject[projectId] || []), newKey];
       res.writeHead(200, { "content-type": "application/json" });
@@ -320,6 +320,19 @@ test("M1 /workbench auth guard, static confinement, zero-residue API key lifecyc
     assert.equal(diagJson.diagnosis.allGreen, true);
     assert.equal(diagJson.diagnosis.passCount, 6);
     assert.equal(upstream.state.apiKeysByProject["dsh-proj"].length, 1);
+
+    // 8. Templates endpoint returns non-empty Node/Python runners, SDKs, and AI prompt
+    const tplRes = await fetch(`${base}/workbench/api/onboarding/templates?projectId=dsh-proj`, {
+      headers: { cookie: "valid_session=1" },
+    });
+    assert.equal(tplRes.status, 200);
+    const tplJson = await tplRes.json();
+    assert.equal(tplJson.ok, true);
+    assert.ok(tplJson.runners.node.code.length > 100);
+    assert.ok(tplJson.runners.python.code.length > 100);
+    assert.ok(tplJson.sdks.node.code.length > 1000);
+    assert.ok(tplJson.sdks.python.code.length > 1000);
+    assert.ok(tplJson.aiPrompt.code.length > 100);
   } finally {
     await stop(gateway);
     await stop(upstream.server);

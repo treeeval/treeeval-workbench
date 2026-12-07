@@ -1,6 +1,6 @@
 # Stitch 交互资产维护与 Plan 1.5 设计先行运行手册
 
-本文档规定 `tree_eval`（`treeeval-workbench`）在云端研发环境下的 **Stitch MCP 受控连接恢复、Streamable HTTP JSON-RPC 调用规范、既有 16 屏封版保护边界**，以及进入 **Plan 1.5（`/workbench/*`）** 时的「先交互稿、过去痕扫描、再编码」硬门禁。
+本文档规定 `tree_eval`（`zhiwei-observe`）在云端研发环境下的 **Stitch MCP 受控连接恢复、Streamable HTTP JSON-RPC 调用规范、既有 16 屏封版保护边界**，以及进入 **Plan 1.5（`/workbench/*`）** 时的「先交互稿、过去痕扫描、再编码」硬门禁。
 
 ---
 
@@ -27,7 +27,7 @@ IS_PRIVATE="$(gh repo view treeeval/treeeval-workbench --json isPrivate -q .isPr
 if [ "$IS_PRIVATE" = "true" ]; then
   TARGET_REPO="treeeval/treeeval-workbench"
 else
-  TARGET_REPO="treeeval/treeeval-design-vault"
+  TARGET_REPO="gengzongyuan/zhiwei-agent-vault"
 fi
 
 # 2. 仅加载至当前 Shell 会话内存环境变量

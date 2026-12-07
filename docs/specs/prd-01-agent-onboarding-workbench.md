@@ -2,7 +2,7 @@
 
 - **所属模块**：`tree_eval` Plan 1.5 `/workbench/onboarding`（左侧导航：`评测中心 -> 接入与体检`）
 - **Stitch 原型**：`projects/1016090618862587923` 第 6 行 `(0, 8000)` · `16 接入向导与证据链体检台`（`screenId: 879de3c203ac4911ba82934c66d413d3`）
-- **云盘图文评审文档**：`docs/specs/prd-01-agent-onboarding-workbench.md`
+- **云盘图文评审文档**：[01-课题1_业务Agent自助接入与证据链体检台_需求评审文档](https://docs.google.com/document/d/1gEF5TFClAHkki7tWIPsqjm10dQtLRx-YCH6pqQAu5gI/edit)
 - **一句话定位**：放弃造「平台托管式通用重放器」的伪需求，改为提供**业务侧 15 行拉题跑测脚手架 + 首条链路四项落库证据实时体检仪 + 50/30/20 题库回流守卫**，让带本地工具链或独立进程的真实业务 Agent 在 10 分钟内跑通可对比实验。
 
 > **评审前置边界（什么时候不该用本模块）**：纯单轮无工具的 Prompt 问答模板直接使用「11 在线调试（Playground）」即可；本模块专门面向带本地文件/终端工具链、多轮状态或 CLI 独立子进程的业务 Agent（如 `DeepSeek-Harness`）。

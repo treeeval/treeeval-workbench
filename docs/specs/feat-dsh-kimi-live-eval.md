@@ -1,7 +1,7 @@
 # 专项 Spec：DeepSeek-Harness 接入 tree_eval 真机实弹评测闭环（Kimi 真裁判 + 轨迹硬规则）
 
 - **目标分支**：`feat/dsh-kimi-live-eval`（基于 `origin/main` 切出独立分支并推送 `origin/feat/dsh-kimi-live-eval`，严禁直接改动或推送 `main`）
-- **被测真实 Agent**：`example-org/agent-service`（分支 `codex/lab-05`，提交 `dec06ab51b`，内置 `@langfuse/otel` 四层埋点、`maskLangfuseData` 脱敏与 `DSH_LANGFUSE_EXPERIMENT_*` 绑定桩）
+- **被测真实 Agent**：`gengzongyuan/deepseek-harness-private`（分支 `codex/lab-05`，提交 `dec06ab51b`，内置 `@langfuse/otel` 四层埋点、`maskLangfuseData` 脱敏与 `DSH_LANGFUSE_EXPERIMENT_*` 绑定桩）
 - **底座与门禁基准**：严格遵守 `AGENTS.md` 第 1.1 节无状态门禁、第 2 节四条工程红线（不触碰 `apps/gateway/src/` 原有 6 个 `C-002` 冻结文件，不破坏 `tree_eval-demo` 与 `云写作·灵小墨Agent评测` 既有数据）及第 3 节 React 18 水合安全规范
 
 ---
@@ -9,7 +9,7 @@
 ## 1. 安全与防 OOM 铁律
 
 1. **凭据纯内存态**：`KIMI_BASE_URL`、`KIMI_API_KEY`、`KIMI_MODEL` 与 `GH_TOKEN` 仅通过当前进程环境变量注入，严禁 `echo` / `set -x` 回显，严禁写入 `.env`、代码常量、日志、报告、测试快照或截图；项目密钥仅缓存于已被 `.gitignore` 忽略的 `.cache/dsh-kimi-keys.json`，提交前扫描暂存区确保零 `sk-` / `gho_` 明文泄漏。
-2. **轻量启动防 OOM**：`/path/to/agent-service` 严禁执行全量 `pnpm run build` 或 `build:lib:host`（规避 8GiB V8 堆上限与 Electron 打包引发 12GiB 容器 OOM）；仅安装依赖并按需构建轻量前置包，直接以 `tsx` 无头入口配合隔离 `DSH_HOME` 运行单轮评测任务，完工后清理 `/path/to/agent-service` 与 `/tmp/dsh-eval-sandboxes`。
+2. **轻量启动防 OOM**：`/tmp/deepseek-harness` 严禁执行全量 `pnpm run build` 或 `build:lib:host`（规避 8GiB V8 堆上限与 Electron 打包引发 12GiB 容器 OOM）；仅安装依赖并按需构建轻量前置包，直接以 `tsx` 无头入口配合隔离 `DSH_HOME` 运行单轮评测任务，完工后清理 `/tmp/deepseek-harness` 与 `/tmp/dsh-eval-sandboxes`。
 
 ---
 
@@ -81,7 +81,7 @@
 
 ## 6. 第一视角「真实接入与使用痛点复盘」交付要求（新增必交产物）
 
-请结合你在第 1 轮亲手编写 1,590 行 `scripts/eval-dsh-kimi.mjs` 将 `deepseek-harness` 与 Kimi 接入 `tree_eval` 的真实踩坑经历，站在**外部业务研发/评测使用者第一视角**，撰写并落盘 内部接入痛点复盘备忘（已归档吸收至 Plan 1.5 PRD）（客观犀利、讲真话、严禁套话夸奖）：
+请结合你在第 1 轮亲手编写 1,590 行 `scripts/eval-dsh-kimi.mjs` 将 `deepseek-harness` 与 Kimi 接入 `tree_eval` 的真实踩坑经历，站在**外部业务研发/评测使用者第一视角**，撰写并落盘 `docs/quality/dsh-onboarding-friction-retro.md`（客观犀利、讲真话、严禁套话夸奖）：
 
 1. **冷启动与配置卡点**：从建项目、拿 API Key（为何脚本被迫模拟 NextAuth CSRF + 内部 tRPC？）、注册自定义网关模型 `PUT /api/public/llm-connections`（SSRF 白名单、自定义请求头如 `User-Agent`、失败报错可读性）到模型单价配置（为何不配 `matchPattern` 就是 `$0.00`、币种单位为何仍是 `$` 而非 `¥`），逐一列出真实阻碍。
 2. **埋点、实验挂接与异步落库排障卡点**：复盘 CLI 独立子进程接入时，`DSH_LANGFUSE_EXPERIMENT_*` 多达 8 个环境变量的认知负担、`root_observation_id` 漏传即空表、ClickHouse 异步落库延迟导致脚本必须手写轮询等待、以及 v4 `events_only` 下新老 Public API 混杂（调旧接口报 404、`v2/observations` 字段分组裁剪）带来的真实排障痛点。
